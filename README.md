@@ -6,7 +6,7 @@ Agent Skills by [What was that](https://hkwwt.com/skills). Each Skill lives in `
 
 | Skill | Source · 原始碼 | ZIP |
 | --- | --- | --- |
-| WWT Avatar Maker | [`wwt-avatar-maker`](skills/wwt-avatar-maker) | [v1.0.0](https://github.com/hkJerryLeung/wwt-skills/releases/tag/wwt-avatar-maker-v1.0.0) |
+| WWT Avatar Maker | [`wwt-avatar-maker`](skills/wwt-avatar-maker) | [v1.0.0](https://github.com/hkwwt/wwt-skills/releases/tag/wwt-avatar-maker-v1.0.0) |
 
 ## Install and update · 安裝與更新
 
@@ -15,7 +15,7 @@ Run the install command in your project and select your agent. Run the update co
 在專案資料夾執行安裝指令，選擇要使用的 Agent。日後在同一個專案資料夾執行更新指令，即可更新這款 Skill。
 
 ```sh
-npx skills add hkJerryLeung/wwt-skills --skill wwt-avatar-maker
+npx skills add hkwwt/wwt-skills --skill wwt-avatar-maker
 npx skills update wwt-avatar-maker
 ```
 
