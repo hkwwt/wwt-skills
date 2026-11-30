@@ -1,0 +1,1251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Make an original little vector character. Customize its form, colour, finish and personality, then export a transparent PNG or SVG. Free, private and offline-ready."
+    />
+    <meta name="theme-color" content="#f6f4ee" />
+    <title>WWT Avatar Maker</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --red: #990011;
+        --ink: #292823;
+        --muted: #78776f;
+        --line: #e4e1d8;
+        --paper: #f6f4ee;
+        --white: #fffefa;
+        font-family:
+          'Inter',
+          -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          sans-serif;
+        color: var(--ink);
+        background: var(--paper);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+        color: inherit;
+      }
+      button:disabled {
+        cursor: wait;
+        opacity: 0.6;
+      }
+      button,
+      a,
+      input,
+      select {
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      a:focus-visible,
+      select:focus-visible {
+        outline: 2px solid var(--red);
+        outline-offset: 4px;
+      }
+      svg {
+        display: block;
+      }
+      button {
+        border: 0;
+      }
+      .icon {
+        width: 19px;
+        height: 19px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .topbar {
+        height: 82px;
+        border-bottom: 1px solid var(--line);
+        padding: 0 4vw;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 15px;
+        font-weight: 650;
+      }
+      .brand-mark {
+        background: var(--red);
+        color: white;
+        border-radius: 11px;
+        width: 36px;
+        height: 36px;
+        display: grid;
+        place-items: center;
+        font-size: 11px;
+        letter-spacing: -0.6px;
+      }
+      .brand .divider {
+        width: 1px;
+        height: 18px;
+        background: var(--line);
+        margin: 0 5px;
+      }
+      .brand .version {
+        font-size: 12px;
+        font-weight: 400;
+        color: var(--muted);
+      }
+      .top-meta {
+        display: flex;
+        gap: 7px;
+        align-items: center;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .status-dot {
+        width: 6px;
+        height: 6px;
+        background: #657961;
+        border-radius: 50%;
+      }
+      main {
+        max-width: 1420px;
+        padding: 38px 4vw 24px;
+        margin: auto;
+      }
+      .intro {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        margin-bottom: 26px;
+        gap: 20px;
+      }
+      .eyebrow {
+        font-size: 10px;
+        letter-spacing: 0.15em;
+        font-weight: 650;
+        text-transform: uppercase;
+        color: var(--red);
+        margin: 0 0 9px;
+      }
+      h1 {
+        font-size: clamp(27px, 3vw, 38px);
+        letter-spacing: -0.055em;
+        line-height: 1.08;
+        margin: 0;
+        font-weight: 600;
+      }
+      .intro p:last-child {
+        margin: 11px 0 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .private-note {
+        margin: 0 0 2px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        color: var(--muted);
+        font-size: 11px;
+        white-space: nowrap;
+      }
+      .workspace {
+        display: grid;
+        grid-template-columns: minmax(0, 1.18fr) minmax(360px, 0.82fr);
+        gap: 22px;
+        align-items: stretch;
+      }
+      .preview {
+        min-height: 550px;
+        background: #ecece4;
+        border: 1px solid var(--line);
+        border-radius: 25px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .preview-top {
+        position: absolute;
+        z-index: 2;
+        top: 23px;
+        left: 24px;
+        right: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .stage-tag {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: #6f786b;
+        display: flex;
+        gap: 7px;
+        align-items: center;
+      }
+      .round-btn {
+        width: 35px;
+        height: 35px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        border: 1px solid #d8dbd1;
+        background: #ffffffa8;
+      }
+      .round-btn:hover {
+        background: white;
+      }
+      .preview-buttons {
+        display: flex;
+        gap: 7px;
+      }
+      .stage {
+        flex: 1;
+        min-height: 440px;
+        display: grid;
+        place-items: center;
+        cursor: grab;
+        touch-action: pan-y;
+        position: relative;
+        background: radial-gradient(ellipse at 38% 34%, #fafbf5 0, #eeefe7 54%, #e2e4da 100%);
+      }
+      .stage:active {
+        cursor: grabbing;
+      }
+      .stage::after {
+        content: '';
+        position: absolute;
+        bottom: 65px;
+        width: 41%;
+        height: 15px;
+        background: #465336;
+        filter: blur(15px);
+        opacity: 0.17;
+        border-radius: 50%;
+        pointer-events: none;
+      }
+      .stage svg {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        max-height: 500px;
+        z-index: 1;
+      }
+      .preview-footer {
+        position: absolute;
+        bottom: 24px;
+        left: 25px;
+        right: 25px;
+        z-index: 2;
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        align-items: end;
+        pointer-events: none;
+      }
+      .character-label {
+        background: #fffefbcc;
+        border: 1px solid #ffffff99;
+        padding: 10px 13px;
+        border-radius: 12px;
+        font-size: 12px;
+        line-height: 1.6;
+        backdrop-filter: blur(8px);
+      }
+      .character-label strong {
+        font-weight: 600;
+      }
+      .character-label small {
+        display: block;
+        color: var(--muted);
+        font-size: 10px;
+      }
+      .tilt-note {
+        font-size: 10px;
+        color: #777c70;
+        margin: 0 0 4px;
+      }
+      .controls {
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-radius: 25px;
+        padding: 19px;
+        display: flex;
+        flex-direction: column;
+        min-height: 550px;
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        padding: 5px;
+        border-radius: 15px;
+        background: #f1efe8;
+        gap: 3px;
+      }
+      .step {
+        background: transparent;
+        text-align: left;
+        padding: 10px 10px 9px;
+        border-radius: 11px;
+        font-size: 11px;
+        color: var(--muted);
+        min-height: 59px;
+      }
+      .step.active {
+        color: var(--ink);
+        background: var(--white);
+        box-shadow: 0 2px 6px #28282309;
+      }
+      .step small {
+        display: block;
+        color: #9a988e;
+        font-size: 9px;
+        letter-spacing: 0.06em;
+        margin-bottom: 4px;
+      }
+      .step.active small {
+        color: var(--red);
+      }
+      .step span {
+        font-weight: 600;
+      }
+      .panel {
+        padding: 27px 5px 13px;
+        flex: 1;
+      }
+      .panel[hidden] {
+        display: none;
+      }
+      .panel h2 {
+        margin: 0 0 7px;
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: -0.035em;
+      }
+      .panel > p {
+        font-size: 11px;
+        color: var(--muted);
+        line-height: 1.6;
+        margin: 0 0 24px;
+      }
+      .group-label {
+        color: #939187;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-size: 9px;
+        margin: 0 0 10px;
+        font-weight: 600;
+      }
+      .forms {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+      .form-option {
+        background: #f5f4ee;
+        border: 1px solid transparent;
+        padding: 9px 3px 10px;
+        border-radius: 13px;
+        text-align: center;
+        font-size: 10px;
+        position: relative;
+      }
+      .form-option svg {
+        width: 100%;
+        height: 62px;
+      }
+      .form-option[aria-pressed='true'] {
+        border-color: var(--red);
+        background: #99001106;
+      }
+      .form-option[aria-pressed='true']::after {
+        content: '✓';
+        position: absolute;
+        top: 4px;
+        right: 4px;
+        background: var(--red);
+        color: white;
+        font-size: 8px;
+        border-radius: 50%;
+        width: 14px;
+        height: 14px;
+        display: grid;
+        place-items: center;
+      }
+      .form-option:hover {
+        border-color: #c5bfb1;
+      }
+      .swatches {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 11px;
+        margin-bottom: 22px;
+      }
+      .swatch {
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        padding: 11px 8px 9px;
+        background: transparent;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        font-size: 10px;
+      }
+      .swatch i {
+        display: block;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        box-shadow: inset 0 -3px 5px #00000013;
+        background: var(--swatch);
+      }
+      .swatch[aria-pressed='true'] {
+        border-color: var(--red);
+        background: #99001105;
+      }
+      .custom-colour {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        padding: 12px 13px;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        font-size: 11px;
+      }
+      input[type='color'] {
+        width: 30px;
+        height: 30px;
+        padding: 0;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      input[type='color']::-webkit-color-swatch-wrapper {
+        padding: 0;
+      }
+      input[type='color']::-webkit-color-swatch {
+        border: 1px solid #00000010;
+        border-radius: 8px;
+      }
+      .custom-colour label {
+        flex: 1;
+      }
+      .custom-colour output {
+        font-size: 10px;
+        color: var(--muted);
+        font-family: monospace;
+      }
+      .options {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .option {
+        padding: 15px 13px;
+        text-align: left;
+        border: 1px solid var(--line);
+        background: transparent;
+        border-radius: 13px;
+      }
+      .option b {
+        display: block;
+        font-size: 12px;
+        font-weight: 550;
+        margin-bottom: 5px;
+      }
+      .option small {
+        display: block;
+        font-size: 10px;
+        color: var(--muted);
+      }
+      .option[aria-pressed='true'] {
+        background: #99001105;
+        border-color: var(--red);
+      }
+      .personality {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 7px;
+        margin-bottom: 24px;
+      }
+      .expression {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: transparent;
+        padding: 11px 2px;
+        font-size: 9px;
+      }
+      .expression span {
+        font-size: 20px;
+        display: block;
+        margin-bottom: 6px;
+        font-family: monospace;
+        line-height: 1.4;
+      }
+      .expression[aria-pressed='true'] {
+        border-color: var(--red);
+        background: #99001105;
+      }
+      .accessories {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      .accessory {
+        border: 1px solid var(--line);
+        background: transparent;
+        padding: 12px 3px;
+        border-radius: 11px;
+        font-size: 10px;
+      }
+      .accessory[aria-pressed='true'] {
+        border-color: var(--red);
+        background: #99001105;
+      }
+      .tilt {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        margin-top: 23px;
+        font-size: 10px;
+        color: var(--muted);
+      }
+      .tilt input {
+        accent-color: var(--red);
+        width: 100%;
+        flex: 1;
+      }
+      .tilt output {
+        min-width: 25px;
+        text-align: right;
+      }
+      .control-footer {
+        display: flex;
+        justify-content: space-between;
+        border-top: 1px solid var(--line);
+        padding: 16px 5px 0;
+        gap: 10px;
+        align-items: center;
+      }
+      .text-btn {
+        background: transparent;
+        font-size: 11px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 1px;
+      }
+      .text-btn .icon {
+        width: 15px;
+        height: 15px;
+      }
+      .next {
+        color: white;
+        background: var(--ink);
+        padding: 11px 18px;
+        border-radius: 10px;
+        font-size: 11px;
+        display: flex;
+        gap: 20px;
+        align-items: center;
+      }
+      .next .icon {
+        width: 13px;
+        height: 13px;
+      }
+      .actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        padding-top: 20px;
+      }
+      .export-note {
+        font-size: 10px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      .export-buttons {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .export-btn {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        border: 1px solid var(--line);
+        background: var(--white);
+        padding: 12px 16px;
+        border-radius: 11px;
+        font-size: 11px;
+        font-weight: 550;
+        min-height: 43px;
+      }
+      .export-btn .icon {
+        width: 16px;
+        height: 16px;
+      }
+      .export-btn.primary {
+        color: white;
+        background: var(--red);
+        border-color: var(--red);
+      }
+      .export-btn:hover {
+        filter: brightness(0.97);
+      }
+      footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 10px;
+        color: #939187;
+        max-width: 1420px;
+        margin: 0 auto;
+        padding: 25px 4vw 27px;
+      }
+      .toast {
+        background: var(--ink);
+        color: white;
+        border-radius: 12px;
+        padding: 12px 20px;
+        font-size: 12px;
+        position: fixed;
+        bottom: 25px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 10;
+        box-shadow: 0 5px 25px #0002;
+        max-width: 90vw;
+      }
+      .toast:empty {
+        display: none;
+      }
+      @media (min-width: 1500px) {
+        main {
+          padding-top: 48px;
+        }
+        .preview,
+        .controls {
+          min-height: 615px;
+        }
+        .stage svg {
+          max-height: 560px;
+        }
+        .forms {
+          gap: 14px;
+        }
+        .form-option svg {
+          height: 74px;
+        }
+      }
+      @media (max-width: 850px) {
+        .topbar {
+          height: 65px;
+          padding: 0 22px;
+        }
+        main {
+          padding: 28px 22px 20px;
+        }
+        .workspace {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+        .preview {
+          min-height: 420px;
+        }
+        .stage {
+          min-height: 420px;
+        }
+        .stage svg {
+          max-height: 415px;
+        }
+        .controls {
+          min-height: 450px;
+        }
+        .intro {
+          margin-bottom: 22px;
+        }
+        .private-note {
+          display: none;
+        }
+        .actions {
+          align-items: start;
+          flex-direction: column;
+          gap: 12px;
+        }
+        .export-buttons {
+          width: 100%;
+        }
+        .export-btn {
+          flex: 1;
+          justify-content: center;
+        }
+        footer {
+          padding: 12px 22px 25px;
+        }
+      }
+      @media (max-width: 480px) {
+        .brand .version,
+        .top-meta {
+          display: none;
+        }
+        h1 {
+          font-size: 31px;
+        }
+        .intro p:last-child {
+          font-size: 12px;
+          max-width: 290px;
+          line-height: 1.6;
+        }
+        .preview {
+          min-height: 355px;
+          border-radius: 19px;
+        }
+        .stage {
+          min-height: 355px;
+        }
+        .stage svg {
+          max-height: 350px;
+        }
+        .preview-top {
+          top: 17px;
+          left: 18px;
+          right: 18px;
+        }
+        .preview-footer {
+          left: 18px;
+          right: 18px;
+          bottom: 17px;
+        }
+        .tilt-note {
+          font-size: 9px;
+          max-width: 100px;
+          text-align: right;
+        }
+        .character-label {
+          font-size: 11px;
+        }
+        .controls {
+          padding: 14px;
+          border-radius: 19px;
+        }
+        .step {
+          padding: 10px 8px;
+        }
+        .panel {
+          padding-top: 24px;
+        }
+        .forms {
+          gap: 8px;
+        }
+        .form-option svg {
+          height: 55px;
+        }
+        .export-btn {
+          padding: 11px 9px;
+          font-size: 10px;
+          gap: 6px;
+        }
+        .export-btn .icon {
+          width: 13px;
+        }
+        footer {
+          font-size: 9px;
+          flex-direction: column;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">WWT</span><span class="divider"></span><span>Avatar Maker</span
+        ><span class="version">v1.0.0</span>
+      </div>
+      <div class="top-meta"><span class="status-dot"></span>Free · Runs in your browser</div>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <p class="eyebrow">A little character. All yours.</p>
+          <h1>Meet your next little mascot.</h1>
+          <p>Choose a shape. Add a personality. Make it your own.</p>
+        </div>
+        <p class="private-note">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6z" />
+            <path d="m8 12 3 3 5-6" /></svg
+          >Your designs stay on your device
+        </p>
+      </div>
+      <section class="workspace" aria-label="Avatar editor">
+        <div class="preview">
+          <div class="preview-top">
+            <span class="stage-tag"><span class="status-dot"></span>Live vector preview</span>
+            <div class="preview-buttons">
+              <button class="round-btn" id="reset" title="Reset avatar" aria-label="Reset avatar">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6" /></svg></button
+              ><button class="round-btn" id="copy-svg" title="Copy SVG" aria-label="Copy SVG">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <rect x="8" y="8" width="12" height="13" rx="2" />
+                  <path d="M16 8V3H3v13h5" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="stage" id="stage" aria-label="Avatar preview. Drag horizontally to tilt your character."></div>
+          <div class="preview-footer">
+            <div class="character-label">
+              <strong id="character-name">Dot · Friendly</strong
+              ><small id="character-details">Butter · Soft plush</small>
+            </div>
+            <p class="tilt-note">↔ Drag to tilt · 2D vector</p>
+          </div>
+        </div>
+        <div class="controls">
+          <nav class="steps" aria-label="Customization steps">
+            <button class="step active" data-step="0" aria-current="step">
+              <small>01 / 04</small><span>Form</span>
+            </button>
+            <button class="step" data-step="1"><small>02 / 04</small><span>Colour</span></button>
+            <button class="step" data-step="2"><small>03 / 04</small><span>Finish</span></button>
+            <button class="step" data-step="3"><small>04 / 04</small><span>Personality</span></button>
+          </nav>
+          <section class="panel" data-panel="0">
+            <h2>Start with a little shape.</h2>
+            <p>Eight original forms, endless combinations.</p>
+            <p class="group-label">Pick your character</p>
+            <div class="forms" id="forms"></div>
+            <div class="tilt">
+              <label for="tilt">Tilt</label><input type="range" min="-16" max="16" value="0" id="tilt" /><output
+                id="tilt-value"
+                for="tilt"
+                >0°</output
+              >
+            </div>
+          </section>
+          <section class="panel" data-panel="1" hidden>
+            <h2>A colour that feels like you.</h2>
+            <p>Pick a palette favourite or mix your own.</p>
+            <div class="swatches" id="swatches"></div>
+            <div class="custom-colour">
+              <input type="color" id="custom-colour" value="#edc764" /><label for="custom-colour">Custom colour</label
+              ><output id="colour-value" for="custom-colour">#EDC764</output>
+            </div>
+          </section>
+          <section class="panel" data-panel="2" hidden>
+            <h2>Give it a little texture.</h2>
+            <p>Four vector finishes, ready for every export.</p>
+            <div class="options" id="finishes"></div>
+            <p style="font-size: 10px; line-height: 1.7; color: var(--muted); margin: 25px 0 0">
+              All finishes are rendered locally. No image generation, credits or external services.
+            </p>
+          </section>
+          <section class="panel" data-panel="3" hidden>
+            <h2>Small details. Big personality.</h2>
+            <p>A happy face and a favourite little accessory.</p>
+            <p class="group-label">Expression</p>
+            <div class="personality" id="expressions"></div>
+            <p class="group-label">Accessory</p>
+            <div class="accessories" id="accessories"></div>
+          </section>
+          <div class="control-footer">
+            <button class="text-btn" id="randomize">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M3 7h3c5 0 7 10 12 10h3m-4-4 4 4-4 4M3 17h3c2 0 4-2 5-5m3-4c1-1 2-1 4-1h3m-4-4 4 4-4 4" /></svg
+              >Surprise me</button
+            ><button class="next" id="next-step">
+              <span id="next-label">Next: Colour</span
+              ><svg class="icon" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <div class="actions">
+        <div class="export-note">
+          Made for your next project.<br />Transparent 1024 × 1024 PNG · Editable SVG · Offline HTML
+        </div>
+        <div class="export-buttons">
+          <button class="export-btn" id="download-html">
+            <svg class="icon" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16" /></svg>Save maker</button
+          ><button class="export-btn" id="download-svg">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M7 3H3v4m14-4h4v4M3 17v4h4m14-4v4h-4" />
+              <path d="m7 16 5-9 5 9z" /></svg
+            >Export SVG</button
+          ><button class="export-btn primary" id="download-png">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" /></svg>Download PNG
+          </button>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <span>Original characters by WWT. Yours to remix.</span><span>No account. No credits. No uploads.</span>
+    </footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="application/json" id="initial-state">
+      null
+    </script>
+    <script>
+      ;(() => {
+        const forms = [
+          ['dot', 'Dot'],
+          ['bunny', 'Bunny'],
+          ['cat', 'Cat'],
+          ['bear', 'Bear'],
+          ['cloud', 'Cloud'],
+          ['star', 'Star'],
+          ['sprout', 'Sprout'],
+          ['ghost', 'Ghost'],
+        ]
+        const colours = [
+          ['Butter', '#edc764'],
+          ['WWT red', '#990011'],
+          ['Sage', '#91a48a'],
+          ['Sky', '#8cb4d2'],
+          ['Lilac', '#b3a2cf'],
+          ['Peach', '#dfad8a'],
+          ['Oat', '#d6c9aa'],
+          ['Ink', '#60616a'],
+        ]
+        const finishes = [
+          ['plush', 'Soft plush', 'A touch of cosy texture'],
+          ['satin', 'Satin', 'Soft light, smooth edges'],
+          ['ceramic', 'Glazed ceramic', 'A glossy little highlight'],
+          ['flat', 'Flat colour', 'Clean, graphic and simple'],
+        ]
+        const expressions = [
+          ['friendly', 'Friendly', '•ᴗ•'],
+          ['happy', 'Happy', '^ᴗ^'],
+          ['wink', 'Wink', '•ᴗ–'],
+          ['sleepy', 'Sleepy', '–ᴗ–'],
+        ]
+        const accessories = [
+          ['none', 'Just me'],
+          ['beret', 'Beret'],
+          ['glasses', 'Glasses'],
+          ['bow', 'Bow'],
+          ['crown', 'Crown'],
+          ['headphones', 'Headphones'],
+        ]
+        const defaults = {
+          form: 'dot',
+          colour: '#edc764',
+          finish: 'plush',
+          expression: 'friendly',
+          accessory: 'beret',
+          tilt: 0,
+        }
+        const storageKey = 'wwt-avatar-maker-v1'
+        const byId = (id) => document.getElementById(id)
+        const valid = (input) => {
+          const result = { ...defaults }
+          if (!input || typeof input !== 'object') return result
+          for (const [key, options] of [
+            ['form', forms],
+            ['finish', finishes],
+            ['expression', expressions],
+            ['accessory', accessories],
+          ]) {
+            if (options.some(([id]) => id === input[key])) result[key] = input[key]
+          }
+          if (typeof input.colour === 'string' && /^#[0-9a-f]{6}$/i.test(input.colour))
+            result.colour = input.colour.toLowerCase()
+          if (Number.isFinite(input.tilt)) result.tilt = Math.max(-16, Math.min(16, input.tilt))
+          return result
+        }
+        let state = { ...defaults }
+        try {
+          const initial = JSON.parse(byId('initial-state').textContent)
+          state = valid(initial || JSON.parse(localStorage.getItem(storageKey)))
+        } catch {
+          /* The maker also works when browser storage is unavailable. */
+        }
+        let step = 0
+        let toastTimer
+        function notify(message) {
+          clearTimeout(toastTimer)
+          byId('toast').textContent = message
+          toastTimer = setTimeout(() => {
+            byId('toast').textContent = ''
+          }, 3500)
+        }
+        function tint(hex, target, amount) {
+          const values = [1, 3, 5].map((offset) =>
+            Math.round(parseInt(hex.slice(offset, offset + 2), 16) * (1 - amount) + target * amount),
+          )
+          return '#' + values.map((value) => value.toString(16).padStart(2, '0')).join('')
+        }
+        function shape(form) {
+          const bodies = {
+            dot: '<ellipse cx="320" cy="353" rx="166" ry="158"/>',
+            bunny:
+              '<path d="M199 249C160 140 187 72 218 77C249 83 244 172 261 208C297 194 343 194 379 208C396 172 391 83 422 77C453 72 480 140 441 249C494 300 489 402 455 454C406 530 231 530 184 454C149 401 146 300 199 249Z"/>',
+            cat: '<path d="M177 269L173 135Q190 109 265 214Q319 194 375 214Q447 111 467 135L465 269C513 340 484 446 429 483C377 519 264 518 211 483C158 447 128 340 177 269Z"/>',
+            bear: '<circle cx="208" cy="229" r="67"/><circle cx="432" cy="229" r="67"/><ellipse cx="320" cy="360" rx="167" ry="153"/>',
+            cloud:
+              '<path d="M190 474C88 452 103 334 171 315C162 238 233 180 292 220C342 130 433 174 444 249C537 264 553 366 503 404C509 490 424 529 375 497C305 551 223 528 190 474Z"/>',
+            star: '<path d="M285 203Q320 144 355 203L393 270L463 283Q532 296 482 353L431 412L438 481Q447 553 381 522L320 493L259 522Q193 553 202 481L209 412L158 353Q108 296 177 283L247 270Z"/>',
+            sprout:
+              '<path d="M310 226C211 218 183 166 180 124C265 103 320 154 320 207C323 139 386 100 459 112C460 171 405 224 330 229Z"/><path d="M320 206C322 218 327 237 322 256" fill="none" stroke-width="19"/><path d="M173 342C173 261 241 231 320 247C399 231 467 261 467 342C467 438 417 518 320 518C223 518 173 438 173 342Z"/>',
+            ghost:
+              '<path d="M168 354C166 157 475 157 473 354L476 488Q471 522 438 507L405 487L371 511Q346 527 320 504Q294 528 269 511L235 488L202 508Q170 521 164 490Z"/>',
+          }
+          return bodies[form] || bodies.dot
+        }
+        function avatar(config = state, miniature = false) {
+          const c = config.colour
+          const light = tint(c, 255, 0.43)
+          const dark = tint(c, 0, 0.22)
+          const uid = miniature ? 'mini-' + config.form : 'avatar'
+          const finish = config.finish
+          const fill = finish === 'flat' ? c : `url(#${uid}-body)`
+          const texture =
+            finish === 'plush'
+              ? `<g fill="${fill}" opacity=".4" filter="url(#${uid}-texture)">${shape(config.form)}</g>`
+              : ''
+          const shine =
+            finish === 'ceramic'
+              ? `<path d="M196 297Q213 244 271 234" fill="none" stroke="white" stroke-width="18" stroke-linecap="round" opacity=".7"/><ellipse cx="194" cy="326" rx="7" ry="13" fill="white" opacity=".5"/>`
+              : ''
+          const inner =
+            config.form === 'cat'
+              ? `<path d="m192 179 5 83 46-36zM448 179l-5 83-46-36z" fill="${light}" opacity=".7"/>`
+              : config.form === 'bunny'
+                ? `<ellipse cx="216" cy="160" rx="13" ry="54" fill="${light}" transform="rotate(-11 216 160)"/><ellipse cx="424" cy="160" rx="13" ry="54" fill="${light}" transform="rotate(11 424 160)"/>`
+                : config.form === 'bear'
+                  ? `<circle cx="208" cy="224" r="32" fill="${light}"/><circle cx="432" cy="224" r="32" fill="${light}"/>`
+                  : ''
+          const eyes =
+            config.expression === 'happy'
+              ? '<path d="M270 345q10-17 20 0m60 0q10-17 20 0" fill="none" stroke="#332e29" stroke-width="8" stroke-linecap="round"/>'
+              : config.expression === 'sleepy'
+                ? '<path d="m271 346 19 0m61 0 19 0" fill="none" stroke="#332e29" stroke-width="7" stroke-linecap="round"/>'
+                : `<ellipse cx="280" cy="342" rx="9" ry="13" fill="#332e29"/><circle cx="277" cy="338" r="3" fill="white" opacity=".8"/>${config.expression === 'wink' ? '<path d="m351 345 18-1" fill="none" stroke="#332e29" stroke-width="7" stroke-linecap="round"/>' : '<ellipse cx="360" cy="342" rx="9" ry="13" fill="#332e29"/><circle cx="357" cy="338" r="3" fill="white" opacity=".8"/>'}`
+          const mouth =
+            config.expression === 'happy'
+              ? '<path d="M303 374q17 35 34 0Z" fill="#493733"/><path d="M308 388q12-8 24 0" stroke="#f6c7b6" stroke-width="6" fill="none" stroke-linecap="round"/>'
+              : '<path d="M308 372q12 14 24 0" fill="none" stroke="#493733" stroke-width="5" stroke-linecap="round"/>'
+          const top = config.form === 'star' ? 207 : config.form === 'ghost' ? 221 : config.form === 'cloud' ? 202 : 213
+          const accessory = {
+            none: '',
+            beret: `<g transform="translate(0 ${top - 213}) rotate(-12 310 213)"><ellipse cx="309" cy="216" rx="70" ry="17" fill="#313530"/><path d="M247 211C230 164 316 157 359 195Q369 211 350 216Z" fill="#3e453b"/><path d="M313 167q1-14 14-17" stroke="#313530" stroke-width="9" stroke-linecap="round" fill="none"/></g>`,
+            bow: `<g transform="translate(0 ${top - 213}) rotate(12 403 252)"><path d="M402 240C373 203 351 218 364 250C346 288 374 300 402 269C429 302 456 287 441 253C456 218 427 207 402 240Z" fill="#990011"/><circle cx="402" cy="253" r="13" fill="#fffefa" opacity=".25"/></g>`,
+            crown: `<g transform="translate(0 ${top - 213}) rotate(-7 320 213)"><path d="m265 216-9-66 40 29 24-49 24 49 40-29-9 66Z" fill="#e8c37a" stroke="#b59351" stroke-width="3" stroke-linejoin="round"/><path d="M267 208h107" stroke="#b59351" stroke-width="5"/><circle cx="320" cy="192" r="7" fill="#990011"/></g>`,
+            glasses:
+              '<g fill="none" stroke="#37372f" stroke-width="7"><circle cx="279" cy="344" r="30"/><circle cx="361" cy="344" r="30"/><path d="M310 340q10-8 20 0m-81-4-25-8m166 8 25-8"/></g>',
+            headphones:
+              '<path d="M163 345C141 137 499 137 477 345" fill="none" stroke="#454a40" stroke-width="19"/><rect x="150" y="304" width="34" height="89" rx="16" fill="#30372e"/><rect x="456" y="304" width="34" height="89" rx="16" fill="#30372e"/><rect x="163" y="312" width="15" height="74" rx="7" fill="#f2eee2" opacity=".45"/><rect x="462" y="312" width="15" height="74" rx="7" fill="#f2eee2" opacity=".45"/>',
+          }[config.accessory]
+          return `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 640 640" role="img" aria-label="${forms.find(([id]) => id === config.form)[1]} avatar"><defs><radialGradient id="${uid}-body" cx="32%" cy="24%" r="85%"><stop offset="0" stop-color="${light}"/><stop offset=".48" stop-color="${c}"/><stop offset="1" stop-color="${dark}"/></radialGradient><filter id="${uid}-texture" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".34" numOctaves="3" seed="7" result="noise"/><feColorMatrix in="noise" type="saturate" values="0" result="grain"/><feComposite in="grain" in2="SourceGraphic" operator="in" result="clipped"/><feBlend in="SourceGraphic" in2="clipped" mode="soft-light"/></filter></defs><g transform="rotate(${config.tilt} 320 360)"><g fill="${fill}" stroke="${config.form === 'sprout' ? dark : 'none'}">${shape(config.form)}</g>${texture}${inner}${shine}<ellipse cx="254" cy="371" rx="19" ry="9" fill="#990011" opacity=".09"/><ellipse cx="386" cy="371" rx="19" ry="9" fill="#990011" opacity=".09"/>${eyes}${mouth}${accessory}</g></svg>`
+        }
+        byId('forms').innerHTML = forms
+          .map(
+            ([id, label]) =>
+              `<button class="form-option" data-form="${id}" aria-label="${label}" aria-pressed="false">${avatar({ ...defaults, form: id, accessory: 'none', finish: 'satin' }, true)}${label}</button>`,
+          )
+          .join('')
+        byId('swatches').innerHTML = colours
+          .map(
+            ([label, hex]) =>
+              `<button class="swatch" data-colour="${hex}" aria-label="${label}" aria-pressed="false" style="--swatch:${hex}"><i aria-hidden="true"></i>${label}</button>`,
+          )
+          .join('')
+        byId('finishes').innerHTML = finishes
+          .map(
+            ([id, label, description]) =>
+              `<button class="option" data-finish="${id}" aria-pressed="false"><b>${label}</b><small>${description}</small></button>`,
+          )
+          .join('')
+        byId('expressions').innerHTML = expressions
+          .map(
+            ([id, label, icon]) =>
+              `<button class="expression" data-expression="${id}" aria-pressed="false"><span aria-hidden="true">${icon}</span>${label}</button>`,
+          )
+          .join('')
+        byId('accessories').innerHTML = accessories
+          .map(
+            ([id, label]) => `<button class="accessory" data-accessory="${id}" aria-pressed="false">${label}</button>`,
+          )
+          .join('')
+        function render() {
+          byId('stage').innerHTML = avatar()
+          for (const key of ['form', 'colour', 'finish', 'expression', 'accessory']) {
+            document
+              .querySelectorAll('[data-' + key + ']')
+              .forEach((button) => button.setAttribute('aria-pressed', String(button.dataset[key] === state[key])))
+          }
+          byId('custom-colour').value = state.colour
+          byId('colour-value').textContent = state.colour.toUpperCase()
+          byId('tilt').value = String(state.tilt)
+          byId('tilt-value').textContent = Math.round(state.tilt) + '°'
+          byId('character-name').textContent =
+            forms.find(([id]) => id === state.form)[1] + ' · ' + expressions.find(([id]) => id === state.expression)[1]
+          byId('character-details').textContent =
+            (colours.find(([, hex]) => hex === state.colour)?.[0] || 'Custom colour') +
+            ' · ' +
+            finishes.find(([id]) => id === state.finish)[1]
+          try {
+            localStorage.setItem(storageKey, JSON.stringify(state))
+          } catch {
+            /* Optional persistence. */
+          }
+        }
+        function selectStep(index) {
+          step = index
+          document.querySelectorAll('[data-step]').forEach((button) => {
+            const active = Number(button.dataset.step) === step
+            button.classList.toggle('active', active)
+            if (active) button.setAttribute('aria-current', 'step')
+            else button.removeAttribute('aria-current')
+          })
+          document.querySelectorAll('[data-panel]').forEach((panel) => {
+            panel.hidden = Number(panel.dataset.panel) !== step
+          })
+          byId('next-label').textContent = ['Next: Colour', 'Next: Finish', 'Next: Personality', 'Back to Form'][step]
+        }
+        document
+          .querySelectorAll('[data-step]')
+          .forEach((button) => button.addEventListener('click', () => selectStep(Number(button.dataset.step))))
+        for (const key of ['form', 'colour', 'finish', 'expression', 'accessory'])
+          document.querySelectorAll('[data-' + key + ']').forEach((button) =>
+            button.addEventListener('click', () => {
+              state[key] = button.dataset[key]
+              render()
+            }),
+          )
+        byId('next-step').addEventListener('click', () => selectStep((step + 1) % 4))
+        byId('custom-colour').addEventListener('input', (event) => {
+          state.colour = event.target.value
+          render()
+        })
+        byId('tilt').addEventListener('input', (event) => {
+          state.tilt = Number(event.target.value)
+          render()
+        })
+        byId('reset').addEventListener('click', () => {
+          state = { ...defaults }
+          render()
+          selectStep(0)
+          notify('Back to your first little dot.')
+        })
+        byId('randomize').addEventListener('click', () => {
+          const pick = (list) => list[Math.floor(Math.random() * list.length)][0]
+          state = {
+            form: pick(forms),
+            colour: colours[Math.floor(Math.random() * colours.length)][1],
+            finish: pick(finishes),
+            expression: pick(expressions),
+            accessory: pick(accessories),
+            tilt: 0,
+          }
+          render()
+          notify('A new little character, just for you.')
+        })
+        let pointerStart = null
+        byId('stage').addEventListener('pointerdown', (event) => {
+          pointerStart = { x: event.clientX, tilt: state.tilt, id: event.pointerId }
+          byId('stage').setPointerCapture(event.pointerId)
+        })
+        byId('stage').addEventListener('pointermove', (event) => {
+          if (!pointerStart || event.pointerId !== pointerStart.id) return
+          state.tilt = Math.round(
+            Math.max(-16, Math.min(16, pointerStart.tilt + (event.clientX - pointerStart.x) / 10)),
+          )
+          render()
+        })
+        for (const name of ['pointerup', 'pointercancel', 'lostpointercapture'])
+          byId('stage').addEventListener(name, () => {
+            pointerStart = null
+          })
+        function download(blob, filename) {
+          const url = URL.createObjectURL(blob)
+          const link = document.createElement('a')
+          link.href = url
+          link.download = filename
+          link.click()
+          setTimeout(() => URL.revokeObjectURL(url), 10000)
+        }
+        const filename = (extension) => 'wwt-' + state.form + '-avatar.' + extension
+        byId('download-svg').addEventListener('click', () => {
+          download(new Blob([avatar()], { type: 'image/svg+xml' }), filename('svg'))
+          notify('Your editable SVG is ready.')
+        })
+        byId('download-png').addEventListener('click', async () => {
+          const button = byId('download-png')
+          button.disabled = true
+          button.setAttribute('aria-busy', 'true')
+          const url = URL.createObjectURL(new Blob([avatar()], { type: 'image/svg+xml' }))
+          try {
+            const img = new Image()
+            await new Promise((resolve, reject) => {
+              img.onload = resolve
+              img.onerror = reject
+              img.src = url
+            })
+            const canvas = document.createElement('canvas')
+            canvas.width = 1024
+            canvas.height = 1024
+            canvas.getContext('2d').drawImage(img, 0, 0, 1024, 1024)
+            const png = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'))
+            if (!png) throw new Error('PNG export failed')
+            download(png, filename('png'))
+            notify('Your transparent 1024 × 1024 PNG is ready.')
+          } catch {
+            notify('Could not export PNG. Please try again or export SVG.')
+          } finally {
+            URL.revokeObjectURL(url)
+            button.disabled = false
+            button.removeAttribute('aria-busy')
+          }
+        })
+        byId('download-html').addEventListener('click', () => {
+          const clone = document.documentElement.cloneNode(true)
+          clone.querySelector('#initial-state').textContent = JSON.stringify(state)
+          clone.querySelector('#toast').textContent = ''
+          download(new Blob(['<!doctype html>\n' + clone.outerHTML], { type: 'text/html' }), 'wwt-avatar-maker.html')
+          notify('Saved the complete maker with your current design.')
+        })
+        byId('copy-svg').addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(avatar())
+            notify('SVG copied. Paste it into your project.')
+          } catch {
+            notify('Clipboard unavailable. Use Export SVG to save your design.')
+          }
+        })
+        render()
+        selectStep(0)
+      })()
+    </script>
+  </body>
+</html>
