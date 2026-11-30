@@ -1,0 +1,64 @@
+{
+  "basePublished": null,
+  "skill": {
+    "slug": "wwt-avatar-maker",
+    "title": "WWT Avatar Maker",
+    "version": "1.0.0",
+    "summary": "Make a character with a little personality.",
+    "description": "Create a playful avatar in your browser. Pick from eight original character forms, choose a palette or your own colour, and add a finish, expression and accessory. Export a transparent 1024 px PNG or an editable SVG.",
+    "output": "Web",
+    "free": true,
+    "featured": true,
+    "origin": "wwt",
+    "thumbnail": "/skills/wwt-avatar-maker/preview-01.png",
+    "videoUrl": "/api/media/r2/skills/wwt-avatar-maker/demo.mp4",
+    "comparison": {
+      "before": {
+        "description": "The butter-yellow Dot in a flat finish with no accessories.",
+        "imageUrl": "/images/skill-examples/wwt-avatar-before.webp"
+      },
+      "after": {
+        "description": "A finished vector character with a soft-plush texture, ready to export as PNG or SVG.",
+        "imageUrl": "/skills/wwt-avatar-maker/preview-01.png"
+      },
+      "credit": "What’s That"
+    },
+    "images": [
+      {
+        "url": "/skills/wwt-avatar-maker/preview-02.png",
+        "alt": "An alternative character colour and accessory combination"
+      },
+      {
+        "url": "/skills/wwt-avatar-maker/preview-03.png",
+        "alt": "Another original avatar made with the WWT maker"
+      }
+    ],
+    "runsIn": ["Claude Code", "Codex", "Cursor"],
+    "generatesWith": ["Browser"],
+    "roles": ["Designer", "Content creator", "Founder"],
+    "useCases": ["Brand assets", "UI design", "Site pages"],
+    "tags": ["Avatar", "Character", "Browser tool"],
+    "whatYouGet": [
+      "A standalone browser maker with eight original forms, eight palettes and custom colours.",
+      "Four finishes, four expressions and six accessories, plus random combinations and tilt controls.",
+      "Transparent 1024 px PNG and editable SVG exports, with the complete maker source and agent Skill."
+    ],
+    "goodFit": [
+      "Profile pictures and playful brand characters made with a consistent shape and colour palette.",
+      "Designers and creators building a matching set of avatars, stickers or simple mascots.",
+      "A starting point for a custom character tool you can rebrand or add to your own website."
+    ],
+    "notFor": [
+      "Photorealistic portraits or detailed likenesses of real people.",
+      "3D modelling, rigged characters or animated video.",
+      "A hosted avatar service or image-generation API."
+    ],
+    "requirements": [
+      "A current desktop or mobile browser",
+      "An AI coding agent if you want to customise the source"
+    ],
+    "testedWith": "Tested in Chromium. Runs locally without an API key.",
+    "updatedAt": "2026-10-02",
+    "faq": []
+  }
+}

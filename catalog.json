@@ -1,0 +1,203 @@
+{
+  "references": [
+    {
+      "slug": "adobe-agent-skills",
+      "title": "Adobe Agent Skills",
+      "source": "https://github.com/aedev-tools/adobe-agent-skills"
+    },
+    {
+      "slug": "agent-sprite-forge",
+      "title": "Agent Sprite Forge",
+      "source": "https://github.com/0x0funky/agent-sprite-forge"
+    },
+    {
+      "slug": "ai-design-skills",
+      "title": "AI Design Skills",
+      "source": "https://github.com/elayadesign/ai-design-skills"
+    },
+    {
+      "slug": "ai-website-cloner",
+      "title": "AI Website Cloner",
+      "source": "https://github.com/JCodesMore/ai-website-cloner-template"
+    },
+    {
+      "slug": "app-store-screenshots",
+      "title": "App Store Screenshots",
+      "source": "https://github.com/ParthJadhav/app-store-screenshots"
+    },
+    {
+      "slug": "apple-design-skill",
+      "title": "Apple Design Skill",
+      "source": "https://github.com/emilkowalski/skills/blob/main/skills/apple-design/SKILL.md"
+    },
+    {
+      "slug": "baoyu-design",
+      "title": "Baoyu Design",
+      "source": "https://github.com/JimLiu/baoyu-design"
+    },
+    {
+      "slug": "blank-page",
+      "title": "Blank Page",
+      "source": "https://github.com/StewdioAI/blank-page"
+    },
+    {
+      "slug": "bs-creatormotion-type-title-takeover",
+      "title": "CreatorMotion · Title Scene Takeover",
+      "websiteVersion": "1.1.0",
+      "source": "https://skillry.dev/skills/bs-creatormotion-type-title-takeover"
+    },
+    {
+      "slug": "bs-dot-avatar-maker",
+      "title": "Dot Avatar Maker",
+      "websiteVersion": "1.2.0",
+      "source": "https://skillry.dev/skills/bs-dot-avatar-maker"
+    },
+    {
+      "slug": "bs-field-notes-deck",
+      "title": "Field Notes Deck",
+      "websiteVersion": "1.2.0",
+      "source": "https://skillry.dev/skills/bs-field-notes-deck"
+    },
+    {
+      "slug": "bs-grokbot-avatar",
+      "title": "GrokBot Avatar",
+      "websiteVersion": "1.3.0",
+      "source": "https://skillry.dev/skills/bs-grokbot-avatar"
+    },
+    {
+      "slug": "claude-animation-base",
+      "title": "Claude Animation Base",
+      "source": "https://github.com/JohnHeibel/ClaudeAnimationBase"
+    },
+    {
+      "slug": "claude-animation-skill",
+      "title": "Claude Animation Skill",
+      "source": "https://github.com/buildwithhanif/claude-animation-skill"
+    },
+    {
+      "slug": "creator-style-kit",
+      "title": "Creator Style Kit",
+      "source": "https://github.com/threeaus/creator-style-kit"
+    },
+    {
+      "slug": "dashi-motion",
+      "title": "Dashi Motion",
+      "source": "https://github.com/chuspeeism/dashi-motion"
+    },
+    {
+      "slug": "design-skills-showroom",
+      "title": "Design Skills Showroom",
+      "source": "https://xianxie6.github.io/design-skills-showroom/"
+    },
+    {
+      "slug": "design-taste-mustafa",
+      "title": "Design Taste",
+      "source": "https://github.com/madebymustafa/design-taste"
+    },
+    {
+      "slug": "emil-design-skills",
+      "title": "Emil Kowalski's Design Skills",
+      "source": "https://github.com/emilkowalski/skills"
+    },
+    {
+      "slug": "figma-ds-workflows",
+      "title": "Figma Design System Workflows",
+      "source": "https://github.com/chelswcs/figma-ds-workflows"
+    },
+    {
+      "slug": "gsap",
+      "title": "GSAP Skills",
+      "source": "https://github.com/greensock/gsap-skills"
+    },
+    {
+      "slug": "h3-storyboard",
+      "title": "H3 Storyboard Skill",
+      "source": "https://github.com/phileiny/h3-storyboard-skill"
+    },
+    {
+      "slug": "hallmark",
+      "title": "Hallmark",
+      "source": "https://github.com/Nutlope/hallmark"
+    },
+    {
+      "slug": "huashu-art-motion",
+      "title": "Huashu Art Motion",
+      "source": "https://github.com/alchaincyf/huashu-art-motion"
+    },
+    {
+      "slug": "ian-xhs-carousel",
+      "title": "Ian XHS Carousel",
+      "source": "https://github.com/helloianneo/ian-xhs-carousel"
+    },
+    {
+      "slug": "impeccable",
+      "title": "Impeccable",
+      "source": "https://impeccable.style/"
+    },
+    {
+      "slug": "launchmotion-build-anything",
+      "title": "LaunchMotion: Build Anything",
+      "source": "https://skillry.dev/skills/bs-launchmotion-ui-opening-claim-product"
+    },
+    {
+      "slug": "lemo-opuscar-swiss-motion",
+      "title": "Lemo-Opuscar",
+      "source": "https://lemomo-ai.github.io/lemo-opuscar/"
+    },
+    {
+      "slug": "match-cut",
+      "title": "Match Cut",
+      "source": "https://github.com/Sac-Y/match-cut"
+    },
+    {
+      "slug": "minimax-h3-skills",
+      "title": "MiniMax H3 Skills",
+      "source": "https://github.com/MiniMax-AI/MiniMax-H3/tree/main/skills"
+    },
+    {
+      "slug": "mono-color-skill",
+      "title": "Monocolor Editorial Print",
+      "source": "https://github.com/yanliudesign/mono-color-skill"
+    },
+    {
+      "slug": "oil-motion",
+      "title": "Oil Motion",
+      "source": "https://github.com/oil-oil/oil-motion"
+    },
+    {
+      "slug": "perfect-web-clone",
+      "title": "Perfect Web Clone",
+      "source": "https://github.com/ericshang98/perfect-web-clone-skill"
+    },
+    {
+      "slug": "site-replica",
+      "title": "Site Replica",
+      "source": "https://github.com/creght-dev/skills/tree/main/skills/site-replica"
+    },
+    {
+      "slug": "stageshow",
+      "title": "Stageshow",
+      "source": "https://benji.org/stageshow"
+    },
+    {
+      "slug": "taste-skill",
+      "title": "Taste Skill",
+      "source": "https://github.com/Leonxlnx/taste-skill"
+    },
+    {
+      "slug": "video-shotcraft",
+      "title": "Video Shotcraft",
+      "source": "https://vincentwei1021.github.io/video-shotcraft/"
+    },
+    {
+      "slug": "video-to-css-motion",
+      "title": "Video to CSS Motion",
+      "source": "https://x.com/VaneAILab/status/2126145601255657884"
+    },
+    {
+      "slug": "xilo-opus-video",
+      "title": "Xilo Opus Video",
+      "source": "https://github.com/Kianzzz/xilo-opus-video"
+    }
+  ]
+}

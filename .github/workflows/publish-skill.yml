@@ -1,0 +1,46 @@
+name: Publish Skill
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: Skill directory name
+        required: true
+        type: string
+      verify_only:
+        description: Verify the package without publishing a release
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-skill-${{ inputs.slug }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Assemble the release
+        id: package
+        env:
+          SKILL_SLUG: ${{ inputs.slug }}
+        run: node scripts/package-skill.mjs "$SKILL_SLUG" "$RUNNER_TEMP/wwt-skill"
+      - name: Publish the version
+        if: ${{ !inputs.verify_only }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.package.outputs.tag }}
+        run: |
+          gh release create "$TAG" "$RUNNER_TEMP"/wwt-skill/* \
+            --target "$GITHUB_SHA" --title "$TAG" --generate-notes --latest=false --draft
+          gh release edit "$TAG" --draft=false
