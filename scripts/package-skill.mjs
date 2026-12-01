@@ -60,6 +60,19 @@ assert.match(manifest.version ?? '', /^\d+\.\d+\.\d+$/, 'Set a numeric major.min
 if (website) {
   assert.equal(website.skill?.slug, slug, 'The website listing slug must match the Skill.')
   assert.equal(website.skill?.version, manifest.version, 'The website listing version must match the release.')
+  const { title, storefrontCopy, origin, videoUrl, thumbnail, comparison } = website.skill
+  if (origin === 'wwt') {
+    for (const name of [title, storefrontCopy?.[title]].filter(Boolean))
+      assert(!/^WWT\s/i.test(name), 'Use the product name as the display title in both languages.')
+    if (!prompt || comparison || videoUrl || website.skill.images?.length) {
+      assert(videoUrl?.trim() && thumbnail?.trim(), 'Include a finished-output video and its poster.')
+      assert(videoUrl !== comparison?.before?.videoUrl, 'Use the finished-output film for the thumbnail.')
+      assert(thumbnail !== comparison?.before?.imageUrl, 'Use a finished frame as the video poster.')
+      for (const asset of [videoUrl, thumbnail]) {
+        if (asset.startsWith('files/')) git('cat-file', '-e', `HEAD:skills/${slug}/${asset.slice(6)}`)
+      }
+    }
+  }
   writeFileSync(join(output, 'website.json'), `${JSON.stringify(website, null, 2)}\n`)
 }
 writeFileSync(join(output, 'wwt-release.json'), `${JSON.stringify(manifest, null, 2)}\n`)

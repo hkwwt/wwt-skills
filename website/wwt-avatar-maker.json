@@ -1,36 +1,38 @@
 {
   "basePublished": null,
+  "demo": "files/maker.html",
   "skill": {
     "slug": "wwt-avatar-maker",
-    "title": "WWT Avatar Maker",
-    "version": "1.0.0",
+    "title": "Avatar Maker",
+    "version": "1.1.0",
     "summary": "Make a character with a little personality.",
     "description": "Create a playful avatar in your browser. Pick from eight original character forms, choose a palette or your own colour, and add a finish, expression and accessory. Export a transparent 1024 px PNG or an editable SVG.",
     "output": "Web",
     "free": true,
     "featured": true,
     "origin": "wwt",
-    "thumbnail": "/skills/wwt-avatar-maker/preview-01.png",
-    "videoUrl": "/api/media/r2/skills/wwt-avatar-maker/demo.mp4",
+    "thumbnail": "files/media/results.webp",
+    "videoUrl": "files/media/results.mp4",
+    "previewAlt": "Six exported vector characters appear as a cast, round profile icons and illustrated prints.",
     "comparison": {
       "before": {
         "description": "The butter-yellow Dot in a flat finish with no accessories.",
-        "imageUrl": "/images/skill-examples/wwt-avatar-before.webp"
+        "imageUrl": "files/media/before.webp"
       },
       "after": {
         "description": "A finished vector character with a soft-plush texture, ready to export as PNG or SVG.",
-        "imageUrl": "/skills/wwt-avatar-maker/preview-01.png"
+        "imageUrl": "files/media/after.webp"
       },
       "credit": "What’s That"
     },
     "images": [
       {
-        "url": "/skills/wwt-avatar-maker/preview-02.png",
-        "alt": "An alternative character colour and accessory combination"
+        "url": "files/media/profile-icons.webp",
+        "alt": "Six profile icons with different expressions, finishes and accessories."
       },
       {
-        "url": "/skills/wwt-avatar-maker/preview-03.png",
-        "alt": "Another original avatar made with the WWT maker"
+        "url": "files/media/character-prints.webp",
+        "alt": "Six original vector portraits presented as a matching set of art prints."
       }
     ],
     "runsIn": ["Claude Code", "Codex", "Cursor"],
@@ -58,7 +60,13 @@
       "An AI coding agent if you want to customise the source"
     ],
     "testedWith": "Tested in Chromium. Runs locally without an API key.",
-    "updatedAt": "2026-10-02",
+    "updatedAt": "2026-12-01",
+    "storefrontCopy": {
+      "Avatar Maker": "頭像製作器",
+      "Six exported vector characters appear as a cast, round profile icons and illustrated prints.": "六款向量角色以合照、圓形頭像及插畫印刷品呈現。",
+      "Six profile icons with different expressions, finishes and accessories.": "六款頭像展示不同表情、質感與配件。",
+      "Six original vector portraits presented as a matching set of art prints.": "六款原創向量肖像組成一套風格一致的插畫印刷品。"
+    },
     "faq": []
   }
 }

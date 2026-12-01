@@ -3,10 +3,10 @@ name: bs-field-notes-deck
 description: Design an editable photographic field-notes deck from observations or workshop notes. Produce a full-bleed notched cover, varied editorial interior slides, a portable HTML presentation and a landscape PDF.
 license: MIT
 metadata:
-  version: '2.1.0'
+  version: '2.2.0'
 ---
 
-# WWT Field Deck
+# Field Deck
 
 Open `studio.html` to see the seven-slide coastal ride. Match photographs to the user's subject. Prepare a wide environmental cover with the subject to one side, a closer action photograph and a small detail or object study. Use the user's images, original generation or images cleared for the presentation. The bundled WWT photographs cover a coastal cycling workshop.
 

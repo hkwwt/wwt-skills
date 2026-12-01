@@ -3,10 +3,10 @@ name: bs-dot-avatar-maker
 description: Sculpt and rotate a small plush mascot with a real fibre coat, glossy bead eyes and fitted accessories. Export a transparent portrait at a chosen angle or an offline interactive turntable.
 license: MIT
 metadata:
-  version: '2.1.0'
+  version: '2.2.0'
 ---
 
-# WWT 3D Character Studio
+# 3D Character Studio
 
 Open `studio.html` in a current browser with WebGL enabled. The studio builds its own geometry and works offline.
 

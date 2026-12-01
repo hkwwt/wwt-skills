@@ -1,12 +1,12 @@
 {
   "basePublished": {
-    "version": "1.2.0"
+    "version": "2.1.0"
   },
   "demo": "files/studio.html",
   "skill": {
     "slug": "bs-dot-avatar-maker",
-    "version": "2.1.0",
-    "title": "WWT 3D Character Studio",
+    "version": "2.2.0",
+    "title": "3D Character Studio",
     "origin": "wwt",
     "sourceName": "Skillry",
     "sourceUrl": "https://skillry.dev/skills/bs-dot-avatar-maker",
@@ -15,9 +15,9 @@
     "output": "Web",
     "summary": "Make a rotatable character and export it at the angle you want.",
     "description": "Turn a golden cloud with a top hat and monocle or a lavender rabbit with a ribbon bow. Edit the body, pile length and accessory, then inspect the actual geometry from the front, side and rear.",
-    "thumbnail": "files/media/after.webp",
-    "previewAlt": "The same cloud rotates with a short fibre coat, bead eyes, a felt top hat and a gold monocle.",
-    "videoUrl": "files/media/after.mp4",
+    "thumbnail": "files/media/results.webp",
+    "previewAlt": "Six characters turn together: a golden cloud, lavender rabbit, clay fox, mint sprout, blue headphone capsule and pink orb.",
+    "videoUrl": "files/media/results.mp4",
     "comparison": {
       "before": {
         "description": "The golden cloud in smooth clay before fitting its fur, top hat and monocle.",
@@ -33,12 +33,16 @@
     },
     "images": [
       {
-        "url": "files/media/bluebell.webp",
-        "alt": "Bluebell with long lavender fur, pink inner ears and a coral ribbon bow."
+        "url": "files/media/results.webp",
+        "alt": "Six finished toy characters together, with plush, clay, ceramic and vinyl surfaces."
       },
       {
-        "url": "files/media/mint-sprout.webp",
-        "alt": "A mint sprout character with a short plush coat and two leaves."
+        "url": "files/media/six-profiles.webp",
+        "alt": "A six-character profile sheet shows how the ears, hat, headphones and orbiting spheres project from the bodies."
+      },
+      {
+        "url": "files/media/six-cards.webp",
+        "alt": "Six toy portraits on individual collector cards."
       }
     ],
     "useCases": [
@@ -83,7 +87,11 @@
     "usagePrompt": "Make a golden plush cloud with a top hat and monocle. Show the front and side and export a transparent portrait.",
     "usagePromptZh": "製作戴禮帽與單片眼鏡的金黃絨毛雲朵，展示正面與側面並匯出透明肖像。",
     "storefrontCopy": {
-      "WWT 3D Character Studio": "WWT 3D 角色工作室",
+      "3D Character Studio": "3D 角色工作室",
+      "Six characters turn together: a golden cloud, lavender rabbit, clay fox, mint sprout, blue headphone capsule and pink orb.": "六個公仔一起轉動，包括金色雲朵、淡紫兔子、黏土狐狸、薄荷綠嫩芽、戴耳機的藍色膠囊與粉紅星球。",
+      "Six finished toy characters together, with plush, clay, ceramic and vinyl surfaces.": "六款玩具角色合照，展示絨毛、黏土、陶瓷及軟膠質感。",
+      "A six-character profile sheet shows how the ears, hat, headphones and orbiting spheres project from the bodies.": "六款角色的側面合照，可看清耳朵、禮帽、耳機與環繞球體的立體造型。",
+      "Six toy portraits on individual collector cards.": "六款玩具肖像各自印在一張收藏卡上。",
       "Make a rotatable character and export it at the angle you want.": "設計可旋轉的角色，並以想要的角度匯出。",
       "WWT’s original soft-toy concept study for Squishmallows.": "WWT 以 Squishmallows 軟玩具類別為題，製作的原創概念示範。",
       "Transparent 1024 × 1024 PNG, interactive offline HTML and settings JSON.": "1024 × 1024 透明 PNG、離線可旋轉 HTML 及設定 JSON。",

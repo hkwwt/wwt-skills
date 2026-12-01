@@ -1,12 +1,12 @@
 {
   "basePublished": {
-    "version": "1.3.0"
+    "version": "2.1.0"
   },
   "demo": "files/studio.html",
   "skill": {
     "slug": "bs-grokbot-avatar",
-    "version": "2.1.0",
-    "title": "WWT Mascot Brief",
+    "version": "2.2.0",
+    "title": "Mascot Brief",
     "origin": "wwt",
     "sourceName": "Skillry",
     "sourceUrl": "https://skillry.dev/skills/bs-grokbot-avatar",
@@ -15,9 +15,9 @@
     "output": "Image",
     "summary": "Make a flat mascot and a matching soft-vinyl study.",
     "description": "Turn a flat mark into a soft-vinyl bust. The outline becomes sculpted hair or headwear around a warm face. Generate your own with an image-capable agent, or compare and export eight WWT examples offline.",
-    "thumbnail": "files/media/after.webp",
-    "previewAlt": "Clover’s four green lobes become moulded hair around a warm face, with cheeks, a neck and a rolled collar.",
-    "videoUrl": "files/media/after.mp4",
+    "thumbnail": "files/media/results.webp",
+    "previewAlt": "Six finished vinyl mascots appear together as studio portraits, collector cards and round profile badges.",
+    "videoUrl": "files/media/results.mp4",
     "comparison": {
       "before": {
         "description": "Clover starts as four green lobes and two white capsule eyes on charcoal.",
@@ -31,12 +31,16 @@
     },
     "images": [
       {
-        "url": "files/media/flat-set.webp",
-        "alt": "Six source marks for the sun, spark, butterfly, mushroom, diver and moon characters."
+        "url": "files/media/vinyl-set.webp",
+        "alt": "Six vinyl busts inspired by a sun, spark, butterfly, mushroom, diver and crescent moon."
       },
       {
-        "url": "files/media/vinyl-set.webp",
-        "alt": "The same six characters as finished vinyl portraits with distinct hair, hats and accessories."
+        "url": "files/media/six-cards.webp",
+        "alt": "Six character portraits mounted as a set of collector cards."
+      },
+      {
+        "url": "files/media/six-badges.webp",
+        "alt": "Six circular profile badges with colour-coded backgrounds."
       }
     ],
     "useCases": [
@@ -83,7 +87,11 @@
     "usagePrompt": "Turn my flat mascot into a soft-vinyl bust. Preserve the major shapes and eye tilt, then show my input beside the finished portrait.",
     "usagePromptZh": "將我的平面吉祥物做成軟膠半身像，保留主要輪廓和眼睛角度，並將原圖與成品並排展示。",
     "storefrontCopy": {
-      "WWT Mascot Brief": "WWT 吉祥物設計指南",
+      "Mascot Brief": "吉祥物設計指南",
+      "Six finished vinyl mascots appear together as studio portraits, collector cards and round profile badges.": "六個軟膠吉祥物同框，展示棚拍肖像、收藏卡與圓形頭像三種用法。",
+      "Six vinyl busts inspired by a sun, spark, butterfly, mushroom, diver and crescent moon.": "太陽、閃電、蝴蝶、蘑菇、潛水員及彎月化成六個軟膠半身公仔。",
+      "Six character portraits mounted as a set of collector cards.": "六款角色肖像組成一套收藏卡。",
+      "Six circular profile badges with colour-coded backgrounds.": "六個圓形頭像以不同底色配搭各款角色。",
       "Make a flat mascot and a matching soft-vinyl study.": "製作平面吉祥物及同一角色的軟膠質感版本。",
       "An original mascot direction or a consistent set of characters for a brand.": "為品牌建立原創吉祥物方向，或製作一系列風格一致的角色。",
       "Tested in Chromium with local inputs and offline export.": "已在 Chromium 使用本機素材測試離線匯出。",

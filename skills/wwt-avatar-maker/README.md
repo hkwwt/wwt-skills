@@ -1,4 +1,4 @@
-# WWT Avatar Maker
+# Avatar Maker
 
 An original, free browser tool for creating little vector characters. Open `maker.html` to start. Everything runs locally; there is no account, build step, external dependency or upload.
 

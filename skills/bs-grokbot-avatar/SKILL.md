@@ -3,10 +3,10 @@ name: bs-grokbot-avatar
 description: Turn a flat mascot, logo character or two-eyed silhouette into a sculpted soft-vinyl bust with an image-editing agent. Includes a local studio for comparing, recolouring and exporting matched examples.
 license: MIT
 metadata:
-  version: '2.1.0'
+  version: '2.2.0'
 ---
 
-# WWT Mascot Brief
+# Mascot Brief
 
 For a new character, use the host's image editing or reference-image generation tool. Deliver the rendered portrait and its source together. The standalone `studio.html` opens offline for the included examples.
 

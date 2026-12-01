@@ -1,12 +1,12 @@
 {
   "basePublished": {
-    "version": "1.1.0"
+    "version": "2.1.0"
   },
   "demo": "files/studio.html",
   "skill": {
     "slug": "bs-creatormotion-type-title-takeover",
-    "version": "2.1.0",
-    "title": "WWT Title Studio",
+    "version": "2.2.0",
+    "title": "Title Studio",
     "origin": "wwt",
     "sourceName": "Skillry",
     "sourceUrl": "https://skillry.dev/skills/bs-creatormotion-type-title-takeover",
@@ -15,9 +15,9 @@
     "output": "Video",
     "summary": "Make a short animated title, with your own footage if needed.",
     "description": "Punch an oversized condensed headline in behind a camera operator, then cut to a clean reading card at 1.8 seconds. Change the headline, footage and palette and export the timed scene.",
-    "thumbnail": "files/media/after.webp",
-    "previewAlt": "START SMALL appears behind the lens and hands, then holds the same position in dark ink after the hard cut.",
-    "videoUrl": "files/media/after.mp4",
+    "thumbnail": "files/media/results.webp",
+    "previewAlt": "Three finished motion titles cut from the camera shot to cream, vermilion and blue reading cards.",
+    "videoUrl": "files/media/results.mp4",
     "comparison": {
       "before": {
         "description": "A camera operator in a red jacket holds a vintage camera. The untitled plate uses the same framing and push-in.",
@@ -85,7 +85,8 @@
     "usagePrompt": "Place my headline behind the presenter, cut to a pale reading card at 1.8 seconds and export the opener.",
     "usagePromptZh": "讓標題從人物身後出現，於 1.8 秒切到淺色閱讀畫面，並匯出開場動畫。",
     "storefrontCopy": {
-      "WWT Title Studio": "WWT 動態標題工作室",
+      "Title Studio": "動態標題工作室",
+      "Three finished motion titles cut from the camera shot to cream, vermilion and blue reading cards.": "三款動態標題從攝影師鏡頭切換至米白、朱紅和淺藍色字卡。",
       "Make a short animated title, with your own footage if needed.": "製作簡短的動態標題，亦可加入自己的影片。",
       "720p silent WebM at 30 fps, a PNG frame and editable project files.": "每秒 30 格的 720p 無聲 WebM、單格 PNG 及可編輯的專案檔。",
       "Tested in Chromium with local inputs and offline export.": "已在 Chromium 使用本機素材測試離線匯出。",

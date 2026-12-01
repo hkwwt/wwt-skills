@@ -3,10 +3,10 @@ name: bs-creatormotion-type-title-takeover
 description: Put oversized condensed type behind a presenter and cut to a pale reading hold at the same position. Make an editable browser scene, a 720p motion title or individual frames.
 license: MIT
 metadata:
-  version: '2.1.0'
+  version: '2.2.0'
 ---
 
-# WWT Title Studio
+# Title Studio
 
 Open `studio.html`. The default scene uses WWT’s photographed-style camera operator, with a gentle push-in. Change the headline, supporting line, palette and duration. A short phrase on one line gives the large editorial title room to breathe.
 

@@ -1,12 +1,12 @@
 {
   "basePublished": {
-    "version": "1.2.0"
+    "version": "2.1.0"
   },
   "demo": "files/studio.html",
   "skill": {
     "slug": "bs-field-notes-deck",
-    "version": "2.1.0",
-    "title": "WWT Field Deck",
+    "version": "2.2.0",
+    "title": "Field Deck",
     "origin": "wwt",
     "sourceName": "Skillry",
     "sourceUrl": "https://skillry.dev/skills/bs-field-notes-deck",
@@ -15,9 +15,9 @@
     "output": "Slides",
     "summary": "Turn observations and workshop notes into an offline presentation.",
     "description": "Build a photographic workshop deck with a notched cover, frosted caption and six different interior layouts. Bring your own photos and notes, then save the editable presentation or print a landscape PDF.",
-    "thumbnail": "files/media/after.webp",
-    "previewAlt": "The same notes become a seven-slide photo deck, from the blue-sky cycling cover to the green-highlighted recap.",
-    "videoUrl": "files/media/after.mp4",
+    "thumbnail": "files/media/results.webp",
+    "previewAlt": "Finished slides from a coastal ride, a fern field guide and an outdoor workshop kit.",
+    "videoUrl": "files/media/results.mp4",
     "comparison": {
       "before": {
         "description": "The seven workshop notes from the coastal ride, in their original order.",
@@ -32,6 +32,10 @@
       "credit": "An original WWT trail-workshop concept study for National Park Foundation."
     },
     "images": [
+      {
+        "url": "files/media/canopy-guide.webp",
+        "alt": "A fern fills the cover of a small-group nature journal."
+      },
       {
         "url": "files/media/field-kit.webp",
         "alt": "A field kit page pairs a close-up notebook photo with four sage activity cards."
@@ -83,7 +87,9 @@
     "usagePrompt": "Turn my field notes into a photo deck with a notched cover, a two-photo route page and a concise recap.",
     "usagePromptZh": "將我的觀察筆記排成攝影簡報，加入凹口封面、雙圖路線頁與簡短總結。",
     "storefrontCopy": {
-      "WWT Field Deck": "WWT 觀察筆記簡報",
+      "Field Deck": "觀察筆記簡報",
+      "Finished slides from a coastal ride, a fern field guide and an outdoor workshop kit.": "簡報成品展示海岸單車路線、蕨類觀察指南及戶外工作坊裝備。",
+      "A fern fills the cover of a small-group nature journal.": "小組自然觀察手冊以滿版蕨類照片作封面。",
       "Turn observations and workshop notes into an offline presentation.": "把觀察與工作坊筆記整理成離線簡報。",
       "An original WWT trail-workshop concept study for National Park Foundation.": "WWT 以 National Park Foundation 為題，製作的原創步道工作坊概念示範。",
       "Workshops, summaries of observations and short learning presentations.": "工作坊、觀察摘要及簡短的教學簡報。",

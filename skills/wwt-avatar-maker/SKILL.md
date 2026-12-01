@@ -1,13 +1,14 @@
 ---
 name: wwt-avatar-maker
-description: Create and customize original cute vector avatars locally with WWT Avatar Maker. Use when the user wants a mascot, avatar or character asset with transparent PNG and editable SVG exports, or wants to embed and rebrand the included offline browser tool.
+description: Create and customize original cute vector avatars locally with Avatar Maker. Use when the user wants a mascot, avatar or character asset with transparent PNG and editable SVG exports, or wants to embed and rebrand the included offline browser tool.
 license: MIT
-version: 1.0.0
+metadata:
+  version: '1.1.0'
 ---
 
-# WWT Avatar Maker
+# Avatar Maker
 
-WWT Avatar Maker is an original, self-contained browser tool for making **2D vector characters**. It uses SVG and native browser APIs. It has no dependencies, account, credits or network requests.
+Avatar Maker is WWT’s self-contained browser tool for making **2D vector characters**. It uses SVG and native browser APIs. It has no dependencies, account, credits or network requests.
 
 ## User-facing language
 
@@ -43,7 +44,7 @@ For an embed, host the file yourself and use an iframe with an accessible title,
 ```html
 <iframe
   src="/skills/wwt-avatar-maker/maker.html"
-  title="WWT Avatar Maker"
+  title="Avatar Maker"
   style="width:100%;height:900px;border:0"
 ></iframe>
 ```
