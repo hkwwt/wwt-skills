@@ -3,7 +3,7 @@ name: bs-grokbot-avatar
 description: Turn a flat mascot, logo character or two-eyed silhouette into a sculpted soft-vinyl bust with an image-editing agent. Includes a local studio for comparing, recolouring and exporting matched examples.
 license: MIT
 metadata:
-  version: '2.2.0'
+  version: '2.2.1'
 ---
 
 # Mascot Brief
@@ -16,6 +16,8 @@ For a new character, use the host's image editing or reference-image generation 
 4. Inspect both at the same square size. Count the signature shapes again. Check the eye angle, the edge where the fringe overlaps the face, the neck and the shadow where the bust rests. If an identifying shape disappears or the result still reads as a shaded badge, revise the image with both references. Export the final portrait as a raster image.
 
 In `studio.html`, choose Clover or Brewdrop to recolour the pair and export a flat SVG or 1024 px portrait PNG. Six other paired character studies are available. For your own artwork, load the flat file, save the brief, generate with the host, then load the finished portrait to compare or export. A text-only host can prepare the brief and the source for an image-capable host.
+
+For a collection, keep the flat marks and the final portraits in matching positions. The included Wonder Club showcase uses the portraits as website activity guides, featured characters on an event poster, and profile choices in a mobile app. The fictional club takes inspiration from [NASA Space Place](https://spaceplace.nasa.gov/). Cut between still images when assembling the result reel to preserve the generated artwork.
 
 Visual reference: [Skillry · GrokBot Avatar](https://skillry.dev/skills/bs-grokbot-avatar). The included portraits, flat studies and studio are WWT’s own work. Brewdrop is an independent Blue Bottle Coffee concept study.
 

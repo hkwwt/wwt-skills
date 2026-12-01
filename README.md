@@ -8,9 +8,9 @@ Agent Skills by [What was that](https://hkwwt.com/skills). Each Skill lives in `
 | --- | --- | --- |
 | Avatar Maker · 頭像製作器 | [`wwt-avatar-maker`](skills/wwt-avatar-maker) | [v1.1.0](https://github.com/hkwwt/wwt-skills/releases/tag/wwt-avatar-maker-v1.1.0) |
 | Title Studio · 動態標題工作室 | [`bs-creatormotion-type-title-takeover`](skills/bs-creatormotion-type-title-takeover) | [v2.2.0](https://github.com/hkwwt/wwt-skills/releases/tag/bs-creatormotion-type-title-takeover-v2.2.0) |
-| 3D Character Studio · 3D 角色工作室 | [`bs-dot-avatar-maker`](skills/bs-dot-avatar-maker) | [v2.3.0](https://github.com/hkwwt/wwt-skills/releases/tag/bs-dot-avatar-maker-v2.3.0) |
+| 3D Character Studio · 3D 角色工作室 | [`bs-dot-avatar-maker`](skills/bs-dot-avatar-maker) | [v2.3.1](https://github.com/hkwwt/wwt-skills/releases/tag/bs-dot-avatar-maker-v2.3.1) |
 | Field Deck · 觀察筆記簡報 | [`bs-field-notes-deck`](skills/bs-field-notes-deck) | [v2.2.0](https://github.com/hkwwt/wwt-skills/releases/tag/bs-field-notes-deck-v2.2.0) |
-| Mascot Brief · 吉祥物設計指南 | [`bs-grokbot-avatar`](skills/bs-grokbot-avatar) | [v2.2.0](https://github.com/hkwwt/wwt-skills/releases/tag/bs-grokbot-avatar-v2.2.0) |
+| Mascot Brief · 吉祥物設計指南 | [`bs-grokbot-avatar`](skills/bs-grokbot-avatar) | [v2.2.1](https://github.com/hkwwt/wwt-skills/releases/tag/bs-grokbot-avatar-v2.2.1) |
 
 The [catalog](catalog.json) links to the creators of the external Skills and prompts curated by WWT. Their releases are available from their publishers.
 
@@ -40,6 +40,10 @@ If you installed the ZIP manually, back up any changes you made before switching
 Use the product name as its display title in both languages. Put the maker in `origin`. Set `videoUrl` to a finished-output film and `thumbnail` to a finished frame from it. Show several distinct applications of the Skill. Keep the matched input and result in `comparison`. For 3D Character Studio and Mascot Brief, compose six different finished characters in a single image and check the six-up framing in the video thumbnail.
 
 中英文標題均使用產品名稱，製作者填入 `origin`。將只展示成品的影片填入 `videoUrl`，並以片中的成品畫面作 `thumbnail`。用不同例子展示實際用途。原稿與成品配對放在 `comparison`。3D 角色工作室及吉祥物設計指南各以一張圖同時呈現六個不同角色，並確認六個角色在影片縮圖中完整可見。
+
+Use the gallery for distinct applications of the actual output, such as a website, print poster, app screen or packaging. Give each example its own purpose and composition. Keep the character lineup in the comparison and opening frame. Both sides of a character comparison show the same six characters in the same positions. For generated stills, keep the artwork still within each shot. For real 3D, record a turntable from the working model. Set the output category to what the Skill delivers.
+
+圖集應展示實際成品在不同媒介中的用法，例如網站、印刷海報、App 畫面或包裝，並按各自的用途設計構圖。六個角色在對照兩邊的順序和位置要一致，成品合照亦用作示範片首幀。生成圖片在每個鏡頭內維持靜止，真正的 3D 作品則錄製模型轉台。分類按 Skill 交付的成品設定。
 
 To regenerate a reel, run `node scripts/render-result-demos.cjs <slug>` with Playwright, Chromium and FFmpeg available locally. `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome` selects an installed Chrome browser. The renderer opens the packaged tool and writes the film and stills into its `media/` folder.
 

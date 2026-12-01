@@ -4,6 +4,7 @@ const { mkdtemp, mkdir, readFile, rm, writeFile } = require('node:fs/promises')
 const { tmpdir } = require('node:os')
 const path = require('node:path')
 const { pathToFileURL } = require('node:url')
+const { renderCharacterShowcases } = require('./render-character-showcases.cjs')
 
 const skills = path.join(__dirname, '..', 'skills')
 const width = 1280
@@ -27,16 +28,19 @@ function encode(...args) {
   execFileSync('ffmpeg', ['-nostdin', '-y', '-v', 'error', ...args], { stdio: 'inherit' })
 }
 
-async function film(dir, media, frames, inputRate, draw) {
+function framePath(dir, name, index) {
+  return path.join(dir, `${name}-${String(index).padStart(4, '0')}.webp`)
+}
+
+async function film(dir, media, frames, inputRate, draw, name = 'results') {
   for (let index = 0; index < frames; index++) {
-    const file = path.join(dir, `frame-${String(index).padStart(4, '0')}.webp`)
     const frame = await draw(index)
-    await writeFile(file, frame)
-    if (!index) await writeFile(path.join(media, 'results.webp'), frame)
+    await writeFile(framePath(dir, name, index), frame)
+    if (!index) await writeFile(path.join(media, `${name}.webp`), frame)
   }
-  encode('-framerate', String(inputRate), '-i', path.join(dir, 'frame-%04d.webp'),
+  encode('-framerate', String(inputRate), '-i', path.join(dir, `${name}-%04d.webp`),
     '-an', '-r', String(rate), '-c:v', 'libx264', '-preset', 'fast', '-crf', '19',
-    '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.join(media, 'results.mp4'))
+    '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.join(media, `${name}.mp4`))
 }
 
 async function contactSheet(page, options) {
@@ -59,7 +63,7 @@ async function contactSheet(page, options) {
       ctx.beginPath()
       ctx.rect(left, top, Math.ceil(cellWidth), cellHeight)
       ctx.clip()
-      ctx.fillStyle = kind === 'vinyl' ? '#202832' : tints[index]
+      ctx.fillStyle = tints[index]
       if (view === 'cards') ctx.fillStyle = papers[index]
       ctx.fillRect(left, top, Math.ceil(cellWidth), cellHeight)
       ctx.translate(middleX, middleY)
@@ -72,9 +76,9 @@ async function contactSheet(page, options) {
         ctx.fillStyle = '#fff9e9'
         ctx.fillRect(-143, -151, 286, 298)
         ctx.shadowColor = 'transparent'
-        size = kind === 'vinyl' ? 261 : 285
+        size = 285
       } else if (view === 'badges') {
-        ctx.fillStyle = kind === 'vinyl' ? tints[index] : '#fff9eb'
+        ctx.fillStyle = '#fff9eb'
         ctx.fillRect(-cellWidth, -cellHeight, 2 * cellWidth, 2 * cellHeight)
         const radius = 145 + 3 * wave(index * .3)
         ctx.beginPath()
@@ -84,12 +88,12 @@ async function contactSheet(page, options) {
         ctx.beginPath()
         ctx.arc(0, 0, radius, 0, 2 * Math.PI)
         ctx.clip()
-        ctx.fillStyle = kind === 'vinyl' ? '#202832' : tints[index]
+        ctx.fillStyle = tints[index]
         ctx.fillRect(-radius, -radius, 2 * radius, 2 * radius)
         size = radius * 2
       }
       if (kind === 'toy') {
-        const yaw = view === 'profile' ? 61 - index * 2 : -13 + 28 * wave(index * .24)
+        const yaw = -13 + 360 * phase
         item.renderer.paint(yaw, 8)
         ctx.save()
         ctx.scale(1, .12)
@@ -99,14 +103,9 @@ async function contactSheet(page, options) {
         ctx.fillStyle = shadow
         ctx.fillRect(-size, size * 1.9, size * 2, size)
         ctx.restore()
-      } else if (kind === 'vector') {
+      } else {
         size *= 1.15
         ctx.rotate(.035 * wave(index * .25))
-      } else if (view === 'portraits') {
-        const bg = item.edge
-        ctx.fillStyle = `rgb(${bg[0]},${bg[1]},${bg[2]})`
-        ctx.fillRect(-cellWidth, -cellHeight, 2 * cellWidth, 2 * cellHeight)
-        size = 320 + 5 * wave(index * .23)
       }
       ctx.drawImage(item.image, -size / 2, -size / 2, size, size)
       ctx.restore()
@@ -121,11 +120,15 @@ async function prepareImages(page, urls) {
       const image = new Image()
       image.src = url
       await image.decode()
-      const pixel = document.createElement('canvas').getContext('2d')
-      pixel.drawImage(image, 0, 0)
-      return { image, edge: [...pixel.getImageData(0, 0, 1, 1).data] }
+      return { image }
     }))
   }, urls)
+}
+
+async function saveShowcases(page, media, kind, artwork) {
+  const showcases = [...(await renderCharacterShowcases(page, kind, artwork))]
+  for (const [name, still] of showcases) await writeFile(path.join(media, `${name}.webp`), still)
+  return showcases.map(([, still]) => still)
 }
 
 async function toys(page, dir, media) {
@@ -138,14 +141,36 @@ async function toys(page, dir, media) {
       const image = document.createElement('canvas')
       image.width = image.height = 432
       const renderer = new ToyRenderer(image)
-      renderer.build(preset)
-      return { renderer, image }
+      return { renderer, image, preset }
     })
   })
-  const draw = (view, phase = 0) => contactSheet(page, { kind: 'toy', view, phase })
-  await writeFile(path.join(media, 'six-profiles.webp'), await draw('profile'))
-  await writeFile(path.join(media, 'six-cards.webp'), await draw('cards'))
-  await film(dir, media, 96, 16, (index) => draw('portraits', index / 96))
+  const turnFrames = 96
+  const inputRate = 16
+  for (const name of ['before', 'after']) {
+    await page.evaluate((side) => {
+      for (const { renderer, preset } of window.demoCast) {
+        renderer.build(side === 'before' ? { ...preset, finish: 'clay', accessory: 'none' } : preset)
+      }
+    }, name)
+    await film(dir, media, turnFrames, inputRate,
+      (index) => contactSheet(page, { kind: 'toy', view: 'portraits', phase: index / turnFrames }), name)
+  }
+  const artwork = await page.evaluate(() => {
+    function exportAngle({ renderer, image }, yaw, pitch) {
+      renderer.paint(yaw, pitch)
+      return image.toDataURL('image/png')
+    }
+    const bear = window.demoCast.find(({ preset }) => preset.form === 'bear')
+    return {
+      fronts: window.demoCast.map((item) => exportAngle(item, -13, 8)),
+      bearProfile: exportAngle(bear, 75, 6),
+      bearTurn: exportAngle(bear, -33, 7),
+    }
+  })
+  const showcases = await saveShowcases(page, media, 'plush', artwork)
+  const hold = inputRate * 2
+  await film(dir, media, turnFrames + hold * showcases.length, inputRate, (index) =>
+    index < turnFrames ? readFile(framePath(dir, 'after', index)) : showcases[Math.floor((index - turnFrames) / hold)])
   await page.getByRole('button', { name: 'Clover', exact: true }).click()
   const sprout = await page.evaluate(() => {
     const portrait = document.createElement('canvas')
@@ -161,19 +186,53 @@ async function toys(page, dir, media) {
 }
 
 async function mascots(page, dir, media) {
-  const portraits = []
-  for (const form of vinylCast) {
-    await page.selectOption('#form', form)
-    await page.selectOption('#finish', 'vinyl')
-    await page.waitForFunction((name) => document.querySelector('#art').dataset.view === name + '-vinyl', form)
-    portraits.push(await page.locator('#art').evaluate((canvas) => canvas.toDataURL('image/webp', .98)))
+  async function capture(mode) {
+    const portraits = []
+    for (const form of vinylCast) {
+      await page.selectOption('#form', form)
+      await page.selectOption('#finish', mode)
+      await page.waitForFunction((view) => document.querySelector('#art').dataset.view === view, `${form}-${mode}`)
+      portraits.push(await page.locator('#art').evaluate((canvas) => canvas.toDataURL('image/webp', 0.98)))
+    }
+    return portraits
   }
-  await prepareImages(page, portraits)
-  const draw = (view, phase = 0) => contactSheet(page, { kind: 'vinyl', view, phase })
-  await writeFile(path.join(media, 'six-badges.webp'), await draw('badges'))
-  await writeFile(path.join(media, 'six-cards.webp'), await draw('cards'))
-  const views = ['portraits', 'cards', 'badges']
-  await film(dir, media, 108, 15, (index) => draw(views[Math.floor(index / 36)], (index % 36) / 36))
+  async function lineup(portraits) {
+    return bytes(await page.evaluate(async (sources) => {
+      const sheet = document.createElement('canvas')
+      sheet.width = 1280
+      sheet.height = 720
+      const context = sheet.getContext('2d')
+      const portraits = await Promise.all(sources.map(async (source) => {
+        const image = new Image()
+        image.src = source
+        await image.decode()
+        return image
+      }))
+      for (const [index, image] of portraits.entries()) {
+        const column = index % 3
+        const left = Math.round(column * sheet.width / 3)
+        const right = Math.round((column + 1) * sheet.width / 3)
+        const top = Math.floor(index / 3) * 360
+        const inset = Math.round(image.width * 0.015)
+        const interior = image.width - inset * 2
+        const paintedWidth = Math.round(interior * 360 / image.height)
+        const start = left + Math.floor((right - left - paintedWidth) / 2)
+        const end = start + paintedWidth
+        context.drawImage(image, inset, 0, 1, image.height, left, top, start - left, 360)
+        context.drawImage(image, inset, 0, interior, image.height, start, top, paintedWidth, 360)
+        context.drawImage(image, inset + interior - 1, 0, 1, image.height, end, top, right - end, 360)
+      }
+      return sheet.toDataURL('image/webp', 0.94)
+    }, portraits))
+  }
+  const flat = await lineup(await capture('flat'))
+  const vinyl = await capture('vinyl')
+  const finished = await lineup(vinyl)
+  await writeFile(path.join(media, 'flat-set.webp'), flat)
+  await writeFile(path.join(media, 'vinyl-set.webp'), finished)
+  const showcases = await saveShowcases(page, media, 'mascot', { fronts: vinyl })
+  const shots = [finished, ...showcases]
+  await film(dir, media, shots.length, '4/9', (index) => shots[index])
 }
 
 async function vectors(page, dir, media) {
@@ -284,12 +343,13 @@ async function main() {
     args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
   })
   try {
+    const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 })
     for (const slug of selected.length ? selected : Object.keys(renderers)) {
       const render = renderers[slug]
       if (!render) throw new Error(`Unknown Skill: ${slug}`)
       const media = path.join(skills, slug, 'media')
       const dir = await mkdtemp(path.join(tmpdir(), 'skill-frames-'))
-      const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 })
+      const page = await context.newPage()
       try {
         await mkdir(media, { recursive: true })
         const file = render === vectors ? 'maker.html' : 'studio.html'

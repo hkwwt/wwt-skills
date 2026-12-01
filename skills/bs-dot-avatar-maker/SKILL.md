@@ -3,7 +3,7 @@ name: bs-dot-avatar-maker
 description: Sculpt and rotate a small plush mascot with a real fibre coat, glossy bead eyes and fitted accessories. Export a transparent portrait at a chosen angle or an offline interactive turntable.
 license: MIT
 metadata:
-  version: '2.3.0'
+  version: '2.3.1'
 ---
 
 # 3D Character Studio
@@ -17,7 +17,7 @@ Open `studio.html` in a current browser with WebGL enabled. The studio builds it
 3. Export a transparent 1024 × 1024 PNG at the current angle. Use **Save 3D page** to keep an offline, rotatable version. Keep the settings JSON for handoff.
 4. Check the PNG's dimensions and transparent background. Reopen the exported HTML and turn the character to confirm the settings and controls travel with it.
 
-For a matching plush collection, use short or long pile on every character. Vary the ears, face, coat markings and accessories. For a cast sheet, place six portraits together and check that the fur still reads along each silhouette at thumbnail size. The included film, profile sheet and collector cards use these six studio presets.
+For a matching plush collection, use short or long pile on every character. Vary the ears, face, coat markings and accessories. Compare the same six shapes before and after in a synchronized turntable. Apply the transparent portraits where the angles matter: the shop uses front views for recognition, the poster features three characters at print scale, and the toy box uses front and side views on separate panels.
 
 For a rig, model file, print mesh or accurate human likeness, agree on a separate workflow before promising that deliverable.
 

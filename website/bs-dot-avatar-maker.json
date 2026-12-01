@@ -1,11 +1,11 @@
 {
   "basePublished": {
-    "version": "2.2.0"
+    "version": "2.3.0"
   },
   "demo": "files/studio.html",
   "skill": {
     "slug": "bs-dot-avatar-maker",
-    "version": "2.3.0",
+    "version": "2.3.1",
     "title": "3D Character Studio",
     "origin": "wwt",
     "sourceName": "Skillry",
@@ -16,33 +16,33 @@
     "summary": "Make a rotatable character and export it at the angle you want.",
     "description": "Start with one of six plush toys, from a golden cloud in a top hat to a blue bear in padded headphones. Change its colour and coat, turn it to see the fur and stitching in profile, and export your favourite pose.",
     "thumbnail": "files/media/results.webp",
-    "previewAlt": "Six plush toys turn together. A golden cloud, lavender rabbit and orange fox sit above a mint seedling, blue headphone bear and winking pink star.",
+    "previewAlt": "Six plush toys turn together in 3D. The finished portraits then appear on a shop website, a pop-up poster and a toy box.",
     "videoUrl": "files/media/results.mp4",
     "comparison": {
       "before": {
-        "description": "The golden cloud in smooth clay before fitting its fur, top hat and monocle.",
+        "description": "The same six characters turn in smooth clay, before adding their plush coats and accessories.",
         "imageUrl": "files/media/before.webp",
         "videoUrl": "files/media/before.mp4"
       },
       "after": {
-        "description": "The same cloud rotates with a short fibre coat, bead eyes, a felt top hat and a gold monocle.",
+        "description": "The six finished toys turn at the same speed and angle, showing the fur, faces and accessories from front to back.",
         "imageUrl": "files/media/after.webp",
         "videoUrl": "files/media/after.mp4"
       },
-      "credit": "WWT’s original soft-toy concept study for Squishmallows."
+      "credit": "Pocket Pals is WWT’s fictional soft-toy collection, inspired by Squishmallows."
     },
     "images": [
       {
-        "url": "files/media/results.webp",
-        "alt": "Six plush portraits in a grid. The fox has a cream-tipped tail, the seedling wears a daisy, the bear wears headphones and the pink star wears two little gold stars."
+        "url": "files/media/shop-website.webp",
+        "alt": "An online toy shop introduces Cloud and Bluebell in its hero and shows four more plush toys on product tiles."
       },
       {
-        "url": "files/media/six-profiles.webp",
-        "alt": "Six plush toys in three-quarter view show the fox’s pointed ears, the seedling’s stitched leaves, the bear’s padded earcups and the star’s felt pins."
+        "url": "files/media/popup-poster.webp",
+        "alt": "A printed pop-up poster uses oversized portraits of Twinkle, Clementine and Clover to advertise the plush collection."
       },
       {
-        "url": "files/media/six-cards.webp",
-        "alt": "Six cream collector cards show the same plush cast against six coloured backdrops."
+        "url": "files/media/toy-packaging.webp",
+        "alt": "Tempo’s toy packaging uses a front portrait on the main panel and a side view on the spine, with the bear posed beside the box."
       }
     ],
     "useCases": [
@@ -88,12 +88,12 @@
     "usagePromptZh": "製作戴禮帽與單片眼鏡的金黃絨毛雲朵，展示正面與側面並匯出透明肖像。",
     "storefrontCopy": {
       "3D Character Studio": "3D 角色工作室",
-      "Six plush toys turn together. A golden cloud, lavender rabbit and orange fox sit above a mint seedling, blue headphone bear and winking pink star.": "六隻毛公仔一起轉動。上排是金黃雲朵、淡紫兔和橘色狐狸，下排是薄荷綠小芽、戴耳機的藍熊和眨眼的粉紅星星。",
-      "Six plush portraits in a grid. The fox has a cream-tipped tail, the seedling wears a daisy, the bear wears headphones and the pink star wears two little gold stars.": "六隻毛公仔合照。狐狸的尾巴末端有一撮奶白色長毛，小芽戴著雛菊，小熊戴著耳機，粉紅星星身上別著兩顆金色小星。",
-      "Six plush toys in three-quarter view show the fox’s pointed ears, the seedling’s stitched leaves, the bear’s padded earcups and the star’s felt pins.": "六隻毛公仔微微側身，可以看清狐狸的尖耳、嫩葉上的縫線、小熊的軟墊耳機和星星身上的毛氈別針。",
-      "Six cream collector cards show the same plush cast against six coloured backdrops.": "六張奶白色收藏卡配上六種底色，每張卡上各有一隻毛公仔。",
+      "Six plush toys turn together in 3D. The finished portraits then appear on a shop website, a pop-up poster and a toy box.": "六隻毛公仔一起立體旋轉，再展示成品如何用於網上玩具店、快閃活動海報及玩具包裝。",
+      "An online toy shop introduces Cloud and Bluebell in its hero and shows four more plush toys on product tiles.": "網上玩具店以雲朵 Cloud 和紫兔 Bluebell 作為首頁主角，下方的商品卡展示另外四隻毛公仔。",
+      "A printed pop-up poster uses oversized portraits of Twinkle, Clementine and Clover to advertise the plush collection.": "快閃活動海報放大眨眼星星、狐狸及小芽的肖像，宣傳這套毛公仔系列。",
+      "Tempo’s toy packaging uses a front portrait on the main panel and a side view on the spine, with the bear posed beside the box.": "Tempo 耳機熊的玩具盒正面放上正面肖像，側面展示側身角度，盒旁亦展示公仔本身。",
       "Make a rotatable character and export it at the angle you want.": "設計可旋轉的角色，並以想要的角度匯出。",
-      "WWT’s original soft-toy concept study for Squishmallows.": "WWT 以 Squishmallows 軟玩具類別為題，製作的原創概念示範。",
+      "Pocket Pals is WWT’s fictional soft-toy collection, inspired by Squishmallows.": "Pocket Pals 是 WWT 以 Squishmallows 為靈感設計的虛構毛公仔系列。",
       "Transparent 1024 × 1024 PNG, interactive offline HTML and settings JSON.": "1024 × 1024 透明 PNG、離線可旋轉 HTML 及設定 JSON。",
       "Profile assets, original toy concepts and families of related characters.": "頭像素材、原創玩具概念及風格一致的角色系列。",
       "Rigged models, printable meshes or automatic portraits from photographs.": "已綁定骨架的模型、可列印的網格或從照片自動生成肖像。",
@@ -103,8 +103,8 @@
       "Start with one of six plush toys, from a golden cloud in a top hat to a blue bear in padded headphones. Change its colour and coat, turn it to see the fur and stitching in profile, and export your favourite pose.": "從六隻毛公仔中選一隻，例如戴禮帽的金黃雲朵，或戴軟墊耳機的藍熊。你可以更換顏色和毛料，轉到側面查看絨毛與縫線，再匯出喜歡的角度。",
       "Make a golden plush cloud with a top hat and monocle. Show the front and side and export a transparent portrait.": "製作戴禮帽與單片眼鏡的金黃絨毛雲朵，展示正面與側面並匯出透明肖像。",
       "Six ready-to-edit plush characters and twelve body shapes, with short and long pile, clay, vinyl, ceramic and gloss finishes.": "六隻可直接修改的毛公仔、十二種身形，另有長絨、短絨、黏土、軟膠、陶瓷與亮面材質可選。",
-      "The golden cloud in smooth clay before fitting its fur, top hat and monocle.": "加上絨毛、禮帽與單片眼鏡前的金黃色光滑雲朵。",
-      "The same cloud rotates with a short fibre coat, bead eyes, a felt top hat and a gold monocle.": "同一個雲朵加上短絨毛、珠眼、呢絨禮帽和金色單片眼鏡，在畫面中旋轉。"
+      "The same six characters turn in smooth clay, before adding their plush coats and accessories.": "同樣六個角色以光滑黏土造型旋轉，此時尚未加上絨毛和配件。",
+      "The six finished toys turn at the same speed and angle, showing the fur, faces and accessories from front to back.": "六隻成品以相同速度和角度旋轉，可以從正面看到背面的絨毛、表情及配件。"
     }
   }
 }

@@ -1,11 +1,11 @@
 {
   "basePublished": {
-    "version": "2.1.0"
+    "version": "2.2.0"
   },
   "demo": "files/studio.html",
   "skill": {
     "slug": "bs-grokbot-avatar",
-    "version": "2.2.0",
+    "version": "2.2.1",
     "title": "Mascot Brief",
     "origin": "wwt",
     "sourceName": "Skillry",
@@ -16,31 +16,31 @@
     "summary": "Make a flat mascot and a matching soft-vinyl study.",
     "description": "Turn a flat mark into a soft-vinyl bust. The outline becomes sculpted hair or headwear around a warm face. Generate your own with an image-capable agent, or compare and export eight WWT examples offline.",
     "thumbnail": "files/media/results.webp",
-    "previewAlt": "Six finished vinyl mascots appear together as studio portraits, collector cards and round profile badges.",
+    "previewAlt": "Six finished vinyl portraits hold still, then cut to a club website, an event poster and a mobile guide picker.",
     "videoUrl": "files/media/results.mp4",
     "comparison": {
       "before": {
-        "description": "Clover starts as four green lobes and two white capsule eyes on charcoal.",
-        "imageUrl": "files/media/before.webp"
+        "description": "Six flat source marks introduce the sun, spark, butterfly, mushroom, diver and crescent moon.",
+        "imageUrl": "files/media/flat-set.webp"
       },
       "after": {
-        "description": "Clover’s four green lobes become moulded hair around a warm face, with cheeks, a neck and a rolled collar.",
-        "imageUrl": "files/media/after.webp"
+        "description": "The same six characters appear in the same order as soft-vinyl portraits. Their signature shapes become hair, hats and helmets.",
+        "imageUrl": "files/media/vinyl-set.webp"
       },
-      "credit": "WWT recreated the flat mark and generated the Clover portrait used in its earlier comparison. Brewdrop is a second WWT concept for Blue Bottle Coffee. Visual reference by Skillry."
+      "credit": "WWT created the six paired marks and portraits for Wonder Club, a fictional concept inspired by NASA Space Place. The studio also includes Brewdrop, an independent WWT concept for Blue Bottle Coffee. Visual reference by Skillry."
     },
     "images": [
       {
-        "url": "files/media/vinyl-set.webp",
-        "alt": "Six vinyl busts inspired by a sun, spark, butterfly, mushroom, diver and crescent moon."
+        "url": "files/media/club-website.webp",
+        "alt": "A science club’s website uses Sunburst in the welcome banner and Spark and Flutter to introduce two activities."
       },
       {
-        "url": "files/media/six-cards.webp",
-        "alt": "Six character portraits mounted as a set of collector cards."
+        "url": "files/media/event-poster.webp",
+        "alt": "A Night at the Lab poster uses Diver and Luna to advertise two hands-on ocean and space workshops."
       },
       {
-        "url": "files/media/six-badges.webp",
-        "alt": "Six circular profile badges with colour-coded backgrounds."
+        "url": "files/media/guide-onboarding.webp",
+        "alt": "A mobile app lets visitors choose from six mascot guides, then welcomes them with a portrait of the guide they picked."
       }
     ],
     "useCases": [
@@ -88,10 +88,10 @@
     "usagePromptZh": "將我的平面吉祥物做成軟膠半身像，保留主要輪廓和眼睛角度，並將原圖與成品並排展示。",
     "storefrontCopy": {
       "Mascot Brief": "吉祥物設計指南",
-      "Six finished vinyl mascots appear together as studio portraits, collector cards and round profile badges.": "六個軟膠吉祥物同框，展示棚拍肖像、收藏卡與圓形頭像三種用法。",
-      "Six vinyl busts inspired by a sun, spark, butterfly, mushroom, diver and crescent moon.": "太陽、閃電、蝴蝶、蘑菇、潛水員及彎月化成六個軟膠半身公仔。",
-      "Six character portraits mounted as a set of collector cards.": "六款角色肖像組成一套收藏卡。",
-      "Six circular profile badges with colour-coded backgrounds.": "六個圓形頭像以不同底色配搭各款角色。",
+      "Six finished vinyl portraits hold still, then cut to a club website, an event poster and a mobile guide picker.": "先展示六個靜態的軟膠肖像成品，再切換到學會網站、活動海報及手機 App 的導覽角色選擇畫面。",
+      "A science club’s website uses Sunburst in the welcome banner and Spark and Flutter to introduce two activities.": "科學學會網站在歡迎橫幅使用太陽角色 Sunburst，下方由 Spark 和 Flutter 介紹兩個活動。",
+      "A Night at the Lab poster uses Diver and Luna to advertise two hands-on ocean and space workshops.": "《實驗室之夜》海報用潛水員 Diver 和月亮 Luna 宣傳海洋與太空兩場實作工作坊。",
+      "A mobile app lets visitors choose from six mascot guides, then welcomes them with a portrait of the guide they picked.": "手機 App 讓訪客從六位吉祥物中選擇導覽角色，再用所選角色的肖像呈現歡迎畫面。",
       "Make a flat mascot and a matching soft-vinyl study.": "製作平面吉祥物及同一角色的軟膠質感版本。",
       "An original mascot direction or a consistent set of characters for a brand.": "為品牌建立原創吉祥物方向，或製作一系列風格一致的角色。",
       "Tested in Chromium with local inputs and offline export.": "已在 Chromium 使用本機素材測試離線匯出。",
@@ -102,11 +102,9 @@
       "A reference-image workflow for new characters and 1024 px portrait export.": "新角色的參考圖生成流程，以及 1024 像素肖像匯出。",
       "Printable 3D meshes or a rotating model.": "可供列印的 3D 網格或旋轉模型。",
       "Use an image-capable agent for a new portrait. The example studio runs in a current browser.": "製作新肖像需要支援圖片生成的 Agent。內建範例可在現代瀏覽器中開啟。",
-      "Clover starts as four green lobes and two white capsule eyes on charcoal.": "Clover 的原圖由四片綠色圓瓣與兩隻白色膠囊眼睛組成，背景為炭灰色。",
-      "Clover’s four green lobes become moulded hair around a warm face, with cheeks, a neck and a rolled collar.": "Clover 的四片綠瓣化成立體髮束，圍住暖膚色的臉、腮紅、短頸及捲領。",
-      "WWT recreated the flat mark and generated the Clover portrait used in its earlier comparison. Brewdrop is a second WWT concept for Blue Bottle Coffee. Visual reference by Skillry.": "WWT 重建平面原圖，並沿用早前對照中由 WWT 生成的 Clover 肖像。第二款 Brewdrop 是以 Blue Bottle Coffee 為題的原創概念，視覺參考來自 Skillry。",
-      "Six source marks for the sun, spark, butterfly, mushroom, diver and moon characters.": "太陽、閃電、蝴蝶、蘑菇、潛水員及月亮六款角色的平面原圖。",
-      "The same six characters as finished vinyl portraits with distinct hair, hats and accessories.": "六款角色各自變成具有不同髮型、頭飾與配件的軟膠半身像。"
+      "Six flat source marks introduce the sun, spark, butterfly, mushroom, diver and crescent moon.": "六個平面原圖分別是太陽、閃電、蝴蝶、蘑菇、潛水員及彎月。",
+      "The same six characters appear in the same order as soft-vinyl portraits. Their signature shapes become hair, hats and helmets.": "同樣六個角色按原本順序變成軟膠肖像，招牌輪廓轉化為髮束、帽子和頭盔。",
+      "WWT created the six paired marks and portraits for Wonder Club, a fictional concept inspired by NASA Space Place. The studio also includes Brewdrop, an independent WWT concept for Blue Bottle Coffee. Visual reference by Skillry.": "WWT 以 NASA Space Place 為靈感，為虛構的 Wonder Club 製作六組平面原圖和肖像。工作室另收錄以 Blue Bottle Coffee 為題的獨立概念 Brewdrop。視覺參考來自 Skillry。"
     }
   }
 }
