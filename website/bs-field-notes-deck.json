@@ -1,0 +1,101 @@
+{
+  "basePublished": {
+    "version": "1.2.0"
+  },
+  "demo": "files/studio.html",
+  "skill": {
+    "slug": "bs-field-notes-deck",
+    "version": "2.0.0",
+    "title": "WWT Field Deck",
+    "origin": "wwt",
+    "sourceName": "Skillry",
+    "sourceUrl": "https://skillry.dev/skills/bs-field-notes-deck",
+    "free": true,
+    "featured": true,
+    "output": "Slides",
+    "summary": "Turn observations and workshop notes into an offline presentation.",
+    "description": "Turn notes into a slide deck with original geometric artwork. Edit the source JSON and review the sequence with an overview and speaker notes. Save a portable HTML presentation or print a landscape PDF.",
+    "thumbnail": "files/media/after.webp",
+    "previewAlt": "The same three notes become a short presentation with one task per slide.",
+    "videoUrl": "",
+    "comparison": {
+      "before": {
+        "description": "The three source notes for a sample trail observation workshop.",
+        "imageUrl": "files/media/before.webp",
+        "videoUrl": "files/media/before.mp4"
+      },
+      "after": {
+        "description": "The same three notes become a short presentation with one task per slide.",
+        "imageUrl": "files/media/after.webp",
+        "videoUrl": "files/media/after.mp4"
+      },
+      "credit": "An original WWT trail-workshop concept study for National Park Foundation."
+    },
+    "images": [
+      {
+        "url": "files/media/make-a-record.webp",
+        "alt": "A slide prompting participants to record a time, place and change."
+      },
+      {
+        "url": "files/media/compare-in-pairs.webp",
+        "alt": "A discussion slide for comparing two observations."
+      }
+    ],
+    "useCases": [
+      "Presentations",
+      "Learning materials"
+    ],
+    "tags": [
+      "Slides",
+      "Workshop",
+      "Speaker notes"
+    ],
+    "runsIn": [
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "OpenCode"
+    ],
+    "generatesWith": [
+      "Browser"
+    ],
+    "roles": [
+      "Designer",
+      "Content creator"
+    ],
+    "whatYouGet": [
+      "An editable JSON format for 1–200 slides, with optional speaker notes.",
+      "Keyboard navigation, overview, offline HTML and browser print-to-PDF."
+    ],
+    "goodFit": [
+      "Workshops, summaries of observations and short learning presentations."
+    ],
+    "notFor": [
+      "Built-in PowerPoint export or turning incomplete notes into factual claims."
+    ],
+    "requirements": [
+      "A current browser and your notes."
+    ],
+    "testedWith": "Tested in Chromium with local inputs and offline export.",
+    "rights": "MIT licence for the original WWT implementation, instructions and demo media.",
+    "updatedAt": "2026-12-01",
+    "faq": [],
+    "storefrontCopy": {
+      "WWT Field Deck": "WWT 觀察筆記簡報",
+      "Turn observations and workshop notes into an offline presentation.": "把觀察與工作坊筆記整理成離線簡報。",
+      "Turn notes into a slide deck with original geometric artwork. Edit the source JSON and review the sequence with an overview and speaker notes. Save a portable HTML presentation or print a landscape PDF.": "把筆記整理成搭配原創幾何圖案的簡報。編輯來源 JSON，透過總覽及講者備註檢查簡報流程。可儲存成可離線開啟的 HTML，或列印為橫向 PDF。",
+      "The same three notes become a short presentation with one task per slide.": "將同樣三項筆記整理成短簡報，每頁呈現一個任務。",
+      "The three source notes for a sample trail observation workshop.": "步道觀察工作坊示範的三項原始筆記。",
+      "An original WWT trail-workshop concept study for National Park Foundation.": "WWT 以 National Park Foundation 為題，製作的原創步道工作坊概念示範。",
+      "A slide prompting participants to record a time, place and change.": "提示參加者記下時間、地點與一項變化的投影片。",
+      "A discussion slide for comparing two observations.": "引導比較兩項觀察結果的討論投影片。",
+      "An editable JSON format for 1–200 slides, with optional speaker notes.": "可編輯的 JSON 格式，支援 1 至 200 張投影片與選填的講者備註。",
+      "Keyboard navigation, overview, offline HTML and browser print-to-PDF.": "支援鍵盤翻頁、簡報總覽、離線 HTML 和瀏覽器列印 PDF。",
+      "Workshops, summaries of observations and short learning presentations.": "工作坊、觀察摘要及簡短的教學簡報。",
+      "Built-in PowerPoint export or turning incomplete notes into factual claims.": "直接匯出 PowerPoint，或把不完整的筆記當成事實。",
+      "A current browser and your notes.": "需要現代瀏覽器及自己的筆記。",
+      "Tested in Chromium with local inputs and offline export.": "已在 Chromium 使用本機素材測試離線匯出。",
+      "MIT licence for the original WWT implementation, instructions and demo media.": "WWT 原創程式、操作指引及示範素材採用 MIT 授權。"
+    }
+  }
+}

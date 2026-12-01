@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>WWT Mascot Brief</title>
+  <style>
+:root {
+  color-scheme: light;
+  --storefront-bg: #f6f5f2;
+  --storefront-surface: #fff;
+  --storefront-text: #181818;
+  --storefront-muted: #595959;
+  --storefront-border: #d4d1cb;
+  --storefront-accent: #990011;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --storefront-bg: #151515;
+  --storefront-surface: #222;
+  --storefront-text: #f7f5f2;
+  --storefront-muted: #bbb;
+  --storefront-border: #444;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--storefront-bg);
+  color: var(--storefront-text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 32px;
+  border-bottom: 1px solid var(--storefront-border);
+}
+h1 {
+  font-size: 25px;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+h2 {
+  font-size: 20px;
+  margin: 0 0 20px;
+}
+p {
+  color: var(--storefront-muted);
+}
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  font-weight: 750;
+  color: var(--storefront-muted);
+}
+main {
+  max-width: 1440px;
+  margin: auto;
+  padding: 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 30px;
+}
+.stage {
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  background: var(--storefront-surface);
+  border: 1px solid var(--storefront-border);
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  min-height: 520px;
+}
+.stage canvas,
+.stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 720px;
+  object-fit: contain;
+}
+.stage svg {
+  max-width: 600px;
+  aspect-ratio: 1;
+}
+aside {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  display: grid;
+  gap: 6px;
+  font-weight: 650;
+}
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  border: 1px solid var(--storefront-border);
+  border-radius: 7px;
+  background: var(--storefront-surface);
+  color: var(--storefront-text);
+  padding: 10px;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 42px;
+}
+textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+input[type='color'] {
+  width: 100%;
+  height: 42px;
+  padding: 4px;
+}
+input[type='range'] {
+  width: 100%;
+  padding: 0;
+  accent-color: var(--storefront-accent);
+}
+button {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 650;
+}
+button.primary {
+  color: #fff;
+  background: var(--storefront-accent);
+  border-color: var(--storefront-accent);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid var(--storefront-text);
+  outline-offset: 3px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.actions > * {
+  flex: 1;
+}
+.note {
+  font-size: 12px;
+  color: var(--storefront-muted);
+  margin: 0;
+}
+#status {
+  min-height: 24px;
+  font-size: 13px;
+}
+footer {
+  padding: 0 32px 25px;
+  font-size: 12px;
+  color: var(--storefront-muted);
+}
+.stage-hint {
+  position: absolute;
+  bottom: 16px;
+  left: 20px;
+  color: var(--storefront-muted);
+  font-size: 12px;
+  pointer-events: none;
+}
+.deck {
+  align-self: start;
+}
+.slide {
+  aspect-ratio: 16/9;
+  width: 100%;
+  padding: 7%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #eee8dc;
+  color: #163c39;
+  position: relative;
+  overflow: hidden;
+}
+.slide h2 {
+  font-size: clamp(22px, 4vw, 54px);
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+  max-width: 75%;
+  z-index: 1;
+}
+.slide .copy {
+  font-size: clamp(13px, 1.5vw, 22px);
+  max-width: 57%;
+  z-index: 1;
+  color: #163c39;
+}
+.slide .mark {
+  position: absolute;
+  right: -4%;
+  bottom: -15%;
+  width: 50%;
+  opacity: 0.65;
+}
+.slide .folio {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  z-index: 1;
+}
+.overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.overview button {
+  text-align: left;
+  min-height: 65px;
+}
+#notes {
+  padding: 12px;
+  border-left: 3px solid var(--storefront-accent);
+  color: var(--storefront-muted);
+  white-space: pre-line;
+}
+.motion-stage {
+  background: #111;
+  min-height: 300px;
+}
+.motion-stage canvas {
+  width: 100%;
+  aspect-ratio: 16/9;
+}
+.is-hidden {
+  display: none !important;
+}
+@media (max-width: 760px) {
+  header {
+    padding: 18px;
+    align-items: start;
+  }
+  h1 {
+    font-size: 21px;
+  }
+  main {
+    grid-template-columns: 1fr;
+    padding: 18px;
+    gap: 20px;
+  }
+  .stage {
+    min-height: 320px;
+  }
+  aside {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  aside > p,
+  aside > h2,
+  aside > .actions,
+  aside > #status,
+  aside > .wide {
+    grid-column: 1/-1;
+  }
+  footer {
+    padding: 0 18px 18px;
+  }
+  .overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .slide h2 {
+    font-size: clamp(18px, 5vw, 32px);
+  }
+  .slide .copy {
+    font-size: 12px;
+    max-width: 70%;
+  }
+  .motion-stage {
+    min-height: 0;
+  }
+}
+.print-sheet {
+  display: none;
+}
+@media print {
+  header,
+  aside,
+  footer,
+  main {
+    display: none !important;
+  }
+  body,
+  .print-sheet {
+    display: block;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+  }
+  .slide {
+    break-after: page;
+    height: 100vh;
+    aspect-ratio: auto;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  @page {
+    size: landscape;
+    margin: 0;
+  }
+}
+
+header label { min-width: 95px; }
+aside > button { width: 100%; }
+.character-stage canvas { touch-action: none; }
+.mascot-stage { min-height: 0; }
+.mascot-stage svg { max-width: min(100%, 610px); }
+.slide { overflow-wrap: anywhere; }
+@media print {
+  .print-sheet .slide:last-child { break-after: auto; }
+}
+
+
+  </style>
+</head>
+<body>
+<header><h1>WWT Mascot Brief</h1><label>Theme<select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></header>
+<main>
+  <div id="art" class="stage mascot-stage"></div>
+  <aside aria-label="Mascot settings">
+    <label>Silhouette<select id="form"></select></label>
+    <label>Body colour<input id="color" type="color"></label>
+    <label>Accent colour<input id="accent" type="color"></label>
+    <label>Preview<select id="finish"><option value="flat">Flat silhouette</option><option value="vinyl">Soft-vinyl study</option></select></label>
+    <div class="actions"><button id="flat">Export flat SVG</button><button id="vinyl" class="primary">Export vinyl SVG</button></div>
+    <button class="wide" id="brief">Save matching brief</button>
+    <p id="status" role="status"></p>
+  </aside>
+</main>
+<script id="studio-runtime">
+const initialBody = [...document.body.childNodes]
+  .filter((node) => node !== document.currentScript)
+  .map((node) => node.outerHTML ?? node.textContent)
+  .join('')
+const source = document.currentScript.textContent
+// Original WWT studio helpers. No runtime dependencies or network requests.
+const $ = (id) => document.getElementById(id)
+function download(blob, name) {
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = name
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 10000)
+}
+function escapeXml(value) {
+  return String(value).replace(
+    /[&<>"']/g,
+    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c],
+  )
+}
+function jsonText(value) {
+  return JSON.stringify(value).replace(/</g, '\\u003c')
+}
+function status(message) {
+  $('status').textContent = message
+}
+function portablePage(config) {
+  const copy = document.implementation.createHTMLDocument(document.title)
+  copy.documentElement.lang = 'en'
+  copy.head.innerHTML = document.head.innerHTML
+  copy.body.innerHTML = initialBody
+  const script = copy.createElement('script')
+  script.id = 'studio-runtime'
+  script.textContent = source.replace(/^(?:window\.WWT_INITIAL_CONFIG=.*;\n)?/, () =>
+    'window.WWT_INITIAL_CONFIG=' + jsonText(config) + ';\n',
+  )
+  copy.body.append(script)
+  return '<!doctype html>\n' + copy.documentElement.outerHTML
+}
+function applyTheme(mode) {
+  document.documentElement.dataset.theme =
+    mode === 'system' ? (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light') : mode
+}
+let theme = 'system'
+try {
+  theme = localStorage.getItem('wwt-storefront-theme') || 'system'
+} catch {}
+applyTheme(theme)
+$('theme').addEventListener('change', (event) => {
+  theme = event.target.value
+  applyTheme(theme)
+  try {
+    localStorage.setItem('wwt-storefront-theme', theme)
+  } catch {}
+})
+$('theme').value = theme
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => {
+  if (theme === 'system') applyTheme(theme)
+})
+
+const silhouettes = {
+  drop: { label: 'Brewdrop', color: '#567f9e', accent: '#f6d189', path: 'M161 44C188 77 247 112 253 184C259 238 219 270 161 270C104 270 65 239 68 191C71 134 126 99 161 44Z' },
+  dune: { label: 'Dune', color: '#cf714e', accent: '#ffe2a8', path: 'M61 127C62 85 94 61 130 84C151 53 199 58 215 92C250 89 266 121 257 154L264 199C270 239 235 268 193 261L127 267C84 272 56 239 58 204Z' },
+  seed: { label: 'Seedling', color: '#5e896e', accent: '#ecf5a8', path: 'M158 101C174 90 178 49 231 53C238 86 212 103 189 112C236 121 257 153 254 198C252 251 210 275 157 272C101 270 69 238 68 195C68 145 101 115 158 101Z' },
+  kite: { label: 'Kite', color: '#8e72af', accent: '#f0c6da', path: 'M136 60Q160 35 184 60L254 135Q277 158 258 182L184 260Q160 284 136 260L62 182Q43 158 66 135Z' },
+  tide: { label: 'Tideloop', color: '#3b9290', accent: '#fce5a5', path: 'M74 109C99 107 107 66 148 68C189 72 188 109 229 100C260 93 272 129 268 174C265 229 225 263 165 265C103 267 63 233 55 190C48 151 50 112 74 109Z' },
+  lantern: { label: 'Lantern', color: '#bc607c', accent: '#ffe3a7', path: 'M113 74Q116 44 160 44Q204 44 207 74L209 99C243 109 255 134 255 174L248 216Q240 262 194 265H126Q80 262 72 216L65 174C65 134 77 109 111 99ZM141 81L140 95H180L179 81Q176 71 160 71Q144 71 141 81Z' },
+}
+
+const form = $('form')
+const color = $('color')
+const accent = $('accent')
+const finish = $('finish')
+for (const [key, shape] of Object.entries(silhouettes)) form.add(new Option(shape.label, key))
+function selectShape() {
+  const shape = silhouettes[form.value]
+  color.value = shape.color
+  accent.value = shape.accent
+  renderMascot()
+}
+
+function mascotSvg({ shape, body, detail, vinyl }) {
+  const fill = vinyl ? 'url(#body)' : body
+  const ink = '#172734'
+  const material = vinyl
+    ? `<defs>
+        <radialGradient id="body" cx="32%" cy="21%" r="76%">
+          <stop stop-color="${body}"/><stop offset=".34" stop-color="${body}"/>
+          <stop offset=".76" stop-color="${body}"/><stop offset="1" stop-color="#263340"/>
+        </radialGradient>
+        <radialGradient id="glint" cx="36%" cy="25%" r="62%">
+          <stop stop-color="#fff" stop-opacity=".58"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="contact"><stop stop-color="#172734" stop-opacity=".47"/><stop offset="1" stop-color="#172734" stop-opacity="0"/></radialGradient>
+      </defs>`
+    : ''
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 320 320" role="img" aria-label="${shape.label}, ${vinyl ? 'soft-vinyl study' : 'flat mascot'}">
+    ${material}
+    ${vinyl ? '<ellipse cx="163" cy="273" rx="105" ry="25" fill="url(#contact)"/>' : ''}
+    <path d="${shape.path}" fill="${fill}" fill-rule="evenodd"/>
+    ${vinyl ? `<path d="${shape.path}" fill="url(#glint)" fill-rule="evenodd"/>` : ''}
+    <ellipse cx="129" cy="168" rx="8" ry="11" fill="${ink}"/>
+    <ellipse cx="191" cy="168" rx="8" ry="11" fill="${ink}"/>
+    <path d="M151 189Q160 199 169 189" fill="none" stroke="${ink}" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="113" cy="190" rx="8" ry="5" fill="${detail}"/>
+    <ellipse cx="207" cy="190" rx="8" ry="5" fill="${detail}"/>
+    ${vinyl ? '<circle cx="127" cy="165" r="2" fill="#fff" opacity=".55"/><circle cx="189" cy="165" r="2" fill="#fff" opacity=".55"/>' : ''}
+  </svg>`.replace(/[ \t]+$/gm, '')
+}
+
+function currentMascot(vinyl = finish.value === 'vinyl') {
+  return mascotSvg({ shape: silhouettes[form.value], body: color.value, detail: accent.value, vinyl })
+}
+function renderMascot() {
+  $('art').innerHTML = currentMascot()
+}
+
+form.addEventListener('change', selectShape)
+for (const input of [color, accent, finish]) input.addEventListener('input', renderMascot)
+for (const [key, vinyl] of [['flat', false], ['vinyl', true]]) {
+  $(key).addEventListener('click', () => {
+    download(new Blob([currentMascot(vinyl)], { type: 'image/svg+xml' }), `${form.value}-${key}.svg`)
+    status('Editable SVG exported.')
+  })
+}
+$('brief').addEventListener('click', () => {
+  const shape = silhouettes[form.value]
+  const brief = [
+    `# ${shape.label}`,
+    '',
+    `Create a matching flat mascot and softly lit vinyl portrait from the supplied ${shape.label} silhouette.`,
+    `Keep the body ${color.value}, the cheek accents ${accent.value}, the eyes upright and the smile centred.`,
+    'Use a square crop. Keep the silhouette, spacing and character identity consistent between the two versions.',
+    'For the vinyl study, use one large soft light above left and keep the contact shadow gentle.',
+  ].join('\n')
+  download(new Blob([brief], { type: 'text/markdown' }), `${form.value}-brief.md`)
+  status('Matching brief exported.')
+})
+selectShape()
+</script>
+</body>
+</html>

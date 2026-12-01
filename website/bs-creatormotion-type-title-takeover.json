@@ -1,0 +1,108 @@
+{
+  "basePublished": {
+    "version": "1.1.0"
+  },
+  "demo": "files/studio.html",
+  "skill": {
+    "slug": "bs-creatormotion-type-title-takeover",
+    "version": "2.0.0",
+    "title": "WWT Title Studio",
+    "origin": "wwt",
+    "sourceName": "Skillry",
+    "sourceUrl": "https://skillry.dev/skills/bs-creatormotion-type-title-takeover",
+    "free": true,
+    "featured": true,
+    "output": "Video",
+    "summary": "Make a short animated title, with your own footage if needed.",
+    "description": "Build a 3–20 second title scene in a local browser. Add a headline, a supporting line and your own background clip. Place the title behind an existing transparent foreground, then export a 720p WebM or a PNG frame.",
+    "thumbnail": "files/media/after.webp",
+    "previewAlt": "The same shot with a four-second title animated behind the camera.",
+    "videoUrl": "",
+    "comparison": {
+      "before": {
+        "description": "An illustrated action-camera shot with a separate foreground layer, before adding the title.",
+        "imageUrl": "files/media/before.webp",
+        "videoUrl": "files/media/before.mp4"
+      },
+      "after": {
+        "description": "The same shot with a four-second title animated behind the camera.",
+        "imageUrl": "files/media/after.webp",
+        "videoUrl": "files/media/after.mp4"
+      },
+      "credit": "An original WWT action-camera concept study for GoPro’s product category."
+    },
+    "images": [
+      {
+        "url": "files/media/reading-hold.webp",
+        "alt": "A pale title card for a route briefing."
+      },
+      {
+        "url": "files/media/short-chapter.webp",
+        "alt": "A blue opening title for a night chapter."
+      }
+    ],
+    "useCases": [
+      "Motion graphics",
+      "Product launch films",
+      "Video editing"
+    ],
+    "tags": [
+      "Typography",
+      "Motion design",
+      "Video compositing"
+    ],
+    "runsIn": [
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "OpenCode"
+    ],
+    "generatesWith": [
+      "Browser"
+    ],
+    "roles": [
+      "Designer",
+      "Content creator"
+    ],
+    "whatYouGet": [
+      "Four palettes, an editable headline and a 3–20 second timeline.",
+      "Local video layers, including support for a transparent WebM foreground.",
+      "720p silent WebM at 30 fps, a PNG frame and editable project files."
+    ],
+    "goodFit": [
+      "Opening titles, chapter cards and short product introductions.",
+      "Layering a title behind footage you already separated from its background."
+    ],
+    "notFor": [
+      "Automatic background removal, audio mixing or direct MP4 export."
+    ],
+    "requirements": [
+      "A current browser. WebM export requires WebCodecs VP8 or VP9 encoding.",
+      "Your own footage if you want to use video layers."
+    ],
+    "testedWith": "Tested in Chromium with local inputs and offline export.",
+    "rights": "MIT licence for the original WWT implementation, instructions and demo media.",
+    "updatedAt": "2026-12-01",
+    "faq": [],
+    "storefrontCopy": {
+      "WWT Title Studio": "WWT 動態標題工作室",
+      "Make a short animated title, with your own footage if needed.": "製作簡短的動態標題，亦可加入自己的影片。",
+      "Build a 3–20 second title scene in a local browser. Add a headline, a supporting line and your own background clip. Place the title behind an existing transparent foreground, then export a 720p WebM or a PNG frame.": "在瀏覽器製作 3 至 20 秒的動態標題。加入主標、副標和自己的背景片段，也可利用已去背的前景影片把標題放在物件後方。完成後匯出 720p WebM 或 PNG 畫面。",
+      "The same shot with a four-second title animated behind the camera.": "在同一個鏡頭加入四秒動態標題，讓文字出現在相機後方。",
+      "An illustrated action-camera shot with a separate foreground layer, before adding the title.": "這是未加上標題的運動相機插畫場景，相機是一個獨立的前景圖層。",
+      "An original WWT action-camera concept study for GoPro’s product category.": "WWT 以 GoPro 的運動相機產品類型為題，製作的原創概念示範。",
+      "A pale title card for a route briefing.": "以淺色底呈現的路線提示標題。",
+      "A blue opening title for a night chapter.": "以藍色主調製作的夜間章節片頭。",
+      "Four palettes, an editable headline and a 3–20 second timeline.": "四種配色、可編輯標題與 3 至 20 秒的時間軸。",
+      "Local video layers, including support for a transparent WebM foreground.": "可加入本機影片圖層，支援透明 WebM 前景。",
+      "720p silent WebM at 30 fps, a PNG frame and editable project files.": "可匯出每秒 30 格的 720p 無聲 WebM、PNG 畫面及可編輯專案。",
+      "Opening titles, chapter cards and short product introductions.": "片頭標題、章節過場和簡短的產品介紹。",
+      "Layering a title behind footage you already separated from its background.": "將標題放在已去背的前景物件後方。",
+      "Automatic background removal, audio mixing or direct MP4 export.": "自動去背、混音或直接匯出 MP4。",
+      "A current browser. WebM export requires WebCodecs VP8 or VP9 encoding.": "需要現代瀏覽器。匯出 WebM 需要支援 WebCodecs VP8 或 VP9 編碼。",
+      "Your own footage if you want to use video layers.": "如要加入影片圖層，請準備自己的素材。",
+      "Tested in Chromium with local inputs and offline export.": "已在 Chromium 使用本機素材測試離線匯出。",
+      "MIT licence for the original WWT implementation, instructions and demo media.": "WWT 原創程式、操作指引及示範素材採用 MIT 授權。"
+    }
+  }
+}

@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>WWT Field Deck</title>
+  <style>
+:root {
+  color-scheme: light;
+  --storefront-bg: #f6f5f2;
+  --storefront-surface: #fff;
+  --storefront-text: #181818;
+  --storefront-muted: #595959;
+  --storefront-border: #d4d1cb;
+  --storefront-accent: #990011;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --storefront-bg: #151515;
+  --storefront-surface: #222;
+  --storefront-text: #f7f5f2;
+  --storefront-muted: #bbb;
+  --storefront-border: #444;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--storefront-bg);
+  color: var(--storefront-text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 32px;
+  border-bottom: 1px solid var(--storefront-border);
+}
+h1 {
+  font-size: 25px;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+h2 {
+  font-size: 20px;
+  margin: 0 0 20px;
+}
+p {
+  color: var(--storefront-muted);
+}
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  font-weight: 750;
+  color: var(--storefront-muted);
+}
+main {
+  max-width: 1440px;
+  margin: auto;
+  padding: 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 30px;
+}
+.stage {
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  background: var(--storefront-surface);
+  border: 1px solid var(--storefront-border);
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  min-height: 520px;
+}
+.stage canvas,
+.stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 720px;
+  object-fit: contain;
+}
+.stage svg {
+  max-width: 600px;
+  aspect-ratio: 1;
+}
+aside {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  display: grid;
+  gap: 6px;
+  font-weight: 650;
+}
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  border: 1px solid var(--storefront-border);
+  border-radius: 7px;
+  background: var(--storefront-surface);
+  color: var(--storefront-text);
+  padding: 10px;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 42px;
+}
+textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+input[type='color'] {
+  width: 100%;
+  height: 42px;
+  padding: 4px;
+}
+input[type='range'] {
+  width: 100%;
+  padding: 0;
+  accent-color: var(--storefront-accent);
+}
+button {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 650;
+}
+button.primary {
+  color: #fff;
+  background: var(--storefront-accent);
+  border-color: var(--storefront-accent);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid var(--storefront-text);
+  outline-offset: 3px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.actions > * {
+  flex: 1;
+}
+.note {
+  font-size: 12px;
+  color: var(--storefront-muted);
+  margin: 0;
+}
+#status {
+  min-height: 24px;
+  font-size: 13px;
+}
+footer {
+  padding: 0 32px 25px;
+  font-size: 12px;
+  color: var(--storefront-muted);
+}
+.stage-hint {
+  position: absolute;
+  bottom: 16px;
+  left: 20px;
+  color: var(--storefront-muted);
+  font-size: 12px;
+  pointer-events: none;
+}
+.deck {
+  align-self: start;
+}
+.slide {
+  aspect-ratio: 16/9;
+  width: 100%;
+  padding: 7%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #eee8dc;
+  color: #163c39;
+  position: relative;
+  overflow: hidden;
+}
+.slide h2 {
+  font-size: clamp(22px, 4vw, 54px);
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+  max-width: 75%;
+  z-index: 1;
+}
+.slide .copy {
+  font-size: clamp(13px, 1.5vw, 22px);
+  max-width: 57%;
+  z-index: 1;
+  color: #163c39;
+}
+.slide .mark {
+  position: absolute;
+  right: -4%;
+  bottom: -15%;
+  width: 50%;
+  opacity: 0.65;
+}
+.slide .folio {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  z-index: 1;
+}
+.overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.overview button {
+  text-align: left;
+  min-height: 65px;
+}
+#notes {
+  padding: 12px;
+  border-left: 3px solid var(--storefront-accent);
+  color: var(--storefront-muted);
+  white-space: pre-line;
+}
+.motion-stage {
+  background: #111;
+  min-height: 300px;
+}
+.motion-stage canvas {
+  width: 100%;
+  aspect-ratio: 16/9;
+}
+.is-hidden {
+  display: none !important;
+}
+@media (max-width: 760px) {
+  header {
+    padding: 18px;
+    align-items: start;
+  }
+  h1 {
+    font-size: 21px;
+  }
+  main {
+    grid-template-columns: 1fr;
+    padding: 18px;
+    gap: 20px;
+  }
+  .stage {
+    min-height: 320px;
+  }
+  aside {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  aside > p,
+  aside > h2,
+  aside > .actions,
+  aside > #status,
+  aside > .wide {
+    grid-column: 1/-1;
+  }
+  footer {
+    padding: 0 18px 18px;
+  }
+  .overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .slide h2 {
+    font-size: clamp(18px, 5vw, 32px);
+  }
+  .slide .copy {
+    font-size: 12px;
+    max-width: 70%;
+  }
+  .motion-stage {
+    min-height: 0;
+  }
+}
+.print-sheet {
+  display: none;
+}
+@media print {
+  header,
+  aside,
+  footer,
+  main {
+    display: none !important;
+  }
+  body,
+  .print-sheet {
+    display: block;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+  }
+  .slide {
+    break-after: page;
+    height: 100vh;
+    aspect-ratio: auto;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  @page {
+    size: landscape;
+    margin: 0;
+  }
+}
+
+header label { min-width: 95px; }
+aside > button { width: 100%; }
+.character-stage canvas { touch-action: none; }
+.mascot-stage { min-height: 0; }
+.mascot-stage svg { max-width: min(100%, 610px); }
+.slide { overflow-wrap: anywhere; }
+@media print {
+  .print-sheet .slide:last-child { break-after: auto; }
+}
+
+.deck, .print-sheet { container-type: inline-size; }
+.slide h2 { font-size: clamp(20px, 6.2cqw, 64px); }
+.slide .copy { font-size: clamp(12px, 2.35cqw, 24px); }
+.slide .folio { font-size: clamp(10px, 1.35cqw, 14px); }
+
+  </style>
+</head>
+<body>
+<header><h1>WWT Field Deck</h1><label>Theme<select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></header>
+<main>
+  <div class="deck">
+    <div id="slides" aria-live="polite"></div>
+    <div id="overview" class="overview is-hidden"></div>
+    <p id="notes" class="is-hidden"></p>
+  </div>
+  <aside aria-label="Deck controls">
+    <div class="actions"><button id="previous">Previous</button><button id="next" class="primary">Next</button></div>
+    <p id="position" class="note" aria-label="Slide position"></p>
+    <div class="actions"><button id="show-notes" aria-pressed="false">Speaker notes</button><button id="show-overview" aria-pressed="false">Overview</button></div>
+    <label class="wide">Load deck JSON<input id="load" type="file" accept=".json,application/json"></label>
+    <div class="actions"><button id="json">Export JSON</button><button id="html">Save deck HTML</button></div>
+    <button class="wide" id="print">Print or save PDF</button>
+    <p id="status" role="status"></p>
+  </aside>
+</main>
+<script id="studio-runtime">
+const initialBody = [...document.body.childNodes]
+  .filter((node) => node !== document.currentScript)
+  .map((node) => node.outerHTML ?? node.textContent)
+  .join('')
+const source = document.currentScript.textContent
+// Original WWT studio helpers. No runtime dependencies or network requests.
+const $ = (id) => document.getElementById(id)
+function download(blob, name) {
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = name
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 10000)
+}
+function escapeXml(value) {
+  return String(value).replace(
+    /[&<>"']/g,
+    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c],
+  )
+}
+function jsonText(value) {
+  return JSON.stringify(value).replace(/</g, '\\u003c')
+}
+function status(message) {
+  $('status').textContent = message
+}
+function portablePage(config) {
+  const copy = document.implementation.createHTMLDocument(document.title)
+  copy.documentElement.lang = 'en'
+  copy.head.innerHTML = document.head.innerHTML
+  copy.body.innerHTML = initialBody
+  const script = copy.createElement('script')
+  script.id = 'studio-runtime'
+  script.textContent = source.replace(/^(?:window\.WWT_INITIAL_CONFIG=.*;\n)?/, () =>
+    'window.WWT_INITIAL_CONFIG=' + jsonText(config) + ';\n',
+  )
+  copy.body.append(script)
+  return '<!doctype html>\n' + copy.documentElement.outerHTML
+}
+function applyTheme(mode) {
+  document.documentElement.dataset.theme =
+    mode === 'system' ? (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light') : mode
+}
+let theme = 'system'
+try {
+  theme = localStorage.getItem('wwt-storefront-theme') || 'system'
+} catch {}
+applyTheme(theme)
+$('theme').addEventListener('change', (event) => {
+  theme = event.target.value
+  applyTheme(theme)
+  try {
+    localStorage.setItem('wwt-storefront-theme', theme)
+  } catch {}
+})
+$('theme').value = theme
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => {
+  if (theme === 'system') applyTheme(theme)
+})
+
+let deck = {
+  title: 'A day in the field',
+  slides: [
+    {
+      title: 'A day in the field',
+      body: 'An observation workshop for curious teams.\nLook closely. Record clearly. Share what changed.',
+      notes: 'Example content only. Adapt the route, access requirements and weather plan for your own group.',
+    },
+    {
+      title: 'Choose one question',
+      body: 'What changes along the path?\nStart with a question you can observe directly.',
+      notes: 'Invite each participant to choose an observable question. Keep speculation separate from observations.',
+    },
+    {
+      title: 'Notice the small things',
+      body: 'Light · Texture · Sound\nRecord the time and place alongside each note.',
+      notes:
+        'Ask participants to describe one detail without interpreting it. Use your own photographs if imagery is needed.',
+    },
+    {
+      title: 'Compare your notes',
+      body: 'Put two observations side by side.\nWhat is shared? What is different?',
+      notes: 'Make room for uncertainty and different viewpoints. Do not invent supporting research or statistics.',
+    },
+    {
+      title: 'Make the next step concrete',
+      body: 'Choose one thing to investigate again.\nWrite who will do it, where and when.',
+      notes: 'Agree on a practical next action. Check consent before sharing names or participant images.',
+    },
+    {
+      title: 'Bring a question home',
+      body: 'Observation is a practice.\nKeep a small record and return to it.',
+      notes: 'Close with a question from the group. This example is not an accredited course or safety assessment.',
+    },
+  ],
+}
+if (window.WWT_INITIAL_CONFIG) deck = window.WWT_INITIAL_CONFIG
+let current = 0,
+  notesVisible = false,
+  overviewVisible = false
+const marks = [
+  '<circle cx="210" cy="210" r="175" fill="none" stroke="currentColor" stroke-width="30"/><circle cx="210" cy="210" r="115" fill="none" stroke="currentColor" stroke-width="3"/>',
+  '<path d="M30 340L210 30L390 340Z" fill="none" stroke="currentColor" stroke-width="30"/><path d="M100 340L210 150L320 340" fill="none" stroke="currentColor" stroke-width="3"/>',
+  '<path d="M30 100H390M30 210H390M30 320H390" stroke="currentColor" stroke-width="45"/>',
+  '<rect x="60" y="60" width="300" height="300" rx="90" fill="none" stroke="currentColor" stroke-width="25"/><path d="M60 210H360M210 60V360" stroke="currentColor" stroke-width="3"/>',
+]
+function validate(value) {
+  if (
+    !value ||
+    typeof value.title !== 'string' ||
+    value.title.length > 200 ||
+    !Array.isArray(value.slides) ||
+    value.slides.length < 1 ||
+    value.slides.length > 200
+  )
+    throw new Error('Use a deck title and 1–200 slides.')
+  return {
+    title: value.title,
+    slides: value.slides.map((s) => {
+      if (
+        !s ||
+        typeof s.title !== 'string' ||
+        s.title.length > 200 ||
+        typeof s.body !== 'string' ||
+        s.body.length > 3000 ||
+        (s.notes !== undefined && (typeof s.notes !== 'string' || s.notes.length > 4000))
+      )
+        throw new Error('Each slide needs a title and body; notes are optional.')
+      return { title: s.title, body: s.body, notes: s.notes || '' }
+    }),
+  }
+}
+function slideElement(item, index) {
+  const el = document.createElement('section')
+  el.className = 'slide'
+  el.setAttribute('aria-label', `Slide ${index + 1}: ${item.title}`)
+  const folio = document.createElement('div')
+  folio.className = 'folio'
+  const label = document.createElement('span')
+  label.textContent = deck.title
+  const page = document.createElement('span')
+  page.textContent = String(index + 1).padStart(2, '0') + ' / ' + deck.slides.length
+  folio.append(label, page)
+  const h = document.createElement('h2')
+  h.textContent = item.title
+  const copy = document.createElement('div')
+  copy.className = 'copy'
+  copy.style.whiteSpace = 'pre-line'
+  copy.textContent = item.body
+  const mark = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+  mark.setAttribute('viewBox', '0 0 420 420')
+  mark.classList.add('mark')
+  mark.setAttribute('aria-hidden', 'true')
+  mark.innerHTML = marks[index % marks.length]
+  el.append(folio, h, copy, mark)
+  return el
+}
+function render() {
+  current = Math.max(0, Math.min(deck.slides.length - 1, current))
+  $('slides').replaceChildren(slideElement(deck.slides[current], current))
+  $('position').textContent = `${current + 1} / ${deck.slides.length}`
+  $('previous').disabled = current === 0
+  $('next').disabled = current === deck.slides.length - 1
+  $('notes').textContent = deck.slides[current].notes || 'No speaker notes for this slide.'
+  $('notes').classList.toggle('is-hidden', !notesVisible)
+  $('overview').classList.toggle('is-hidden', !overviewVisible)
+  $('overview').replaceChildren()
+  if (overviewVisible)
+    deck.slides.forEach((item, i) => {
+      const button = document.createElement('button')
+      button.textContent = `${i + 1}. ${item.title}`
+      button.addEventListener('click', () => {
+        current = i
+        render()
+      })
+      $('overview').append(button)
+    })
+}
+$('previous').addEventListener('click', () => {
+  current--
+  render()
+})
+$('next').addEventListener('click', () => {
+  current++
+  render()
+})
+$('show-notes').addEventListener('click', () => {
+  notesVisible = !notesVisible
+  $('show-notes').setAttribute('aria-pressed', String(notesVisible))
+  render()
+})
+$('show-overview').addEventListener('click', () => {
+  overviewVisible = !overviewVisible
+  $('show-overview').setAttribute('aria-pressed', String(overviewVisible))
+  render()
+})
+document.addEventListener('keydown', (e) => {
+  if (/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName)) return
+  if (e.key === 'ArrowRight') {
+    current++
+    render()
+  }
+  if (e.key === 'ArrowLeft') {
+    current--
+    render()
+  }
+})
+$('load').addEventListener('change', async (e) => {
+  const f = e.target.files[0]
+  if (!f) return
+  try {
+    if (f.size > 1024 * 1024) throw new Error('Choose a JSON file up to 1 MB.')
+    deck = validate(JSON.parse(await f.text()))
+    current = 0
+    render()
+    status('Deck loaded locally.')
+  } catch (error) {
+    status(error.message)
+  } finally {
+    e.target.value = ''
+  }
+})
+$('json').addEventListener('click', () =>
+  download(new Blob([jsonText(deck)], { type: 'application/json' }), 'wwt-field-deck.json'),
+)
+$('html').addEventListener('click', () => {
+  download(new Blob([portablePage(deck)], { type: 'text/html' }), 'wwt-field-deck.html')
+  status('Offline presentation exported.')
+})
+$('print').addEventListener('click', () => {
+  const sheet = document.createElement('div')
+  sheet.className = 'print-sheet'
+  deck.slides.forEach((item, i) => sheet.append(slideElement(item, i)))
+  document.body.append(sheet)
+  const cleanup = () => {
+    sheet.remove()
+    window.removeEventListener('afterprint', cleanup)
+  }
+  window.addEventListener('afterprint', cleanup)
+  window.print()
+})
+try {
+  deck = validate(deck)
+  render()
+} catch (error) {
+  status(error.message)
+}
+</script>
+</body>
+</html>

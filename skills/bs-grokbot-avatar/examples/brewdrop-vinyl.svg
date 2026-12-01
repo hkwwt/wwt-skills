@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 320 320" role="img" aria-label="Brewdrop, soft-vinyl study">
+    <defs>
+        <radialGradient id="body" cx="32%" cy="21%" r="76%">
+          <stop stop-color="#567f9e"/><stop offset=".34" stop-color="#567f9e"/>
+          <stop offset=".76" stop-color="#567f9e"/><stop offset="1" stop-color="#263340"/>
+        </radialGradient>
+        <radialGradient id="glint" cx="36%" cy="25%" r="62%">
+          <stop stop-color="#fff" stop-opacity=".58"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="contact"><stop stop-color="#172734" stop-opacity=".47"/><stop offset="1" stop-color="#172734" stop-opacity="0"/></radialGradient>
+      </defs>
+    <ellipse cx="163" cy="273" rx="105" ry="25" fill="url(#contact)"/>
+    <path d="M161 44C188 77 247 112 253 184C259 238 219 270 161 270C104 270 65 239 68 191C71 134 126 99 161 44Z" fill="url(#body)" fill-rule="evenodd"/>
+    <path d="M161 44C188 77 247 112 253 184C259 238 219 270 161 270C104 270 65 239 68 191C71 134 126 99 161 44Z" fill="url(#glint)" fill-rule="evenodd"/>
+    <ellipse cx="129" cy="168" rx="8" ry="11" fill="#172734"/>
+    <ellipse cx="191" cy="168" rx="8" ry="11" fill="#172734"/>
+    <path d="M151 189Q160 199 169 189" fill="none" stroke="#172734" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="113" cy="190" rx="8" ry="5" fill="#f6d189"/>
+    <ellipse cx="207" cy="190" rx="8" ry="5" fill="#f6d189"/>
+    <circle cx="127" cy="165" r="2" fill="#fff" opacity=".55"/><circle cx="189" cy="165" r="2" fill="#fff" opacity=".55"/>
+  </svg>

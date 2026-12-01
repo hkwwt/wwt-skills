@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>WWT Title Studio</title>
+  <style>
+:root {
+  color-scheme: light;
+  --storefront-bg: #f6f5f2;
+  --storefront-surface: #fff;
+  --storefront-text: #181818;
+  --storefront-muted: #595959;
+  --storefront-border: #d4d1cb;
+  --storefront-accent: #990011;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --storefront-bg: #151515;
+  --storefront-surface: #222;
+  --storefront-text: #f7f5f2;
+  --storefront-muted: #bbb;
+  --storefront-border: #444;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--storefront-bg);
+  color: var(--storefront-text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 32px;
+  border-bottom: 1px solid var(--storefront-border);
+}
+h1 {
+  font-size: 25px;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+h2 {
+  font-size: 20px;
+  margin: 0 0 20px;
+}
+p {
+  color: var(--storefront-muted);
+}
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  font-weight: 750;
+  color: var(--storefront-muted);
+}
+main {
+  max-width: 1440px;
+  margin: auto;
+  padding: 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 30px;
+}
+.stage {
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  background: var(--storefront-surface);
+  border: 1px solid var(--storefront-border);
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  min-height: 520px;
+}
+.stage canvas,
+.stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 720px;
+  object-fit: contain;
+}
+.stage svg {
+  max-width: 600px;
+  aspect-ratio: 1;
+}
+aside {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  display: grid;
+  gap: 6px;
+  font-weight: 650;
+}
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  border: 1px solid var(--storefront-border);
+  border-radius: 7px;
+  background: var(--storefront-surface);
+  color: var(--storefront-text);
+  padding: 10px;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 42px;
+}
+textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+input[type='color'] {
+  width: 100%;
+  height: 42px;
+  padding: 4px;
+}
+input[type='range'] {
+  width: 100%;
+  padding: 0;
+  accent-color: var(--storefront-accent);
+}
+button {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 650;
+}
+button.primary {
+  color: #fff;
+  background: var(--storefront-accent);
+  border-color: var(--storefront-accent);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid var(--storefront-text);
+  outline-offset: 3px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.actions > * {
+  flex: 1;
+}
+.note {
+  font-size: 12px;
+  color: var(--storefront-muted);
+  margin: 0;
+}
+#status {
+  min-height: 24px;
+  font-size: 13px;
+}
+footer {
+  padding: 0 32px 25px;
+  font-size: 12px;
+  color: var(--storefront-muted);
+}
+.stage-hint {
+  position: absolute;
+  bottom: 16px;
+  left: 20px;
+  color: var(--storefront-muted);
+  font-size: 12px;
+  pointer-events: none;
+}
+.deck {
+  align-self: start;
+}
+.slide {
+  aspect-ratio: 16/9;
+  width: 100%;
+  padding: 7%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #eee8dc;
+  color: #163c39;
+  position: relative;
+  overflow: hidden;
+}
+.slide h2 {
+  font-size: clamp(22px, 4vw, 54px);
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+  max-width: 75%;
+  z-index: 1;
+}
+.slide .copy {
+  font-size: clamp(13px, 1.5vw, 22px);
+  max-width: 57%;
+  z-index: 1;
+  color: #163c39;
+}
+.slide .mark {
+  position: absolute;
+  right: -4%;
+  bottom: -15%;
+  width: 50%;
+  opacity: 0.65;
+}
+.slide .folio {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  z-index: 1;
+}
+.overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.overview button {
+  text-align: left;
+  min-height: 65px;
+}
+#notes {
+  padding: 12px;
+  border-left: 3px solid var(--storefront-accent);
+  color: var(--storefront-muted);
+  white-space: pre-line;
+}
+.motion-stage {
+  background: #111;
+  min-height: 300px;
+}
+.motion-stage canvas {
+  width: 100%;
+  aspect-ratio: 16/9;
+}
+.is-hidden {
+  display: none !important;
+}
+@media (max-width: 760px) {
+  header {
+    padding: 18px;
+    align-items: start;
+  }
+  h1 {
+    font-size: 21px;
+  }
+  main {
+    grid-template-columns: 1fr;
+    padding: 18px;
+    gap: 20px;
+  }
+  .stage {
+    min-height: 320px;
+  }
+  aside {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  aside > p,
+  aside > h2,
+  aside > .actions,
+  aside > #status,
+  aside > .wide {
+    grid-column: 1/-1;
+  }
+  footer {
+    padding: 0 18px 18px;
+  }
+  .overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .slide h2 {
+    font-size: clamp(18px, 5vw, 32px);
+  }
+  .slide .copy {
+    font-size: 12px;
+    max-width: 70%;
+  }
+  .motion-stage {
+    min-height: 0;
+  }
+}
+.print-sheet {
+  display: none;
+}
+@media print {
+  header,
+  aside,
+  footer,
+  main {
+    display: none !important;
+  }
+  body,
+  .print-sheet {
+    display: block;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+  }
+  .slide {
+    break-after: page;
+    height: 100vh;
+    aspect-ratio: auto;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  @page {
+    size: landscape;
+    margin: 0;
+  }
+}
+
+header label { min-width: 95px; }
+aside > button { width: 100%; }
+.character-stage canvas { touch-action: none; }
+.mascot-stage { min-height: 0; }
+.mascot-stage svg { max-width: min(100%, 610px); }
+.slide { overflow-wrap: anywhere; }
+@media print {
+  .print-sheet .slide:last-child { break-after: auto; }
+}
+
+
+  </style>
+</head>
+<body>
+<header><h1>WWT Title Studio</h1><label>Theme<select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></header>
+<main>
+  <div class="stage motion-stage"><canvas id="canvas" width="1280" height="720" aria-label="Title preview"></canvas></div>
+  <aside aria-label="Title settings">
+    <label class="wide">Headline<textarea id="title" maxlength="200" rows="2"></textarea></label>
+    <label class="wide">Supporting line<input id="support" maxlength="220"></label>
+    <label>Palette<select id="palette"><option value="ink">Ink</option><option value="paper">Paper</option><option value="field">Field</option><option value="blue">Blue</option></select></label>
+    <label>Duration in seconds<input id="duration" type="number" min="3" max="20" step=".1"></label>
+    <label class="wide">Background video<input id="backdrop" type="file" accept="video/*"></label>
+    <label class="wide">Transparent foreground video<input id="cutout" type="file" accept="video/webm"></label>
+    <label class="wide">Timeline <output id="clock"></output><input id="time" type="range" min="0" max="20" step=".01"></label>
+    <div class="actions"><button id="play">Play preview</button><button id="record" class="primary">Export WebM</button></div>
+    <div class="actions"><button id="png">PNG frame</button><button id="html">Save project</button><button id="json">JSON settings</button></div>
+    <p id="status" role="status"></p>
+  </aside>
+</main>
+<script id="studio-runtime">
+const initialBody = [...document.body.childNodes]
+  .filter((node) => node !== document.currentScript)
+  .map((node) => node.outerHTML ?? node.textContent)
+  .join('')
+const source = document.currentScript.textContent
+// Original WWT studio helpers. No runtime dependencies or network requests.
+const $ = (id) => document.getElementById(id)
+function download(blob, name) {
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = name
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 10000)
+}
+function escapeXml(value) {
+  return String(value).replace(
+    /[&<>"']/g,
+    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c],
+  )
+}
+function jsonText(value) {
+  return JSON.stringify(value).replace(/</g, '\\u003c')
+}
+function status(message) {
+  $('status').textContent = message
+}
+function portablePage(config) {
+  const copy = document.implementation.createHTMLDocument(document.title)
+  copy.documentElement.lang = 'en'
+  copy.head.innerHTML = document.head.innerHTML
+  copy.body.innerHTML = initialBody
+  const script = copy.createElement('script')
+  script.id = 'studio-runtime'
+  script.textContent = source.replace(/^(?:window\.WWT_INITIAL_CONFIG=.*;\n)?/, () =>
+    'window.WWT_INITIAL_CONFIG=' + jsonText(config) + ';\n',
+  )
+  copy.body.append(script)
+  return '<!doctype html>\n' + copy.documentElement.outerHTML
+}
+function applyTheme(mode) {
+  document.documentElement.dataset.theme =
+    mode === 'system' ? (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light') : mode
+}
+let theme = 'system'
+try {
+  theme = localStorage.getItem('wwt-storefront-theme') || 'system'
+} catch {}
+applyTheme(theme)
+$('theme').addEventListener('change', (event) => {
+  theme = event.target.value
+  applyTheme(theme)
+  try {
+    localStorage.setItem('wwt-storefront-theme', theme)
+  } catch {}
+})
+$('theme').value = theme
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => {
+  if (theme === 'system') applyTheme(theme)
+})
+
+const canvas = $('canvas'),
+  ctx = canvas.getContext('2d')
+let config = { title: 'MAKE YOUR\nPOINT.', support: 'One clear idea. A little movement.', duration: 6, palette: 'ink' }
+for (const key of Object.keys(config)) {
+  if (Object.hasOwn(window.WWT_INITIAL_CONFIG ?? {}, key)) config[key] = window.WWT_INITIAL_CONFIG[key]
+}
+const palettes = {
+  ink: ['#151515', '#eee8dc', '#990011'],
+  paper: ['#eee8dc', '#171717', '#990011'],
+  field: ['#183f3a', '#f1ebdc', '#e3b362'],
+  blue: ['#23364b', '#f3ebde', '#799dba'],
+}
+let playing = false,
+  recording = false,
+  started = 0,
+  frame = 0,
+  backdrop = null,
+  cutout = null,
+  mediaUrls = []
+function duration() {
+  return Math.max(3, Math.min(20, Number(config.duration) || 6))
+}
+const ease = (t) => 1 - Math.pow(1 - Math.max(0, Math.min(1, t)), 3)
+function renderAt(time) {
+  const [bg, fg, accent] = palettes[config.palette] || palettes.ink,
+    progress = Math.max(0, Math.min(1, time / duration())),
+    enter = ease(time / 0.9)
+  ctx.fillStyle = bg
+  ctx.fillRect(0, 0, 1280, 720)
+  if (backdrop && backdrop.readyState >= 2) {
+    ctx.globalAlpha = 0.4
+    ctx.drawImage(backdrop, 0, 0, 1280, 720)
+    ctx.globalAlpha = 1
+  }
+  ctx.fillStyle = accent
+  ctx.fillRect(80, 90, 130 * enter, 14)
+  ctx.strokeStyle = accent
+  ctx.lineWidth = 3
+  ctx.beginPath()
+  ctx.arc(1130, 570, 100 + 25 * Math.sin(progress * Math.PI), 0, Math.PI * 2)
+  ctx.stroke()
+  const lines = String(config.title).slice(0, 200).split('\n').slice(0, 3)
+  let size = 128
+  ctx.font = `800 ${size}px system-ui,sans-serif`
+  while (size > 24 && lines.some((line) => ctx.measureText(line).width > 1100)) {
+    size -= 2
+    ctx.font = `800 ${size}px system-ui,sans-serif`
+  }
+  ctx.fillStyle = fg
+  ctx.globalAlpha = enter
+  lines.forEach((line, i) => ctx.fillText(line, 80, 285 + i * (size + 12) + (1 - enter) * 70))
+  ctx.globalAlpha = 1
+  ctx.font = '22px system-ui,sans-serif'
+  ctx.fillStyle = fg
+  const supporting = String(config.support).slice(0, 220)
+  let supportingSize = 22
+  while (ctx.measureText(supporting).width > 1080 && supportingSize > 10) {
+    supportingSize--
+    ctx.font = `${supportingSize}px system-ui,sans-serif`
+  }
+  ctx.fillText(supporting, 80, 635)
+  if (cutout && cutout.readyState >= 2) {
+    ctx.globalAlpha = 1 - ease((time - duration() * 0.6) / 0.8)
+    ctx.drawImage(cutout, 0, 0, 1280, 720)
+    ctx.globalAlpha = 1
+  }
+  ctx.fillStyle = accent
+  ctx.fillRect(80, 676, 1120 * progress, 4)
+  $('time').value = time
+  $('clock').textContent = `${time.toFixed(1)} / ${duration().toFixed(1)} s`
+}
+function loop(now) {
+  if (!playing) return
+  const t = (now - started) / 1000
+  renderAt(Math.min(t, duration()))
+  if (t >= duration()) {
+    playing = false
+    $('play').textContent = 'Play preview'
+    if (!recording) {
+      backdrop?.pause()
+      cutout?.pause()
+    }
+  } else frame = requestAnimationFrame(loop)
+}
+async function play() {
+  cancelAnimationFrame(frame)
+  playing = false
+  const media = [backdrop, cutout].filter(Boolean)
+  for (const video of media) {
+    video.pause()
+    video.currentTime = 0
+    try {
+      await video.play()
+    } catch {
+      status('The supplied video cannot play in this browser.')
+    }
+  }
+  playing = true
+  started = performance.now()
+  $('play').textContent = 'Restart preview'
+  frame = requestAnimationFrame(loop)
+}
+for (const key of Object.keys(config)) {
+  $(key).value = config[key]
+  $(key).addEventListener('input', (e) => {
+    if (recording) return
+    config[key] = e.target.value
+    cancelAnimationFrame(frame)
+    playing = false
+    $('time').max = duration()
+    renderAt(0)
+  })
+}
+$('time').max = duration()
+$('time').addEventListener('input', (e) => {
+  if (recording) return
+  cancelAnimationFrame(frame)
+  playing = false
+  const t = Number(e.target.value)
+  for (const v of [backdrop, cutout])
+    if (v) {
+      v.pause()
+      v.currentTime = Math.min(t, v.duration || t)
+    }
+  renderAt(t)
+})
+$('play').addEventListener('click', () => play())
+for (const [id, kind] of [
+  ['backdrop', 'backdrop'],
+  ['cutout', 'cutout'],
+])
+  $(id).addEventListener('change', (e) => {
+    if (recording) return
+    const f = e.target.files[0]
+    if (!f) return
+    if (f.size > 512 * 1024 ** 2) {
+      status('Choose footage up to 512 MB.')
+      return
+    }
+    const video = document.createElement('video')
+    video.muted = true
+    video.playsInline = true
+    video.preload = 'auto'
+    const url = URL.createObjectURL(f)
+    mediaUrls.push(url)
+    video.src = url
+    video.addEventListener('loadeddata', () => renderAt(0))
+    video.addEventListener('error', () =>
+      status('This video format cannot be decoded. Try MP4 for the background or transparent WebM for the cutout.'),
+    )
+    if (kind === 'backdrop') backdrop = video
+    else cutout = video
+    status(
+      'Footage loaded locally. The cutout layer requires a transparent video; this tool does not remove backgrounds.',
+    )
+  })
+$('png').addEventListener('click', () =>
+  canvas.toBlob((b) => {
+    if (b) download(b, 'wwt-title-frame.png')
+  }, 'image/png'),
+)
+$('json').addEventListener('click', () =>
+  download(new Blob([jsonText(config)], { type: 'application/json' }), 'wwt-title.json'),
+)
+$('html').addEventListener('click', () => {
+  download(new Blob([portablePage(config)], { type: 'text/html' }), 'wwt-title.html')
+  status('Offline project exported. Reattach your local footage when reopening it.')
+})
+// Minimal original WebM muxer for browser-encoded VP8/VP9 frames.
+// Container definitions: https://www.webmproject.org/docs/container/
+function joinBytes(parts) {
+  const out = new Uint8Array(parts.reduce((size, part) => size + part.length, 0))
+  let offset = 0
+  for (const part of parts) {
+    out.set(part, offset)
+    offset += part.length
+  }
+  return out
+}
+function integer(value) {
+  const bytes = []
+  do {
+    bytes.unshift(value % 256)
+    value = Math.floor(value / 256)
+  } while (value)
+  return new Uint8Array(bytes)
+}
+function element(id, data) {
+  const hex = id.toString(16),
+    identifier = new Uint8Array(hex.match(/.{2}/g).map((s) => parseInt(s, 16)))
+  let length = 1
+  while (data.length >= 2 ** (length * 7) - 1) length++
+  const size = new Uint8Array(length)
+  let value = data.length
+  for (let i = length - 1; i >= 0; i--) {
+    size[i] = value % 256
+    value = Math.floor(value / 256)
+  }
+  size[0] |= 1 << (8 - length)
+  return joinBytes([identifier, size, data])
+}
+function webm(chunks, codec, seconds) {
+  const text = (s) => new TextEncoder().encode(s),
+    number = (id, n) => element(id, integer(n))
+  const header = element(
+    0x1a45dfa3,
+    joinBytes([
+      number(0x4286, 1),
+      number(0x42f7, 1),
+      number(0x42f2, 4),
+      number(0x42f3, 8),
+      element(0x4282, text('webm')),
+      number(0x4287, 4),
+      number(0x4285, 2),
+    ]),
+  )
+  const time = new Uint8Array(8)
+  new DataView(time.buffer).setFloat64(0, seconds * 1000)
+  const info = element(
+    0x1549a966,
+    joinBytes([
+      number(0x2ad7b1, 1000000),
+      element(0x4489, time),
+      element(0x4d80, text('WWT Title Studio')),
+      element(0x5741, text('WWT Title Studio')),
+    ]),
+  )
+  const tracks = element(
+    0x1654ae6b,
+    element(
+      0xae,
+      joinBytes([
+        number(0xd7, 1),
+        number(0x73c5, 1),
+        number(0x83, 1),
+        number(0x23e383, 33333333),
+        element(0x86, text(codec === 'vp8' ? 'V_VP8' : 'V_VP9')),
+        element(0xe0, joinBytes([number(0xb0, 1280), number(0xba, 720)])),
+      ]),
+    ),
+  )
+  const blocks = chunks.map((chunk) => {
+    const timestamp = Math.round(chunk.timestamp / 1000),
+      block = new Uint8Array(4 + chunk.data.length)
+    block[0] = 0x81
+    new DataView(block.buffer).setInt16(1, timestamp)
+    block[3] = chunk.key ? 0x80 : 0
+    block.set(chunk.data, 4)
+    return element(0xa3, block)
+  })
+  const cluster = element(0x1f43b675, joinBytes([number(0xe7, 0), ...blocks]))
+  return new Blob([header, element(0x18538067, joinBytes([info, tracks, cluster]))], { type: 'video/webm' })
+}
+async function seekVideo(video, time) {
+  if (!video) return
+  video.pause()
+  const target = Math.min(time, Math.max(0, (video.duration || time) - 0.001))
+  if (video.readyState >= 2 && Math.abs(video.currentTime - target) < 0.001) return
+  await new Promise((resolve, reject) => {
+    const done = () => {
+      clearTimeout(timer)
+      video.removeEventListener('seeked', ready)
+      video.removeEventListener('loadeddata', ready)
+      resolve()
+    }
+    const ready = () => {
+      if (video.readyState >= 2 && !video.seeking) done()
+    }
+    const timer = setTimeout(() => {
+      video.removeEventListener('seeked', ready)
+      video.removeEventListener('loadeddata', ready)
+      reject(new Error('Could not seek the local footage. Try a browser-supported format.'))
+    }, 8000)
+    video.addEventListener('seeked', ready)
+    video.addEventListener('loadeddata', ready)
+    video.currentTime = target
+    ready()
+  })
+}
+$('record').addEventListener('click', async () => {
+  if (recording) return
+  if (typeof VideoEncoder === 'undefined' || typeof VideoFrame === 'undefined') {
+    status('WebM export is unavailable in this browser. Export a frame or use a current Chrome or Edge.')
+    return
+  }
+  let encoderConfig
+  for (const codec of ['vp09.00.10.08', 'vp8']) {
+    const candidate = { codec, width: 1280, height: 720, framerate: 30, bitrate: 6000000 }
+    try {
+      if ((await VideoEncoder.isConfigSupported(candidate)).supported) {
+        encoderConfig = candidate
+        break
+      }
+    } catch {}
+  }
+  if (!encoderConfig) {
+    status('This browser cannot encode WebM. Export a frame or use a current Chrome or Edge.')
+    return
+  }
+  recording = true
+  playing = false
+  cancelAnimationFrame(frame)
+  const controls = [...document.querySelectorAll('input,select,button')]
+  controls.forEach((c) => (c.disabled = true))
+  const chunks = []
+  let failed, encoder
+  try {
+    encoder = new VideoEncoder({
+      output: (chunk) => {
+        const data = new Uint8Array(chunk.byteLength)
+        chunk.copyTo(data)
+        chunks.push({ timestamp: chunk.timestamp, key: chunk.type === 'key', data })
+      },
+      error: (error) => {
+        failed = error
+      },
+    })
+    encoder.configure(encoderConfig)
+    const count = Math.round(duration() * 30)
+    for (let i = 0; i < count; i++) {
+      await seekVideo(backdrop, i / 30)
+      await seekVideo(cutout, i / 30)
+      renderAt(i / 30)
+      const videoFrame = new VideoFrame(canvas, {
+        timestamp: Math.round((i * 1000000) / 30),
+        duration: Math.round(1000000 / 30),
+      })
+      try {
+        encoder.encode(videoFrame, { keyFrame: i % 30 === 0 })
+      } finally {
+        videoFrame.close()
+      }
+      if (i % 10 === 9) {
+        await encoder.flush()
+        if (failed) throw failed
+        status(`Rendering locally… ${Math.round(((i + 1) / count) * 100)}%`)
+      }
+    }
+    await encoder.flush()
+    if (failed) throw failed
+    if (chunks.length !== count) throw new Error('The browser did not encode every frame.')
+    chunks.sort((a, b) => a.timestamp - b.timestamp)
+    download(webm(chunks, encoderConfig.codec, count / 30), 'wwt-title.webm')
+    renderAt(duration())
+    status(`${duration().toFixed(1)} seconds · 1280 × 720 · 30 fps WebM exported. No soundtrack is added.`)
+  } catch (error) {
+    status(error.message)
+  } finally {
+    if (encoder && encoder.state !== 'closed') encoder.close()
+    controls.forEach((c) => (c.disabled = false))
+    recording = false
+    backdrop?.pause()
+    cutout?.pause()
+  }
+})
+window.addEventListener('beforeunload', () => mediaUrls.forEach((url) => URL.revokeObjectURL(url)))
+renderAt(1.2)
+</script>
+</body>
+</html>

@@ -25,7 +25,11 @@ if (prompt) {
   assert(frontmatter, 'SKILL.md requires YAML frontmatter.')
   const name = /^name: *['"]?([a-z0-9-]+)['"]?\r?$/m.exec(frontmatter)?.[1]
   assert.equal(name, slug, 'The Skill name must match its directory.')
-  manifest.version = /^version: *['"]?(\d+\.\d+\.\d+)['"]?\r?$/m.exec(frontmatter)?.[1]
+  const metadata = /^metadata: *\r?\n((?: {2}[^\r\n]*\r?\n?)*)/m.exec(frontmatter)?.[1] ?? ''
+  const canonicalVersion = /^ {2}version: *['"]?(\d+\.\d+\.\d+)['"]? *\r?$/m.exec(metadata)?.[1]
+  const legacyVersion = /^version: *['"]?(\d+\.\d+\.\d+)['"]? *\r?$/m.exec(frontmatter)?.[1]
+  assert(!canonicalVersion || !legacyVersion || canonicalVersion === legacyVersion, 'Conflicting Skill versions.')
+  manifest.version = canonicalVersion ?? legacyVersion
   const files = git('ls-tree', '-rz', 'HEAD', '--', `${source}/`).split('\0').filter(Boolean)
   assert(files.length <= 2000, 'The package has too many files.')
   for (const file of files) {

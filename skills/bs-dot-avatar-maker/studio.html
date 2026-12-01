@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>WWT 3D Character Studio</title>
+  <style>
+:root {
+  color-scheme: light;
+  --storefront-bg: #f6f5f2;
+  --storefront-surface: #fff;
+  --storefront-text: #181818;
+  --storefront-muted: #595959;
+  --storefront-border: #d4d1cb;
+  --storefront-accent: #990011;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --storefront-bg: #151515;
+  --storefront-surface: #222;
+  --storefront-text: #f7f5f2;
+  --storefront-muted: #bbb;
+  --storefront-border: #444;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--storefront-bg);
+  color: var(--storefront-text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 32px;
+  border-bottom: 1px solid var(--storefront-border);
+}
+h1 {
+  font-size: 25px;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+h2 {
+  font-size: 20px;
+  margin: 0 0 20px;
+}
+p {
+  color: var(--storefront-muted);
+}
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  font-weight: 750;
+  color: var(--storefront-muted);
+}
+main {
+  max-width: 1440px;
+  margin: auto;
+  padding: 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 30px;
+}
+.stage {
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  background: var(--storefront-surface);
+  border: 1px solid var(--storefront-border);
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  min-height: 520px;
+}
+.stage canvas,
+.stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 720px;
+  object-fit: contain;
+}
+.stage svg {
+  max-width: 600px;
+  aspect-ratio: 1;
+}
+aside {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  display: grid;
+  gap: 6px;
+  font-weight: 650;
+}
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  border: 1px solid var(--storefront-border);
+  border-radius: 7px;
+  background: var(--storefront-surface);
+  color: var(--storefront-text);
+  padding: 10px;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 42px;
+}
+textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+input[type='color'] {
+  width: 100%;
+  height: 42px;
+  padding: 4px;
+}
+input[type='range'] {
+  width: 100%;
+  padding: 0;
+  accent-color: var(--storefront-accent);
+}
+button {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 650;
+}
+button.primary {
+  color: #fff;
+  background: var(--storefront-accent);
+  border-color: var(--storefront-accent);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid var(--storefront-text);
+  outline-offset: 3px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.actions > * {
+  flex: 1;
+}
+.note {
+  font-size: 12px;
+  color: var(--storefront-muted);
+  margin: 0;
+}
+#status {
+  min-height: 24px;
+  font-size: 13px;
+}
+footer {
+  padding: 0 32px 25px;
+  font-size: 12px;
+  color: var(--storefront-muted);
+}
+.stage-hint {
+  position: absolute;
+  bottom: 16px;
+  left: 20px;
+  color: var(--storefront-muted);
+  font-size: 12px;
+  pointer-events: none;
+}
+.deck {
+  align-self: start;
+}
+.slide {
+  aspect-ratio: 16/9;
+  width: 100%;
+  padding: 7%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #eee8dc;
+  color: #163c39;
+  position: relative;
+  overflow: hidden;
+}
+.slide h2 {
+  font-size: clamp(22px, 4vw, 54px);
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+  max-width: 75%;
+  z-index: 1;
+}
+.slide .copy {
+  font-size: clamp(13px, 1.5vw, 22px);
+  max-width: 57%;
+  z-index: 1;
+  color: #163c39;
+}
+.slide .mark {
+  position: absolute;
+  right: -4%;
+  bottom: -15%;
+  width: 50%;
+  opacity: 0.65;
+}
+.slide .folio {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  z-index: 1;
+}
+.overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.overview button {
+  text-align: left;
+  min-height: 65px;
+}
+#notes {
+  padding: 12px;
+  border-left: 3px solid var(--storefront-accent);
+  color: var(--storefront-muted);
+  white-space: pre-line;
+}
+.motion-stage {
+  background: #111;
+  min-height: 300px;
+}
+.motion-stage canvas {
+  width: 100%;
+  aspect-ratio: 16/9;
+}
+.is-hidden {
+  display: none !important;
+}
+@media (max-width: 760px) {
+  header {
+    padding: 18px;
+    align-items: start;
+  }
+  h1 {
+    font-size: 21px;
+  }
+  main {
+    grid-template-columns: 1fr;
+    padding: 18px;
+    gap: 20px;
+  }
+  .stage {
+    min-height: 320px;
+  }
+  aside {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  aside > p,
+  aside > h2,
+  aside > .actions,
+  aside > #status,
+  aside > .wide {
+    grid-column: 1/-1;
+  }
+  footer {
+    padding: 0 18px 18px;
+  }
+  .overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .slide h2 {
+    font-size: clamp(18px, 5vw, 32px);
+  }
+  .slide .copy {
+    font-size: 12px;
+    max-width: 70%;
+  }
+  .motion-stage {
+    min-height: 0;
+  }
+}
+.print-sheet {
+  display: none;
+}
+@media print {
+  header,
+  aside,
+  footer,
+  main {
+    display: none !important;
+  }
+  body,
+  .print-sheet {
+    display: block;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+  }
+  .slide {
+    break-after: page;
+    height: 100vh;
+    aspect-ratio: auto;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  @page {
+    size: landscape;
+    margin: 0;
+  }
+}
+
+header label { min-width: 95px; }
+aside > button { width: 100%; }
+.character-stage canvas { touch-action: none; }
+.mascot-stage { min-height: 0; }
+.mascot-stage svg { max-width: min(100%, 610px); }
+.slide { overflow-wrap: anywhere; }
+@media print {
+  .print-sheet .slide:last-child { break-after: auto; }
+}
+
+
+  </style>
+</head>
+<body>
+<header><h1>WWT 3D Character Studio</h1><label>Theme<select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></header>
+<main>
+  <div class="stage character-stage"><canvas id="canvas" width="1024" height="1024" aria-label="Rotatable character preview"></canvas></div>
+  <aside aria-label="Character settings">
+    <label>Form<select id="form"></select></label>
+    <label>Colour<input type="color" id="color"></label>
+    <label>Finish<select id="finish"><option value="clay">Clay</option><option value="vinyl">Vinyl</option><option value="ceramic">Ceramic</option><option value="chrome">Gloss</option></select></label>
+    <label>Accessory<select id="accessory"><option value="none">None</option><option value="antenna">Antenna</option><option value="headphones">Headphones</option><option value="bow">Bow</option><option value="satellites">Satellites</option></select></label>
+    <label>Turn<input id="yaw" type="range" min="-180" max="180"></label>
+    <label>Tilt<input id="pitch" type="range" min="-60" max="60"></label>
+    <div class="actions"><button id="random">Surprise me</button><button class="primary" id="png">Export PNG</button></div>
+    <div class="actions"><button id="html">Save 3D page</button><button id="json">JSON settings</button></div>
+    <p id="status" role="status"></p>
+  </aside>
+</main>
+<script id="studio-runtime">
+const initialBody = [...document.body.childNodes]
+  .filter((node) => node !== document.currentScript)
+  .map((node) => node.outerHTML ?? node.textContent)
+  .join('')
+const source = document.currentScript.textContent
+// Original WWT studio helpers. No runtime dependencies or network requests.
+const $ = (id) => document.getElementById(id)
+function download(blob, name) {
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = name
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 10000)
+}
+function escapeXml(value) {
+  return String(value).replace(
+    /[&<>"']/g,
+    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c],
+  )
+}
+function jsonText(value) {
+  return JSON.stringify(value).replace(/</g, '\\u003c')
+}
+function status(message) {
+  $('status').textContent = message
+}
+function portablePage(config) {
+  const copy = document.implementation.createHTMLDocument(document.title)
+  copy.documentElement.lang = 'en'
+  copy.head.innerHTML = document.head.innerHTML
+  copy.body.innerHTML = initialBody
+  const script = copy.createElement('script')
+  script.id = 'studio-runtime'
+  script.textContent = source.replace(/^(?:window\.WWT_INITIAL_CONFIG=.*;\n)?/, () =>
+    'window.WWT_INITIAL_CONFIG=' + jsonText(config) + ';\n',
+  )
+  copy.body.append(script)
+  return '<!doctype html>\n' + copy.documentElement.outerHTML
+}
+function applyTheme(mode) {
+  document.documentElement.dataset.theme =
+    mode === 'system' ? (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light') : mode
+}
+let theme = 'system'
+try {
+  theme = localStorage.getItem('wwt-storefront-theme') || 'system'
+} catch {}
+applyTheme(theme)
+$('theme').addEventListener('change', (event) => {
+  theme = event.target.value
+  applyTheme(theme)
+  try {
+    localStorage.setItem('wwt-storefront-theme', theme)
+  } catch {}
+})
+$('theme').value = theme
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => {
+  if (theme === 'system') applyTheme(theme)
+})
+
+// Original WWT WebGL geometry and renderer; no third-party engine.
+const canvas = $('canvas'),
+  gl = canvas.getContext('webgl', { alpha: true, antialias: true, preserveDrawingBuffer: true })
+let config = { form: 'pebble', color: '#4d9a91', finish: 'clay', accessory: 'antenna', yaw: -18, pitch: -8 }
+for (const key of Object.keys(config)) {
+  if (Object.hasOwn(window.WWT_INITIAL_CONFIG ?? {}, key)) config[key] = window.WWT_INITIAL_CONFIG[key]
+}
+const bodies = {
+  pebble: [0.75, 0.82, 0.62],
+  orb: [0.78, 0.78, 0.78],
+  bean: [0.65, 0.9, 0.55],
+  capsule: [0.58, 0.98, 0.58],
+  cloud: [0.85, 0.58, 0.58],
+  bunny: [0.63, 0.68, 0.6],
+  fox: [0.68, 0.7, 0.56],
+  sprout: [0.62, 0.85, 0.58],
+}
+for (const name of Object.keys(bodies)) $('form').add(new Option(name[0].toUpperCase() + name.slice(1), name))
+const radians = (d) => (Number(d) * Math.PI) / 180
+let program,
+  buffer,
+  attributes,
+  uniforms,
+  mesh = []
+function shader(type, source) {
+  const s = gl.createShader(type)
+  gl.shaderSource(s, source)
+  gl.compileShader(s)
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s))
+  return s
+}
+function initialize() {
+  const vertex = `attribute vec3 position;attribute vec3 normal;attribute vec3 color;uniform vec2 angle;varying vec3 N;varying vec3 C;varying vec3 P;vec3 turn(vec3 p){float a=angle.x,b=angle.y;vec3 q=vec3(cos(a)*p.x+sin(a)*p.z,p.y,-sin(a)*p.x+cos(a)*p.z);return vec3(q.x,cos(b)*q.y-sin(b)*q.z,sin(b)*q.y+cos(b)*q.z);}void main(){P=turn(position);N=turn(normal);C=color;gl_Position=vec4(P.x/1.6,P.y/1.6,-P.z*.15,1.);}`
+  const fragment = `precision mediump float;varying vec3 N;varying vec3 C;varying vec3 P;uniform float gloss;void main(){vec3 n=normalize(N),light=normalize(vec3(-.5,.8,1.));float diffuse=max(0.,dot(n,light));float highlight=pow(max(0.,dot(reflect(-light,n),vec3(0.,0.,1.))),mix(10.,80.,gloss))*gloss;vec3 c=C*(.36+.64*diffuse)+vec3(highlight*.7);gl_FragColor=vec4(c,1.);}`
+  program = gl.createProgram()
+  gl.attachShader(program, shader(gl.VERTEX_SHADER, vertex))
+  gl.attachShader(program, shader(gl.FRAGMENT_SHADER, fragment))
+  gl.linkProgram(program)
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error('Could not create the 3D renderer.')
+  gl.useProgram(program)
+  buffer = gl.createBuffer()
+  attributes = ['position', 'normal', 'color'].map((n) => gl.getAttribLocation(program, n))
+  uniforms = { angle: gl.getUniformLocation(program, 'angle'), gloss: gl.getUniformLocation(program, 'gloss') }
+  gl.enable(gl.DEPTH_TEST)
+}
+function rgb(hex) {
+  return /^#[a-f0-9]{6}$/i.test(hex) ? [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255) : [0.3, 0.6, 0.57]
+}
+function ellipsoid(center, size, color) {
+  const vertex = (lat, lon) => {
+    const n = [Math.sin(lat) * Math.cos(lon), Math.cos(lat), Math.sin(lat) * Math.sin(lon)]
+    const normal = n.map((v, i) => v / size[i]),
+      length = Math.hypot(...normal)
+    mesh.push(...n.map((v, i) => v * size[i] + center[i]), ...normal.map((v) => v / length), ...color)
+  }
+  for (let y = 0; y < 22; y++)
+    for (let x = 0; x < 32; x++) {
+      const a = (y / 22) * Math.PI,
+        b = ((y + 1) / 22) * Math.PI,
+        c = (x / 32) * 2 * Math.PI,
+        d = ((x + 1) / 32) * 2 * Math.PI
+      vertex(a, c)
+      vertex(b, c)
+      vertex(b, d)
+      vertex(a, c)
+      vertex(b, d)
+      vertex(a, d)
+    }
+}
+function rebuild() {
+  mesh = []
+  const body = bodies[config.form] || bodies.pebble,
+    color = rgb(config.color),
+    dark = [0.045, 0.045, 0.045],
+    cream = [0.93, 0.9, 0.82]
+  ellipsoid([0, 0, 0], body, color)
+  if (config.form === 'cloud') {
+    ellipsoid([-0.55, 0.25, 0], [0.45, 0.45, 0.43], color)
+    ellipsoid([0.5, 0.3, 0], [0.4, 0.4, 0.4], color)
+  }
+  if (config.form === 'bunny') {
+    ellipsoid([-0.32, 0.82, -0.08], [0.17, 0.57, 0.2], color)
+    ellipsoid([0.32, 0.82, -0.08], [0.17, 0.57, 0.2], color)
+    ellipsoid([-0.32, 0.95, 0.09], [0.065, 0.32, 0.045], cream)
+    ellipsoid([0.32, 0.95, 0.09], [0.065, 0.32, 0.045], cream)
+  }
+  if (config.form === 'fox') {
+    ellipsoid([-0.42, 0.66, -0.1], [0.22, 0.4, 0.23], color)
+    ellipsoid([0.42, 0.66, -0.1], [0.22, 0.4, 0.23], color)
+    ellipsoid([0, -0.18, 0.45], [0.42, 0.3, 0.25], cream)
+  }
+  if (config.form === 'sprout') {
+    ellipsoid([-0.14, 0.96, 0], [0.38, 0.15, 0.16], [0.32, 0.5, 0.27])
+    ellipsoid([0.18, 1.07, 0], [0.27, 0.13, 0.13], [0.45, 0.65, 0.35])
+  }
+  const z = body[2] + 0.012
+  ellipsoid([-0.24, 0.12, z], [0.055, 0.09, 0.045], dark)
+  ellipsoid([0.24, 0.12, z], [0.055, 0.09, 0.045], dark)
+  ellipsoid([0, -0.16, z], [0.08, 0.035, 0.026], dark)
+  if (config.accessory === 'antenna') {
+    ellipsoid([0, body[1] + 0.12, 0], [0.04, 0.22, 0.04], dark)
+    ellipsoid([0, body[1] + 0.36, 0], [0.13, 0.13, 0.13], cream)
+  }
+  if (config.accessory === 'headphones') {
+    ellipsoid([-0.72, 0.05, 0], [0.15, 0.27, 0.23], dark)
+    ellipsoid([0.72, 0.05, 0], [0.15, 0.27, 0.23], dark)
+    ellipsoid([0, 0.77, -0.28], [0.72, 0.08, 0.13], dark)
+  }
+  if (config.accessory === 'bow') {
+    ellipsoid([-0.12, -0.6, 0.5], [0.17, 0.09, 0.065], cream)
+    ellipsoid([0.12, -0.6, 0.5], [0.17, 0.09, 0.065], cream)
+  }
+  if (config.accessory === 'satellites') {
+    ellipsoid([-0.98, 0.6, 0], [0.12, 0.12, 0.12], cream)
+    ellipsoid([0.98, -0.42, 0], [0.1, 0.1, 0.1], cream)
+  }
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(mesh), gl.STATIC_DRAW)
+  attributes.forEach((attribute, i) => {
+    gl.enableVertexAttribArray(attribute)
+    gl.vertexAttribPointer(attribute, 3, gl.FLOAT, false, 36, i * 12)
+  })
+  render()
+}
+function render() {
+  if (!gl || !program) return
+  gl.viewport(0, 0, 1024, 1024)
+  gl.clearColor(0, 0, 0, 0)
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
+  gl.uniform2f(uniforms.angle, radians(config.yaw), radians(config.pitch))
+  gl.uniform1f(uniforms.gloss, { clay: 0.04, vinyl: 0.35, ceramic: 0.7, chrome: 1 }[config.finish] ?? 0.04)
+  gl.drawArrays(gl.TRIANGLES, 0, mesh.length / 9)
+}
+function sync() {
+  for (const [key, value] of Object.entries(config)) if ($(key)) $(key).value = value
+  rebuild()
+}
+for (const key of Object.keys(config))
+  $(key).addEventListener('input', (event) => {
+    config[key] = event.target.value
+    if (key === 'yaw' || key === 'pitch') render()
+    else rebuild()
+  })
+let drag = null
+canvas.addEventListener('pointerdown', (e) => {
+  drag = [e.clientX, e.clientY, Number(config.yaw), Number(config.pitch)]
+  canvas.setPointerCapture(e.pointerId)
+})
+canvas.addEventListener('pointermove', (e) => {
+  if (!drag) return
+  config.yaw = Math.max(-180, Math.min(180, drag[2] + (e.clientX - drag[0]) * 0.45))
+  config.pitch = Math.max(-60, Math.min(60, drag[3] + (e.clientY - drag[1]) * 0.35))
+  $('yaw').value = config.yaw
+  $('pitch').value = config.pitch
+  render()
+})
+canvas.addEventListener('pointerup', () => {
+  drag = null
+})
+canvas.addEventListener('pointercancel', () => {
+  drag = null
+})
+$('random').addEventListener('click', () => {
+  const names = Object.keys(bodies)
+  config.form = names[Math.floor(Math.random() * names.length)]
+  config.color = ['#4d9a91', '#990011', '#e3b362', '#5575a8', '#b388ae'][Math.floor(Math.random() * 5)]
+  sync()
+})
+$('png').addEventListener('click', () => {
+  render()
+  canvas.toBlob((blob) => {
+    if (blob) {
+      download(blob, 'wwt-3d-character.png')
+      status('Transparent 1024 px PNG exported.')
+    } else status('PNG export failed.')
+  }, 'image/png')
+})
+$('html').addEventListener('click', () => {
+  download(new Blob([portablePage(config)], { type: 'text/html' }), 'wwt-3d-character.html')
+  status('Offline 3D page exported.')
+})
+$('json').addEventListener('click', () =>
+  download(new Blob([jsonText(config)], { type: 'application/json' }), 'wwt-3d-character.json'),
+)
+try {
+  if (!gl) throw new Error('WebGL is unavailable. Enable browser graphics or use WWT Avatar Maker.')
+  initialize()
+  sync()
+} catch (error) {
+  status(error.message)
+  $('png').disabled = true
+  $('html').disabled = true
+}
+</script>
+</body>
+</html>

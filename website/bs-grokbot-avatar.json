@@ -1,0 +1,100 @@
+{
+  "basePublished": {
+    "version": "1.3.0"
+  },
+  "demo": "files/studio.html",
+  "skill": {
+    "slug": "bs-grokbot-avatar",
+    "version": "2.0.0",
+    "title": "WWT Mascot Brief",
+    "origin": "wwt",
+    "sourceName": "Skillry",
+    "sourceUrl": "https://skillry.dev/skills/bs-grokbot-avatar",
+    "free": true,
+    "featured": true,
+    "output": "Image",
+    "summary": "Make a flat mascot and a matching soft-vinyl study.",
+    "description": "Create a mascot from six original WWT silhouettes. Choose its colours, check the matching flat and shaded versions, then export both as editable SVGs. Save a design brief that carries the character’s key cues into the next version.",
+    "thumbnail": "files/media/after.webp",
+    "previewAlt": "The same Brewdrop with soft-vinyl shading and a small contact shadow.",
+    "videoUrl": "files/media/after.mp4",
+    "comparison": {
+      "before": {
+        "description": "Brewdrop, an original flat coffee mascot with a blue silhouette and warm cheek accents.",
+        "imageUrl": "files/media/before.webp"
+      },
+      "after": {
+        "description": "The same Brewdrop with soft-vinyl shading and a small contact shadow.",
+        "imageUrl": "files/media/after.webp"
+      },
+      "credit": "WWT’s original Brewdrop concept study for Blue Bottle Coffee."
+    },
+    "images": [
+      {
+        "url": "files/media/flat-set.webp",
+        "alt": "Six distinct flat mascot silhouettes with their original palettes."
+      },
+      {
+        "url": "files/media/twilight-set.webp",
+        "alt": "Six coordinated vinyl studies in a twilight colour palette."
+      }
+    ],
+    "useCases": [
+      "Character design",
+      "Illustration sets",
+      "Brand assets"
+    ],
+    "tags": [
+      "Mascot",
+      "SVG",
+      "Character direction"
+    ],
+    "runsIn": [
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "OpenCode"
+    ],
+    "generatesWith": [
+      "Browser"
+    ],
+    "roles": [
+      "Designer",
+      "Content creator"
+    ],
+    "whatYouGet": [
+      "Six silhouettes with editable body and accent colours.",
+      "Matching flat and soft-vinyl SVGs with a short reusable design brief."
+    ],
+    "goodFit": [
+      "An original mascot direction or a consistent set of characters for a brand."
+    ],
+    "notFor": [
+      "Production 3D meshes, photorealistic portraits or an image-generation service."
+    ],
+    "requirements": [
+      "A current browser. No account or API key is required."
+    ],
+    "testedWith": "Tested in Chromium with local inputs and offline export.",
+    "rights": "MIT licence for the original WWT implementation, instructions and demo media.",
+    "updatedAt": "2026-12-01",
+    "faq": [],
+    "storefrontCopy": {
+      "WWT Mascot Brief": "WWT 吉祥物設計指南",
+      "Make a flat mascot and a matching soft-vinyl study.": "製作平面吉祥物及同一角色的軟膠質感版本。",
+      "Create a mascot from six original WWT silhouettes. Choose its colours, check the matching flat and shaded versions, then export both as editable SVGs. Save a design brief that carries the character’s key cues into the next version.": "從六款 WWT 原創輪廓開始製作吉祥物。選好配色後，檢查平面版與帶有陰影的版本，並將兩版匯出成可編輯 SVG。另可儲存設計說明，讓下一次製作沿用角色的主要特徵。",
+      "The same Brewdrop with soft-vinyl shading and a small contact shadow.": "同一款 Brewdrop 加上軟膠光影及淡淡的落地陰影。",
+      "Brewdrop, an original flat coffee mascot with a blue silhouette and warm cheek accents.": "原創咖啡吉祥物 Brewdrop 的平面版，採用藍色輪廓和暖色腮紅。",
+      "WWT’s original Brewdrop concept study for Blue Bottle Coffee.": "WWT 以 Blue Bottle Coffee 為題，製作的 Brewdrop 原創概念示範。",
+      "Six distinct flat mascot silhouettes with their original palettes.": "六款不同的平面吉祥物輪廓及各自的原始配色。",
+      "Six coordinated vinyl studies in a twilight colour palette.": "以暮色配色呈現的六款軟膠質感角色。",
+      "Six silhouettes with editable body and accent colours.": "六款輪廓，主色和點綴色均可調整。",
+      "Matching flat and soft-vinyl SVGs with a short reusable design brief.": "同一角色的平面與軟膠質感 SVG，以及可重複使用的簡短設計說明。",
+      "An original mascot direction or a consistent set of characters for a brand.": "為品牌建立原創吉祥物方向，或製作一系列風格一致的角色。",
+      "Production 3D meshes, photorealistic portraits or an image-generation service.": "製作用 3D 網格、寫實肖像或代為提供影像生成服務。",
+      "A current browser. No account or API key is required.": "需要現代瀏覽器，不需帳戶或 API 金鑰。",
+      "Tested in Chromium with local inputs and offline export.": "已在 Chromium 使用本機素材測試離線匯出。",
+      "MIT licence for the original WWT implementation, instructions and demo media.": "WWT 原創程式、操作指引及示範素材採用 MIT 授權。"
+    }
+  }
+}
