@@ -9,14 +9,6 @@ const skills = path.join(__dirname, '..', 'skills')
 const width = 1280
 const height = 720
 const rate = 24
-const plushCast = [
-  ['cloud', '#f5c341', 'plush', 'hat'],
-  ['bunny', '#b491d5', 'shag', 'bow'],
-  ['fox', '#e98a5e', 'clay', 'none'],
-  ['sprout', '#8dbd8d', 'plush', 'none'],
-  ['capsule', '#83bcd6', 'ceramic', 'headphones'],
-  ['orb', '#e5a1b1', 'vinyl', 'satellites'],
-]
 const vinylCast = ['sun', 'spark', 'butterfly', 'mushroom', 'diver', 'moon']
 const vectorCast = [
   ['dot', '#edc764', 'plush', 'friendly', 'beret'],
@@ -137,19 +129,35 @@ async function prepareImages(page, urls) {
 }
 
 async function toys(page, dir, media) {
-  await page.evaluate((cast) => {
-    window.demoCast = cast.map(([form, color, finish, accessory]) => {
+  await page.evaluate(() => {
+    const presets = [...document.querySelectorAll('.character-presets button')].map(button => button.dataset)
+    if (new Set(presets.map(preset => preset.form)).size !== 6 || presets.length !== 6 ||
+        presets.some(preset => !['plush', 'shag'].includes(preset.finish)))
+      throw new Error('The demo needs six distinct studio presets with visible fibre coats.')
+    window.demoCast = presets.map(preset => {
       const image = document.createElement('canvas')
       image.width = image.height = 432
       const renderer = new ToyRenderer(image)
-      renderer.build({ form, color, finish, accessory })
+      renderer.build(preset)
       return { renderer, image }
     })
-  }, plushCast)
+  })
   const draw = (view, phase = 0) => contactSheet(page, { kind: 'toy', view, phase })
   await writeFile(path.join(media, 'six-profiles.webp'), await draw('profile'))
   await writeFile(path.join(media, 'six-cards.webp'), await draw('cards'))
   await film(dir, media, 96, 16, (index) => draw('portraits', index / 96))
+  await page.getByRole('button', { name: 'Clover', exact: true }).click()
+  const sprout = await page.evaluate(() => {
+    const portrait = document.createElement('canvas')
+    const ground = document.querySelector('#ground')
+    portrait.width = ground.width
+    portrait.height = ground.height
+    const context = portrait.getContext('2d')
+    context.drawImage(ground, 0, 0)
+    context.drawImage(document.querySelector('#canvas'), 0, 0)
+    return portrait.toDataURL('image/webp', 0.94)
+  })
+  await writeFile(path.join(media, 'mint-sprout.webp'), bytes(sprout))
 }
 
 async function mascots(page, dir, media) {

@@ -8,7 +8,7 @@ Agent Skills by [What was that](https://hkwwt.com/skills). Each Skill lives in `
 | --- | --- | --- |
 | Avatar Maker · 頭像製作器 | [`wwt-avatar-maker`](skills/wwt-avatar-maker) | [v1.1.0](https://github.com/hkwwt/wwt-skills/releases/tag/wwt-avatar-maker-v1.1.0) |
 | Title Studio · 動態標題工作室 | [`bs-creatormotion-type-title-takeover`](skills/bs-creatormotion-type-title-takeover) | [v2.2.0](https://github.com/hkwwt/wwt-skills/releases/tag/bs-creatormotion-type-title-takeover-v2.2.0) |
-| 3D Character Studio · 3D 角色工作室 | [`bs-dot-avatar-maker`](skills/bs-dot-avatar-maker) | [v2.2.0](https://github.com/hkwwt/wwt-skills/releases/tag/bs-dot-avatar-maker-v2.2.0) |
+| 3D Character Studio · 3D 角色工作室 | [`bs-dot-avatar-maker`](skills/bs-dot-avatar-maker) | [v2.3.0](https://github.com/hkwwt/wwt-skills/releases/tag/bs-dot-avatar-maker-v2.3.0) |
 | Field Deck · 觀察筆記簡報 | [`bs-field-notes-deck`](skills/bs-field-notes-deck) | [v2.2.0](https://github.com/hkwwt/wwt-skills/releases/tag/bs-field-notes-deck-v2.2.0) |
 | Mascot Brief · 吉祥物設計指南 | [`bs-grokbot-avatar`](skills/bs-grokbot-avatar) | [v2.2.0](https://github.com/hkwwt/wwt-skills/releases/tag/bs-grokbot-avatar-v2.2.0) |
 

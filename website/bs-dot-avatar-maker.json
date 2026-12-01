@@ -1,11 +1,11 @@
 {
   "basePublished": {
-    "version": "2.1.0"
+    "version": "2.2.0"
   },
   "demo": "files/studio.html",
   "skill": {
     "slug": "bs-dot-avatar-maker",
-    "version": "2.2.0",
+    "version": "2.3.0",
     "title": "3D Character Studio",
     "origin": "wwt",
     "sourceName": "Skillry",
@@ -14,9 +14,9 @@
     "featured": true,
     "output": "Web",
     "summary": "Make a rotatable character and export it at the angle you want.",
-    "description": "Turn a golden cloud with a top hat and monocle or a lavender rabbit with a ribbon bow. Edit the body, pile length and accessory, then inspect the actual geometry from the front, side and rear.",
+    "description": "Start with one of six plush toys, from a golden cloud in a top hat to a blue bear in padded headphones. Change its colour and coat, turn it to see the fur and stitching in profile, and export your favourite pose.",
     "thumbnail": "files/media/results.webp",
-    "previewAlt": "Six characters turn together: a golden cloud, lavender rabbit, clay fox, mint sprout, blue headphone capsule and pink orb.",
+    "previewAlt": "Six plush toys turn together. A golden cloud, lavender rabbit and orange fox sit above a mint seedling, blue headphone bear and winking pink star.",
     "videoUrl": "files/media/results.mp4",
     "comparison": {
       "before": {
@@ -34,15 +34,15 @@
     "images": [
       {
         "url": "files/media/results.webp",
-        "alt": "Six finished toy characters together, with plush, clay, ceramic and vinyl surfaces."
+        "alt": "Six plush portraits in a grid. The fox has a cream-tipped tail, the seedling wears a daisy, the bear wears headphones and the pink star wears two little gold stars."
       },
       {
         "url": "files/media/six-profiles.webp",
-        "alt": "A six-character profile sheet shows how the ears, hat, headphones and orbiting spheres project from the bodies."
+        "alt": "Six plush toys in three-quarter view show the fox’s pointed ears, the seedling’s stitched leaves, the bear’s padded earcups and the star’s felt pins."
       },
       {
         "url": "files/media/six-cards.webp",
-        "alt": "Six toy portraits on individual collector cards."
+        "alt": "Six cream collector cards show the same plush cast against six coloured backdrops."
       }
     ],
     "useCases": [
@@ -68,7 +68,7 @@
       "Content creator"
     ],
     "whatYouGet": [
-      "Eight adjustable silhouettes with short and long plush, clay, vinyl, ceramic and gloss finishes.",
+      "Six ready-to-edit plush characters and twelve body shapes, with short and long pile, clay, vinyl, ceramic and gloss finishes.",
       "Transparent 1024 × 1024 PNG, interactive offline HTML and settings JSON."
     ],
     "goodFit": [
@@ -88,10 +88,10 @@
     "usagePromptZh": "製作戴禮帽與單片眼鏡的金黃絨毛雲朵，展示正面與側面並匯出透明肖像。",
     "storefrontCopy": {
       "3D Character Studio": "3D 角色工作室",
-      "Six characters turn together: a golden cloud, lavender rabbit, clay fox, mint sprout, blue headphone capsule and pink orb.": "六個公仔一起轉動，包括金色雲朵、淡紫兔子、黏土狐狸、薄荷綠嫩芽、戴耳機的藍色膠囊與粉紅星球。",
-      "Six finished toy characters together, with plush, clay, ceramic and vinyl surfaces.": "六款玩具角色合照，展示絨毛、黏土、陶瓷及軟膠質感。",
-      "A six-character profile sheet shows how the ears, hat, headphones and orbiting spheres project from the bodies.": "六款角色的側面合照，可看清耳朵、禮帽、耳機與環繞球體的立體造型。",
-      "Six toy portraits on individual collector cards.": "六款玩具肖像各自印在一張收藏卡上。",
+      "Six plush toys turn together. A golden cloud, lavender rabbit and orange fox sit above a mint seedling, blue headphone bear and winking pink star.": "六隻毛公仔一起轉動。上排是金黃雲朵、淡紫兔和橘色狐狸，下排是薄荷綠小芽、戴耳機的藍熊和眨眼的粉紅星星。",
+      "Six plush portraits in a grid. The fox has a cream-tipped tail, the seedling wears a daisy, the bear wears headphones and the pink star wears two little gold stars.": "六隻毛公仔合照。狐狸的尾巴末端有一撮奶白色長毛，小芽戴著雛菊，小熊戴著耳機，粉紅星星身上別著兩顆金色小星。",
+      "Six plush toys in three-quarter view show the fox’s pointed ears, the seedling’s stitched leaves, the bear’s padded earcups and the star’s felt pins.": "六隻毛公仔微微側身，可以看清狐狸的尖耳、嫩葉上的縫線、小熊的軟墊耳機和星星身上的毛氈別針。",
+      "Six cream collector cards show the same plush cast against six coloured backdrops.": "六張奶白色收藏卡配上六種底色，每張卡上各有一隻毛公仔。",
       "Make a rotatable character and export it at the angle you want.": "設計可旋轉的角色，並以想要的角度匯出。",
       "WWT’s original soft-toy concept study for Squishmallows.": "WWT 以 Squishmallows 軟玩具類別為題，製作的原創概念示範。",
       "Transparent 1024 × 1024 PNG, interactive offline HTML and settings JSON.": "1024 × 1024 透明 PNG、離線可旋轉 HTML 及設定 JSON。",
@@ -100,13 +100,11 @@
       "A current browser with WebGL enabled.": "需要啟用 WebGL 的現代瀏覽器。",
       "Tested in Chromium with local inputs and offline export.": "已在 Chromium 使用本機素材測試離線匯出。",
       "MIT licence for the original WWT implementation, instructions and demo media.": "WWT 原創程式、操作指引及示範素材採用 MIT 授權。",
-      "Turn a golden cloud with a top hat and monocle or a lavender rabbit with a ribbon bow. Edit the body, pile length and accessory, then inspect the actual geometry from the front, side and rear.": "旋轉戴禮帽和單片眼鏡的金黃雲朵，或繫蝴蝶結的淡紫兔子。可更改輪廓、絨毛長度和配件，從正面、側面及背面查看立體造型。",
+      "Start with one of six plush toys, from a golden cloud in a top hat to a blue bear in padded headphones. Change its colour and coat, turn it to see the fur and stitching in profile, and export your favourite pose.": "從六隻毛公仔中選一隻，例如戴禮帽的金黃雲朵，或戴軟墊耳機的藍熊。你可以更換顏色和毛料，轉到側面查看絨毛與縫線，再匯出喜歡的角度。",
       "Make a golden plush cloud with a top hat and monocle. Show the front and side and export a transparent portrait.": "製作戴禮帽與單片眼鏡的金黃絨毛雲朵，展示正面與側面並匯出透明肖像。",
-      "Eight adjustable silhouettes with short and long plush, clay, vinyl, ceramic and gloss finishes.": "八種可調整的輪廓，可選擇長短絨毛、黏土、軟膠、陶瓷與亮面材質。",
+      "Six ready-to-edit plush characters and twelve body shapes, with short and long pile, clay, vinyl, ceramic and gloss finishes.": "六隻可直接修改的毛公仔、十二種身形，另有長絨、短絨、黏土、軟膠、陶瓷與亮面材質可選。",
       "The golden cloud in smooth clay before fitting its fur, top hat and monocle.": "加上絨毛、禮帽與單片眼鏡前的金黃色光滑雲朵。",
-      "The same cloud rotates with a short fibre coat, bead eyes, a felt top hat and a gold monocle.": "同一個雲朵加上短絨毛、珠眼、呢絨禮帽和金色單片眼鏡，在畫面中旋轉。",
-      "Bluebell with long lavender fur, pink inner ears and a coral ribbon bow.": "Bluebell 擁有淡紫長毛、粉紅色內耳及珊瑚色蝴蝶結。",
-      "A mint sprout character with a short plush coat and two leaves.": "薄荷綠嫩芽角色帶有短絨毛與兩片葉子。"
+      "The same cloud rotates with a short fibre coat, bead eyes, a felt top hat and a gold monocle.": "同一個雲朵加上短絨毛、珠眼、呢絨禮帽和金色單片眼鏡，在畫面中旋轉。"
     }
   }
 }
