@@ -5,7 +5,7 @@
   "demo": "files/studio.html",
   "skill": {
     "slug": "bs-dot-avatar-maker",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "title": "WWT 3D Character Studio",
     "origin": "wwt",
     "sourceName": "Skillry",
@@ -14,18 +14,18 @@
     "featured": true,
     "output": "Web",
     "summary": "Make a rotatable character and export it at the angle you want.",
-    "description": "Build a character from eight original WebGL forms. Adjust the colour, finish and accessories, inspect it from different angles, then export a transparent PNG or a self-contained 3D page.",
+    "description": "Turn a golden cloud with a top hat and monocle or a lavender rabbit with a ribbon bow. Edit the body, pile length and accessory, then inspect the actual geometry from the front, side and rear.",
     "thumbnail": "files/media/after.webp",
-    "previewAlt": "The same Sprout in a vinyl finish, turned to reveal its depth and leaves.",
-    "videoUrl": "",
+    "previewAlt": "The same cloud rotates with a short fibre coat, bead eyes, a felt top hat and a gold monocle.",
+    "videoUrl": "files/media/after.mp4",
     "comparison": {
       "before": {
-        "description": "The Sprout character in clay, viewed straight on before choosing a display angle.",
+        "description": "The golden cloud in smooth clay before fitting its fur, top hat and monocle.",
         "imageUrl": "files/media/before.webp",
         "videoUrl": "files/media/before.mp4"
       },
       "after": {
-        "description": "The same Sprout in a vinyl finish, turned to reveal its depth and leaves.",
+        "description": "The same cloud rotates with a short fibre coat, bead eyes, a felt top hat and a gold monocle.",
         "imageUrl": "files/media/after.webp",
         "videoUrl": "files/media/after.mp4"
       },
@@ -33,12 +33,12 @@
     },
     "images": [
       {
-        "url": "files/media/peach-bunny.webp",
-        "alt": "A peach ceramic bunny with a bow."
+        "url": "files/media/bluebell.webp",
+        "alt": "Bluebell with long lavender fur, pink inner ears and a coral ribbon bow."
       },
       {
-        "url": "files/media/blue-orb.webp",
-        "alt": "A blue clay orb with two small satellites."
+        "url": "files/media/mint-sprout.webp",
+        "alt": "A mint sprout character with a short plush coat and two leaves."
       }
     ],
     "useCases": [
@@ -64,7 +64,7 @@
       "Content creator"
     ],
     "whatYouGet": [
-      "Eight original forms, four finishes and pointer or keyboard rotation.",
+      "Eight adjustable silhouettes with short and long plush, clay, vinyl, ceramic and gloss finishes.",
       "Transparent 1024 × 1024 PNG, interactive offline HTML and settings JSON."
     ],
     "goodFit": [
@@ -80,22 +80,25 @@
     "rights": "MIT licence for the original WWT implementation, instructions and demo media.",
     "updatedAt": "2026-12-01",
     "faq": [],
+    "usagePrompt": "Make a golden plush cloud with a top hat and monocle. Show the front and side and export a transparent portrait.",
+    "usagePromptZh": "製作戴禮帽與單片眼鏡的金黃絨毛雲朵，展示正面與側面並匯出透明肖像。",
     "storefrontCopy": {
       "WWT 3D Character Studio": "WWT 3D 角色工作室",
       "Make a rotatable character and export it at the angle you want.": "設計可旋轉的角色，並以想要的角度匯出。",
-      "Build a character from eight original WebGL forms. Adjust the colour, finish and accessories, inspect it from different angles, then export a transparent PNG or a self-contained 3D page.": "從八款 WWT 原創 WebGL 造型開始，調整角色的顏色、材質和配件。從不同角度檢查造型，再匯出透明 PNG 或可離線使用的 3D 網頁。",
-      "The same Sprout in a vinyl finish, turned to reveal its depth and leaves.": "同一款幼苗角色換上軟膠材質並旋轉，展示立體輪廓和葉片。",
-      "The Sprout character in clay, viewed straight on before choosing a display angle.": "尚未選擇展示角度時，以正面觀看黏土材質的幼苗角色。",
       "WWT’s original soft-toy concept study for Squishmallows.": "WWT 以 Squishmallows 軟玩具類別為題，製作的原創概念示範。",
-      "A peach ceramic bunny with a bow.": "配上蝴蝶結的蜜桃色陶瓷兔。",
-      "A blue clay orb with two small satellites.": "配上兩顆小衛星的藍色黏土球角色。",
-      "Eight original forms, four finishes and pointer or keyboard rotation.": "八款原創造型、四種材質，可用滑鼠、觸控或鍵盤調整角度。",
-      "Transparent 1024 × 1024 PNG, interactive offline HTML and settings JSON.": "可匯出 1024 × 1024 透明 PNG、離線互動網頁及設定 JSON。",
+      "Transparent 1024 × 1024 PNG, interactive offline HTML and settings JSON.": "1024 × 1024 透明 PNG、離線可旋轉 HTML 及設定 JSON。",
       "Profile assets, original toy concepts and families of related characters.": "頭像素材、原創玩具概念及風格一致的角色系列。",
       "Rigged models, printable meshes or automatic portraits from photographs.": "已綁定骨架的模型、可列印的網格或從照片自動生成肖像。",
       "A current browser with WebGL enabled.": "需要啟用 WebGL 的現代瀏覽器。",
       "Tested in Chromium with local inputs and offline export.": "已在 Chromium 使用本機素材測試離線匯出。",
-      "MIT licence for the original WWT implementation, instructions and demo media.": "WWT 原創程式、操作指引及示範素材採用 MIT 授權。"
+      "MIT licence for the original WWT implementation, instructions and demo media.": "WWT 原創程式、操作指引及示範素材採用 MIT 授權。",
+      "Turn a golden cloud with a top hat and monocle or a lavender rabbit with a ribbon bow. Edit the body, pile length and accessory, then inspect the actual geometry from the front, side and rear.": "旋轉戴禮帽和單片眼鏡的金黃雲朵，或繫蝴蝶結的淡紫兔子。可更改輪廓、絨毛長度和配件，從正面、側面及背面查看立體造型。",
+      "Make a golden plush cloud with a top hat and monocle. Show the front and side and export a transparent portrait.": "製作戴禮帽與單片眼鏡的金黃絨毛雲朵，展示正面與側面並匯出透明肖像。",
+      "Eight adjustable silhouettes with short and long plush, clay, vinyl, ceramic and gloss finishes.": "八種可調整的輪廓，可選擇長短絨毛、黏土、軟膠、陶瓷與亮面材質。",
+      "The golden cloud in smooth clay before fitting its fur, top hat and monocle.": "加上絨毛、禮帽與單片眼鏡前的金黃色光滑雲朵。",
+      "The same cloud rotates with a short fibre coat, bead eyes, a felt top hat and a gold monocle.": "同一個雲朵加上短絨毛、珠眼、呢絨禮帽和金色單片眼鏡，在畫面中旋轉。",
+      "Bluebell with long lavender fur, pink inner ears and a coral ribbon bow.": "Bluebell 擁有淡紫長毛、粉紅色內耳及珊瑚色蝴蝶結。",
+      "A mint sprout character with a short plush coat and two leaves.": "薄荷綠嫩芽角色帶有短絨毛與兩片葉子。"
     }
   }
 }

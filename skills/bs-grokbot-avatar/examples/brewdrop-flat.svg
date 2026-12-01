@@ -1,12 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 320 320" role="img" aria-label="Brewdrop, flat mascot">
-
-
-    <path d="M161 44C188 77 247 112 253 184C259 238 219 270 161 270C104 270 65 239 68 191C71 134 126 99 161 44Z" fill="#567f9e" fill-rule="evenodd"/>
-
-    <ellipse cx="129" cy="168" rx="8" ry="11" fill="#172734"/>
-    <ellipse cx="191" cy="168" rx="8" ry="11" fill="#172734"/>
-    <path d="M151 189Q160 199 169 189" fill="none" stroke="#172734" stroke-width="4" stroke-linecap="round"/>
-    <ellipse cx="113" cy="190" rx="8" ry="5" fill="#f6d189"/>
-    <ellipse cx="207" cy="190" rx="8" ry="5" fill="#f6d189"/>
-
-  </svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#202832"/><path d="M503 182C522 158 540 175 544 201C557 302 767 417 775 590C782 731 674 823 517 823C365 823 247 733 250 590C252 434 424 294 503 182Z" fill="#3271ab"/><g fill="#ffffff" transform="rotate(-12 512 548)"><rect x="447" y="497" width="51" height="90" rx="25.5"/><rect x="527" y="497" width="51" height="90" rx="25.5"/></g></svg>

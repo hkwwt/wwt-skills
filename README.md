@@ -7,10 +7,10 @@ Agent Skills by [What was that](https://hkwwt.com/skills). Each Skill lives in `
 | Skill | Source · 原始碼 | ZIP |
 | --- | --- | --- |
 | WWT Avatar Maker | [`wwt-avatar-maker`](skills/wwt-avatar-maker) | [v1.0.0](https://github.com/hkwwt/wwt-skills/releases/tag/wwt-avatar-maker-v1.0.0) |
-| WWT Title Studio · 動態標題工作室 | [`bs-creatormotion-type-title-takeover`](skills/bs-creatormotion-type-title-takeover) | [v2.0.0](https://github.com/hkwwt/wwt-skills/releases/tag/bs-creatormotion-type-title-takeover-v2.0.0) |
-| WWT 3D Character Studio · 3D 角色工作室 | [`bs-dot-avatar-maker`](skills/bs-dot-avatar-maker) | [v2.0.0](https://github.com/hkwwt/wwt-skills/releases/tag/bs-dot-avatar-maker-v2.0.0) |
-| WWT Field Deck · 觀察筆記簡報 | [`bs-field-notes-deck`](skills/bs-field-notes-deck) | [v2.0.0](https://github.com/hkwwt/wwt-skills/releases/tag/bs-field-notes-deck-v2.0.0) |
-| WWT Mascot Brief · 吉祥物設計指南 | [`bs-grokbot-avatar`](skills/bs-grokbot-avatar) | [v2.0.0](https://github.com/hkwwt/wwt-skills/releases/tag/bs-grokbot-avatar-v2.0.0) |
+| WWT Title Studio · 動態標題工作室 | [`bs-creatormotion-type-title-takeover`](skills/bs-creatormotion-type-title-takeover) | [v2.1.0](https://github.com/hkwwt/wwt-skills/releases/tag/bs-creatormotion-type-title-takeover-v2.1.0) |
+| WWT 3D Character Studio · 3D 角色工作室 | [`bs-dot-avatar-maker`](skills/bs-dot-avatar-maker) | [v2.1.0](https://github.com/hkwwt/wwt-skills/releases/tag/bs-dot-avatar-maker-v2.1.0) |
+| WWT Field Deck · 觀察筆記簡報 | [`bs-field-notes-deck`](skills/bs-field-notes-deck) | [v2.1.0](https://github.com/hkwwt/wwt-skills/releases/tag/bs-field-notes-deck-v2.1.0) |
+| WWT Mascot Brief · 吉祥物設計指南 | [`bs-grokbot-avatar`](skills/bs-grokbot-avatar) | [v2.1.0](https://github.com/hkwwt/wwt-skills/releases/tag/bs-grokbot-avatar-v2.1.0) |
 
 The [catalog](catalog.json) links to the creators of the external Skills and prompts curated by WWT. Their releases are available from their publishers.
 
@@ -36,6 +36,10 @@ If you installed the ZIP manually, back up any changes you made before switching
 如果之前是手動解壓 ZIP 安裝，請先備份自己的修改，再改用 GitHub 指令安裝。授權條款見各 Skill 資料夾。
 
 ## Publish a WWT version · 發佈 WWT 版本
+
+For a studio with bundled artwork, update its `art/` files and run `node scripts/embed-studios.mjs` to rebuild the standalone HTML. The release checks the embedded copies.
+
+更新工作室的內建素材後，執行 `node scripts/embed-studios.mjs` 把 `art/` 的內容寫入離線 HTML。發佈時會核對內嵌版本。
 
 1. Add or update `skills/<slug>/`, including its `SKILL.md` and licence. Set `name` to the folder name and increment the version in the `metadata` block. Add `website/<slug>.json` for editions that will appear on the WWT website.
 2. Merge the reviewed update to `main`. In [Actions → Publish Skill](https://github.com/hkwwt/wwt-skills/actions/workflows/publish-skill.yml), run the workflow with that slug to create a `<slug>-v<version>` release with the ZIP and checksums. Keep previous releases available.

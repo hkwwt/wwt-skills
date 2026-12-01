@@ -1,20 +1,97 @@
 {
-  "title": "Look closer",
+  "title": "Field Notes",
   "slides": [
     {
-      "title": "Notice a trail",
-      "body": "Pick one detail to observe.\nDescribe it before you interpret it.",
-      "notes": "Sample workshop. Pick a safe and accessible place to pause."
+      "title": "Follow the blue sky.\nBring back a question.",
+      "body": "Ride to the fork.\nChoose one thing to notice on the way.",
+      "notes": "National Park Foundation concept workshop. Choose a route appropriate to the group.",
+      "layout": "cover",
+      "photos": [
+        "coast-ride"
+      ],
+      "items": [
+        "Explore",
+        "Practice",
+        "Reflect"
+      ],
+      "caption": "A coastal observation ride",
+      "audience": "A morning outdoors for riders and curious beginners.",
+      "takeaway": "Bring a notebook and a pencil."
     },
     {
-      "title": "Make a record",
-      "body": "Write down a time, a location and one thing that changed.",
-      "notes": "Give each participant time to find a detail they can describe directly."
+      "title": "Leave room\nto notice\nwhat changes.",
+      "body": "Begin at a pace that lets you hear each other.\nStart with an easy turn. Ask each person to choose one detail before comparing notes.",
+      "notes": "Invite one observation per person.",
+      "layout": "practice",
+      "photos": [
+        "coast-ride",
+        "fern"
+      ],
+      "caption": "Look closer"
     },
     {
-      "title": "Compare in pairs",
-      "body": "Read two observations aloud.\nAsk what they have in common.",
-      "notes": "Ask permission before sharing another participant’s name or photo."
+      "title": "Three stops,\none shared morning.",
+      "body": "Warm up at the coast.\nStop at the fork.\nCompare two notes.",
+      "notes": "The stops describe this fictional route only.",
+      "layout": "route",
+      "photos": [
+        "coast",
+        "trail-junction"
+      ],
+      "items": [
+        "Warm up",
+        "Stop at the fork",
+        "Compare notes"
+      ]
+    },
+    {
+      "title": "Read the trail\nbefore\nyou turn.",
+      "body": "At the fork, match one visible feature to the map.\nWhat can you see from here?",
+      "notes": "Ask the group to point out the feature before moving on.",
+      "layout": "field",
+      "photos": [
+        "trail-junction",
+        "notebook"
+      ],
+      "caption": "The map check"
+    },
+    {
+      "title": "Pack light.\nLook closely.",
+      "body": "Keep the map and notebook within reach at each stop.",
+      "notes": "Adjust the kit for local conditions and accessibility.",
+      "layout": "kit",
+      "photos": [
+        "notebook"
+      ],
+      "items": [
+        "Bring water",
+        "Take a notebook",
+        "Keep the map handy",
+        "Check in often"
+      ]
+    },
+    {
+      "title": "Put two notes\nside by side.",
+      "body": "Share the detail you noticed first.\nAsk what a second observer saw.",
+      "notes": "Preserve differences between the accounts.",
+      "layout": "reflect",
+      "photos": [
+        "trail-junction",
+        "fern"
+      ],
+      "caption": "Two views of one stop"
+    },
+    {
+      "title": "One morning.\nTwo ways of seeing.",
+      "body": "Choose the next place you want to observe.",
+      "notes": "Write down a follow-up question and return to it.",
+      "layout": "closing",
+      "photos": [],
+      "items": [
+        "Explore",
+        "Practice",
+        "Reflect"
+      ]
     }
   ]
 }

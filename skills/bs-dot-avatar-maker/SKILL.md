@@ -1,9 +1,9 @@
 ---
 name: bs-dot-avatar-maker
-description: Design and inspect an original rotatable WebGL mascot in WWT 3D Character Studio. Use when the user wants a 3D-style profile character, a transparent PNG at a chosen viewing angle, or a portable interactive character page.
+description: Sculpt and rotate a small plush mascot with a real fibre coat, glossy bead eyes and fitted accessories. Export a transparent portrait at a chosen angle or an offline interactive turntable.
 license: MIT
 metadata:
-  version: '2.0.0'
+  version: '2.1.0'
 ---
 
 # WWT 3D Character Studio
@@ -12,8 +12,8 @@ Open `studio.html` in a current browser with WebGL enabled. The studio builds it
 
 ## Create a character
 
-1. Agree on a silhouette, body colour and how the asset will be used. Start with one of the eight procedural forms. Treat user-supplied brand references as a brief for a distinct character.
-2. Choose a finish and optional accessory. Drag the preview or adjust **Turn** and **Tilt** with the keyboard. Check the silhouette from the front and side and test the chosen colour at the intended display size.
+1. Start with **Cloud** for a golden short-pile toy wearing a top hat and monocle, or **Bluebell** for a lavender long-pile rabbit with a coral bow. Eight editable shapes are available.
+2. Choose the material, colour and accessory for the brief. Inspect how the pile meets the ears, eye sockets and headwear. Drag the preview or use **Turn** and **Tilt** to inspect the front, profile and rear. A true profile should hide the far eye and reveal the depth of the accessory.
 3. Export a transparent 1024 × 1024 PNG at the current angle. Use **Save 3D page** to keep an offline, rotatable version. Keep the settings JSON for handoff.
 4. Check the PNG's dimensions and transparent background. Reopen the exported HTML and turn the character to confirm the settings and controls travel with it.
 
@@ -25,4 +25,4 @@ For a rig, model file, print mesh or accurate human likeness, agree on a separat
 
 ## 快速使用
 
-在支援 WebGL 的瀏覽器開啟 `studio.html`。選擇角色造型、顏色、材質和配件，拖動角色或用鍵盤調整角度。可匯出 1024 × 1024 透明 PNG、離線可旋轉網頁及設定 JSON。
+在支援 WebGL 的瀏覽器開啟 `studio.html`。可以從金黃色短絨、戴禮帽與單片眼鏡的 Cloud，或紫色長毛蝴蝶結兔 Bluebell 開始。拖動角色查看側面和背面，再匯出 1024 × 1024 透明 PNG、離線旋轉網頁及設定 JSON。

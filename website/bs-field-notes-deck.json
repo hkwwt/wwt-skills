@@ -5,7 +5,7 @@
   "demo": "files/studio.html",
   "skill": {
     "slug": "bs-field-notes-deck",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "title": "WWT Field Deck",
     "origin": "wwt",
     "sourceName": "Skillry",
@@ -14,18 +14,18 @@
     "featured": true,
     "output": "Slides",
     "summary": "Turn observations and workshop notes into an offline presentation.",
-    "description": "Turn notes into a slide deck with original geometric artwork. Edit the source JSON and review the sequence with an overview and speaker notes. Save a portable HTML presentation or print a landscape PDF.",
+    "description": "Build a photographic workshop deck with a notched cover, frosted caption and six different interior layouts. Bring your own photos and notes, then save the editable presentation or print a landscape PDF.",
     "thumbnail": "files/media/after.webp",
-    "previewAlt": "The same three notes become a short presentation with one task per slide.",
-    "videoUrl": "",
+    "previewAlt": "The same notes become a seven-slide photo deck, from the blue-sky cycling cover to the green-highlighted recap.",
+    "videoUrl": "files/media/after.mp4",
     "comparison": {
       "before": {
-        "description": "The three source notes for a sample trail observation workshop.",
+        "description": "The seven workshop notes from the coastal ride, in their original order.",
         "imageUrl": "files/media/before.webp",
         "videoUrl": "files/media/before.mp4"
       },
       "after": {
-        "description": "The same three notes become a short presentation with one task per slide.",
+        "description": "The same notes become a seven-slide photo deck, from the blue-sky cycling cover to the green-highlighted recap.",
         "imageUrl": "files/media/after.webp",
         "videoUrl": "files/media/after.mp4"
       },
@@ -33,12 +33,12 @@
     },
     "images": [
       {
-        "url": "files/media/make-a-record.webp",
-        "alt": "A slide prompting participants to record a time, place and change."
+        "url": "files/media/field-kit.webp",
+        "alt": "A field kit page pairs a close-up notebook photo with four sage activity cards."
       },
       {
-        "url": "files/media/compare-in-pairs.webp",
-        "alt": "A discussion slide for comparing two observations."
+        "url": "files/media/route.webp",
+        "alt": "Two offset photo plates and three stops form the route overview."
       }
     ],
     "useCases": [
@@ -64,8 +64,8 @@
       "Content creator"
     ],
     "whatYouGet": [
-      "An editable JSON format for 1–200 slides, with optional speaker notes.",
-      "Keyboard navigation, overview, offline HTML and browser print-to-PDF."
+      "Seven photographic layouts, replaceable images, editable field notes and speaker notes.",
+      "Portable HTML with embedded photography, JSON and a landscape PDF print layout."
     ],
     "goodFit": [
       "Workshops, summaries of observations and short learning presentations."
@@ -80,22 +80,25 @@
     "rights": "MIT licence for the original WWT implementation, instructions and demo media.",
     "updatedAt": "2026-12-01",
     "faq": [],
+    "usagePrompt": "Turn my field notes into a photo deck with a notched cover, a two-photo route page and a concise recap.",
+    "usagePromptZh": "將我的觀察筆記排成攝影簡報，加入凹口封面、雙圖路線頁與簡短總結。",
     "storefrontCopy": {
       "WWT Field Deck": "WWT 觀察筆記簡報",
       "Turn observations and workshop notes into an offline presentation.": "把觀察與工作坊筆記整理成離線簡報。",
-      "Turn notes into a slide deck with original geometric artwork. Edit the source JSON and review the sequence with an overview and speaker notes. Save a portable HTML presentation or print a landscape PDF.": "把筆記整理成搭配原創幾何圖案的簡報。編輯來源 JSON，透過總覽及講者備註檢查簡報流程。可儲存成可離線開啟的 HTML，或列印為橫向 PDF。",
-      "The same three notes become a short presentation with one task per slide.": "將同樣三項筆記整理成短簡報，每頁呈現一個任務。",
-      "The three source notes for a sample trail observation workshop.": "步道觀察工作坊示範的三項原始筆記。",
       "An original WWT trail-workshop concept study for National Park Foundation.": "WWT 以 National Park Foundation 為題，製作的原創步道工作坊概念示範。",
-      "A slide prompting participants to record a time, place and change.": "提示參加者記下時間、地點與一項變化的投影片。",
-      "A discussion slide for comparing two observations.": "引導比較兩項觀察結果的討論投影片。",
-      "An editable JSON format for 1–200 slides, with optional speaker notes.": "可編輯的 JSON 格式，支援 1 至 200 張投影片與選填的講者備註。",
-      "Keyboard navigation, overview, offline HTML and browser print-to-PDF.": "支援鍵盤翻頁、簡報總覽、離線 HTML 和瀏覽器列印 PDF。",
       "Workshops, summaries of observations and short learning presentations.": "工作坊、觀察摘要及簡短的教學簡報。",
       "Built-in PowerPoint export or turning incomplete notes into factual claims.": "直接匯出 PowerPoint，或把不完整的筆記當成事實。",
       "A current browser and your notes.": "需要現代瀏覽器及自己的筆記。",
       "Tested in Chromium with local inputs and offline export.": "已在 Chromium 使用本機素材測試離線匯出。",
-      "MIT licence for the original WWT implementation, instructions and demo media.": "WWT 原創程式、操作指引及示範素材採用 MIT 授權。"
+      "MIT licence for the original WWT implementation, instructions and demo media.": "WWT 原創程式、操作指引及示範素材採用 MIT 授權。",
+      "Build a photographic workshop deck with a notched cover, frosted caption and six different interior layouts. Bring your own photos and notes, then save the editable presentation or print a landscape PDF.": "用攝影製作工作坊簡報，封面配有白色凹口與霧面說明卡，內頁提供六種不同編排。可加入自己的照片與筆記，再儲存可編輯簡報或橫向 PDF。",
+      "Turn my field notes into a photo deck with a notched cover, a two-photo route page and a concise recap.": "將我的觀察筆記排成攝影簡報，加入凹口封面、雙圖路線頁與簡短總結。",
+      "Seven photographic layouts, replaceable images, editable field notes and speaker notes.": "七種攝影版式、可替換的照片、可編輯的觀察筆記與講者備註。",
+      "Portable HTML with embedded photography, JSON and a landscape PDF print layout.": "內嵌照片的離線 HTML、JSON 及橫向 PDF 列印版式。",
+      "The seven workshop notes from the coastal ride, in their original order.": "依照原有次序排列的七頁海岸騎行工作坊筆記。",
+      "The same notes become a seven-slide photo deck, from the blue-sky cycling cover to the green-highlighted recap.": "同一份筆記變成七頁攝影簡報，由藍天下的單車封面開始，以綠色標記的重點總結作結。",
+      "A field kit page pairs a close-up notebook photo with four sage activity cards.": "裝備頁將筆記本近照配上四張鼠尾草綠活動卡。",
+      "Two offset photo plates and three stops form the route overview.": "路線總覽以兩張錯落排列的照片配上三個停靠點。"
     }
   }
 }

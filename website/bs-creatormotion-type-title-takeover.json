@@ -5,7 +5,7 @@
   "demo": "files/studio.html",
   "skill": {
     "slug": "bs-creatormotion-type-title-takeover",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "title": "WWT Title Studio",
     "origin": "wwt",
     "sourceName": "Skillry",
@@ -14,31 +14,31 @@
     "featured": true,
     "output": "Video",
     "summary": "Make a short animated title, with your own footage if needed.",
-    "description": "Build a 3–20 second title scene in a local browser. Add a headline, a supporting line and your own background clip. Place the title behind an existing transparent foreground, then export a 720p WebM or a PNG frame.",
+    "description": "Punch an oversized condensed headline in behind a camera operator, then cut to a clean reading card at 1.8 seconds. Change the headline, footage and palette and export the timed scene.",
     "thumbnail": "files/media/after.webp",
-    "previewAlt": "The same shot with a four-second title animated behind the camera.",
-    "videoUrl": "",
+    "previewAlt": "START SMALL appears behind the lens and hands, then holds the same position in dark ink after the hard cut.",
+    "videoUrl": "files/media/after.mp4",
     "comparison": {
       "before": {
-        "description": "An illustrated action-camera shot with a separate foreground layer, before adding the title.",
+        "description": "A camera operator in a red jacket holds a vintage camera. The untitled plate uses the same framing and push-in.",
         "imageUrl": "files/media/before.webp",
         "videoUrl": "files/media/before.mp4"
       },
       "after": {
-        "description": "The same shot with a four-second title animated behind the camera.",
+        "description": "START SMALL appears behind the lens and hands, then holds the same position in dark ink after the hard cut.",
         "imageUrl": "files/media/after.webp",
         "videoUrl": "files/media/after.mp4"
       },
-      "credit": "An original WWT action-camera concept study for GoPro’s product category."
+      "credit": "WWT generated the camera-operator portrait and animated its camera move for an independent GoPro category study. Motion reference by Skillry."
     },
     "images": [
       {
         "url": "files/media/reading-hold.webp",
-        "alt": "A pale title card for a route briefing."
+        "alt": "READ THE TRAIL on a vermilion reading card."
       },
       {
         "url": "files/media/short-chapter.webp",
-        "alt": "A blue opening title for a night chapter."
+        "alt": "INTO THE BLUE in navy on a pale blue card."
       }
     ],
     "useCases": [
@@ -65,44 +65,43 @@
       "Content creator"
     ],
     "whatYouGet": [
-      "Four palettes, an editable headline and a 3–20 second timeline.",
-      "Local video layers, including support for a transparent WebM foreground.",
+      "An editable behind-subject title, hard cut and registered reading hold.",
+      "A camera plate and transparent foreground, plus an optional local macOS person-matte helper.",
       "720p silent WebM at 30 fps, a PNG frame and editable project files."
     ],
     "goodFit": [
-      "Opening titles, chapter cards and short product introductions.",
-      "Layering a title behind footage you already separated from its background."
+      "Camera-led openers, chapter titles and short presenter introductions."
     ],
     "notFor": [
-      "Automatic background removal, audio mixing or direct MP4 export."
+      "Audio mixing or automatic identification of every handheld prop."
     ],
     "requirements": [
-      "A current browser. WebM export requires WebCodecs VP8 or VP9 encoding.",
-      "Your own footage if you want to use video layers."
+      "A current browser with WebCodecs for WebM export. The optional person-matte helper requires macOS, Swift and FFmpeg."
     ],
     "testedWith": "Tested in Chromium with local inputs and offline export.",
-    "rights": "MIT licence for the original WWT implementation, instructions and demo media.",
+    "rights": "WWT code and demonstration artwork use the MIT licence. Barlow Condensed uses the SIL Open Font License.",
     "updatedAt": "2026-12-01",
     "faq": [],
+    "usagePrompt": "Place my headline behind the presenter, cut to a pale reading card at 1.8 seconds and export the opener.",
+    "usagePromptZh": "讓標題從人物身後出現，於 1.8 秒切到淺色閱讀畫面，並匯出開場動畫。",
     "storefrontCopy": {
       "WWT Title Studio": "WWT 動態標題工作室",
       "Make a short animated title, with your own footage if needed.": "製作簡短的動態標題，亦可加入自己的影片。",
-      "Build a 3–20 second title scene in a local browser. Add a headline, a supporting line and your own background clip. Place the title behind an existing transparent foreground, then export a 720p WebM or a PNG frame.": "在瀏覽器製作 3 至 20 秒的動態標題。加入主標、副標和自己的背景片段，也可利用已去背的前景影片把標題放在物件後方。完成後匯出 720p WebM 或 PNG 畫面。",
-      "The same shot with a four-second title animated behind the camera.": "在同一個鏡頭加入四秒動態標題，讓文字出現在相機後方。",
-      "An illustrated action-camera shot with a separate foreground layer, before adding the title.": "這是未加上標題的運動相機插畫場景，相機是一個獨立的前景圖層。",
-      "An original WWT action-camera concept study for GoPro’s product category.": "WWT 以 GoPro 的運動相機產品類型為題，製作的原創概念示範。",
-      "A pale title card for a route briefing.": "以淺色底呈現的路線提示標題。",
-      "A blue opening title for a night chapter.": "以藍色主調製作的夜間章節片頭。",
-      "Four palettes, an editable headline and a 3–20 second timeline.": "四種配色、可編輯標題與 3 至 20 秒的時間軸。",
-      "Local video layers, including support for a transparent WebM foreground.": "可加入本機影片圖層，支援透明 WebM 前景。",
-      "720p silent WebM at 30 fps, a PNG frame and editable project files.": "可匯出每秒 30 格的 720p 無聲 WebM、PNG 畫面及可編輯專案。",
-      "Opening titles, chapter cards and short product introductions.": "片頭標題、章節過場和簡短的產品介紹。",
-      "Layering a title behind footage you already separated from its background.": "將標題放在已去背的前景物件後方。",
-      "Automatic background removal, audio mixing or direct MP4 export.": "自動去背、混音或直接匯出 MP4。",
-      "A current browser. WebM export requires WebCodecs VP8 or VP9 encoding.": "需要現代瀏覽器。匯出 WebM 需要支援 WebCodecs VP8 或 VP9 編碼。",
-      "Your own footage if you want to use video layers.": "如要加入影片圖層，請準備自己的素材。",
+      "720p silent WebM at 30 fps, a PNG frame and editable project files.": "每秒 30 格的 720p 無聲 WebM、單格 PNG 及可編輯的專案檔。",
       "Tested in Chromium with local inputs and offline export.": "已在 Chromium 使用本機素材測試離線匯出。",
-      "MIT licence for the original WWT implementation, instructions and demo media.": "WWT 原創程式、操作指引及示範素材採用 MIT 授權。"
+      "Punch an oversized condensed headline in behind a camera operator, then cut to a clean reading card at 1.8 seconds. Change the headline, footage and palette and export the timed scene.": "讓特大窄體標題從攝影師身後出現，於 1.8 秒切到清晰的閱讀畫面。可更換標題、影片及配色，再匯出完整動畫。",
+      "WWT code and demonstration artwork use the MIT licence. Barlow Condensed uses the SIL Open Font License.": "WWT 程式與示範圖像採用 MIT 授權。Barlow Condensed 字體採用 SIL Open Font License。",
+      "Place my headline behind the presenter, cut to a pale reading card at 1.8 seconds and export the opener.": "讓標題從人物身後出現，於 1.8 秒切到淺色閱讀畫面，並匯出開場動畫。",
+      "An editable behind-subject title, hard cut and registered reading hold.": "可編輯的人物後方標題、硬切轉場，以及位置對齊的閱讀畫面。",
+      "A camera plate and transparent foreground, plus an optional local macOS person-matte helper.": "攝影背景、透明前景，以及可選用的 macOS 本機人物去背工具。",
+      "Camera-led openers, chapter titles and short presenter introductions.": "以人物鏡頭開場的影片、章節標題及短篇介紹。",
+      "Audio mixing or automatic identification of every handheld prop.": "混音，或自動辨識所有手持道具。",
+      "A current browser with WebCodecs for WebM export. The optional person-matte helper requires macOS, Swift and FFmpeg.": "匯出 WebM 需要支援 WebCodecs 的現代瀏覽器。選用人物去背工具則需要 macOS、Swift 和 FFmpeg。",
+      "A camera operator in a red jacket holds a vintage camera. The untitled plate uses the same framing and push-in.": "紅外套攝影師手持攝影機。原始畫面保留相同的構圖與推鏡，尚未加上標題。",
+      "START SMALL appears behind the lens and hands, then holds the same position in dark ink after the hard cut.": "START SMALL 從鏡頭和雙手後方出現，切換畫面後以深色字停留在同一位置。",
+      "WWT generated the camera-operator portrait and animated its camera move for an independent GoPro category study. Motion reference by Skillry.": "WWT 生成攝影師肖像並製作推鏡動畫，作為以 GoPro 攝影類別為題的獨立示範。動態參考來自 Skillry。",
+      "READ THE TRAIL on a vermilion reading card.": "以朱紅底色呈現 READ THE TRAIL 的閱讀畫面。",
+      "INTO THE BLUE in navy on a pale blue card.": "INTO THE BLUE 使用深藍標題與淡藍色底。"
     }
   }
 }

@@ -34,7 +34,9 @@ jobs:
         id: package
         env:
           SKILL_SLUG: ${{ inputs.slug }}
-        run: node scripts/package-skill.mjs "$SKILL_SLUG" "$RUNNER_TEMP/wwt-skill"
+        run: |
+          node scripts/embed-studios.mjs --check "$SKILL_SLUG"
+          node scripts/package-skill.mjs "$SKILL_SLUG" "$RUNNER_TEMP/wwt-skill"
       - name: Publish the version
         if: ${{ !inputs.verify_only }}
         env:
