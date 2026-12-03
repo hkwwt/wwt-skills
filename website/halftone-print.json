@@ -1,12 +1,14 @@
 {
-  "basePublished": { "version": "1.0.0" },
+  "basePublished": {
+    "version": "1.0.1"
+  },
   "demo": "files/studio.html",
   "skill": {
     "slug": "halftone-print",
     "title": "Halftone Print",
-    "version": "1.0.1",
-    "summary": "Turn a photograph into a two-colour print with rings, dots or lines.",
-    "description": "Open a photo or illustration in an offline browser studio. Choose concentric rings, halftone dots or parallel lines, then adjust the screen size, contrast, ink and paper. Export a PNG with a paper colour or a transparent ink overlay.",
+    "version": "1.0.2",
+    "summary": "Make a two-colour print or transparent ink overlay with rings, dots or lines.",
+    "description": "Open a photo, illustration or transparent cutout in the offline Halftone Print Studio. Compare three screen patterns, fine-tune the size and contrast, and export a PNG with a paper colour or as a transparent overlay.",
     "output": "Image",
     "free": true,
     "origin": "wwt",
@@ -14,35 +16,78 @@
     "sourceUrl": "https://www.threads.com/@tamaken_design/post/DgceNEGErEs",
     "thumbnail": "files/media/results.webp",
     "videoUrl": "files/media/results.mp4",
-    "previewAlt": "Three prints of the same Apollo 11 bootprint use concentric rings in blue, small dots in red and parallel lines in green.",
+    "previewAlt": "Three finished versions of the same red fox, with close-ups of concentric rings, halftone dots and parallel lines in the same green ink.",
     "comparison": {
       "before": {
         "imageUrl": "files/media/before.webp",
-        "description": "A NASA archival photograph of an Apollo 11 bootprint in the lunar soil, with its original greyscale tones.",
-        "background": { "color": "#e7dfd2", "accentColor": "#77736c" }
+        "description": "The original full-colour red fox cutout, shown in full on a warm neutral background.",
+        "background": {
+          "color": "#f5eee1"
+        }
       },
       "after": {
         "imageUrl": "files/media/after.webp",
-        "description": "The same bootprint at the same scale and crop, rendered in navy rings on powder-blue paper.",
-        "background": { "color": "#c9e1ea", "accentColor": "#182a50" }
+        "description": "The same red fox at the same size, printed as forest-green dots on pale green paper.",
+        "background": {
+          "color": "#e9eedc"
+        }
       },
-      "credit": "Technique inspired by Tamaken Design. NASA Apollo photography. What was that produced the studio and demo designs."
+      "credit": "Screen techniques inspired by Tamaken Design. What was that made the studio, generated the new source images and designed the mockups. The Earthrise postcard uses NASA photography."
     },
     "images": [
-      { "url": "files/media/launch-poster.webp", "alt": "Liftoff poster mockup with slanted lines in dark ink on an amber print." },
-      { "url": "files/media/terrain-book.webp", "alt": "A bound lunar field book mockup with a dark green dot-screen rover photograph." },
-      { "url": "files/media/orbit-postcard.webp", "alt": "Earthrise postcards with burgundy parallel lines on peach card stock." },
-      { "url": "files/media/earth-feature.webp", "alt": "An editorial feature on the Blue Marble with a gold-and-brown ring-screen Earth." },
-      { "url": "files/media/moonwalk-banner.webp", "alt": "A digital photo archive banner with a blue dot-screen photograph of Buzz Aldrin." }
+      {
+        "url": "files/media/studio-walkthrough.webp",
+        "alt": "Studio walkthrough. Open a transparent fox PNG, switch patterns, adjust contrast and export the ink layer.",
+        "videoUrl": "files/media/studio-walkthrough.mp4"
+      },
+      {
+        "url": "files/media/fox-social.webp",
+        "alt": "Wildlife social graphics reuse the same transparent fox on lime and lilac backgrounds."
+      },
+      {
+        "url": "files/media/fern-field-guide.webp",
+        "alt": "An open botanical field guide mockup with a fern printed in angled green lines."
+      },
+      {
+        "url": "files/media/coffee-pouch.webp",
+        "alt": "A flat coffee label beside a kraft pouch mockup, both printed with the same concentric-ring cup."
+      },
+      {
+        "url": "files/media/architecture-feature.webp",
+        "alt": "A digital architecture feature pairs clear editorial type with a staircase rendered in warm parallel lines."
+      },
+      {
+        "url": "files/media/orbit-postcard.webp",
+        "alt": "Earthrise postcard mockup with a burgundy line screen printed on peach card stock."
+      }
     ],
-    "runsIn": ["Codex", "Claude Code", "Cursor"],
-    "generatesWith": ["Canvas 2D · Google Chrome 158.0.8127.89"],
-    "usesTools": ["Playwright 1.61.1 (captures)", "Sharp 0.35.5 (WebP)", "FFmpeg 8.1.1 (H.264)"],
-    "roles": ["Designer", "Content creator"],
-    "useCases": ["Editorial design", "Brand assets", "Illustration sets"],
-    "tags": ["Halftone", "Retro print", "Image effects"],
-    "usagePrompt": "Open the Apollo 11 footprint in Halftone Print. Use concentric rings, navy ink and light blue paper. Keep the footprint in the same crop, adjust contrast until the treads read clearly, and export a PNG.",
-    "usagePromptZh": "在 Halftone Print 開啟阿波羅 11 號腳印範例。用同心圓網紋、深藍油墨和淺藍紙底，保留原本裁切，調整對比至鞋底紋路清楚，再匯出 PNG。",
+    "runsIn": [
+      "Codex",
+      "Claude Code",
+      "Cursor"
+    ],
+    "generatesWith": [
+      "Canvas 2D"
+    ],
+    "usesTools": [
+      "Halftone Print Studio (studio.html)"
+    ],
+    "roles": [
+      "Designer",
+      "Content creator"
+    ],
+    "useCases": [
+      "Editorial design",
+      "Brand assets",
+      "Illustration sets"
+    ],
+    "tags": [
+      "Halftone",
+      "Retro print",
+      "Image effects"
+    ],
+    "usagePrompt": "Open art/red-fox.png in Halftone Print Studio. Compare Rings, Dots and Lines with the same palette. Choose Dots, set Screen size to 13, and adjust Contrast until the eye and nose read clearly. Enable Transparent paper and export a PNG.",
+    "usagePromptZh": "在 Halftone Print 工作室開啟 art/red-fox.png，用同一組顏色比較同心圓、網點和平行線。選擇網點，把網紋大小設為 13，調整對比，讓眼睛和鼻子保持清楚。勾選「透明紙底」並匯出 PNG。",
     "whatYouGet": [
       "An offline browser studio with three pattern types and a matched before-and-after view.",
       "Controls for line or dot size, contrast, angle, the ring centre, edge texture and two custom colours.",
@@ -56,26 +101,28 @@
       "Vector artwork, CMYK plates or printer-ready colour separations.",
       "Image generation from a text prompt."
     ],
-    "requirements": ["A current browser", "A PNG, JPEG or WebP source photo"],
+    "requirements": [
+      "A current browser",
+      "A PNG, JPEG or WebP source photo"
+    ],
     "updatedAt": "2026-12-03",
     "storefrontCopy": {
       "Halftone Print": "Halftone Print",
       "Halftone Print | WWT Skills": "Halftone Print | WWT 技能",
       "Halftone Print — WWT": "Halftone Print — WWT",
-      "Turn a photograph into a two-colour print with rings, dots or lines.": "用同心圓、網點或平行線，把相片轉成雙色印刷風格。",
-      "Open a photo or illustration in an offline browser studio. Choose concentric rings, halftone dots or parallel lines, then adjust the screen size, contrast, ink and paper. Export a PNG with a paper colour or a transparent ink overlay.": "在離線瀏覽器工具開啟相片或插畫，選擇同心圓、半色調網點或平行線，再調整網紋大小、對比、油墨和紙底顏色。可匯出有色紙底或透明油墨圖層的 PNG。",
-      "Three prints of the same Apollo 11 bootprint use concentric rings in blue, small dots in red and parallel lines in green.": "同一張阿波羅 11 號月球腳印照片的三款成品，分別用藍色同心圓、紅色網點和綠色平行線呈現。",
-      "A NASA archival photograph of an Apollo 11 bootprint in the lunar soil, with its original greyscale tones.": "NASA 檔案中阿波羅 11 號留在月壤上的腳印，保留原始灰階。",
-      "The same bootprint at the same scale and crop, rendered in navy rings on powder-blue paper.": "同一個腳印沿用原本大小與裁切，在淺藍紙底上以深藍同心圓呈現。",
-      "Technique inspired by Tamaken Design. NASA Apollo photography. What was that produced the studio and demo designs.": "技法參考 Tamaken Design，攝影來自 NASA 阿波羅計畫檔案。工具與示範設計由 What was that 製作。",
-      "Liftoff poster mockup with slanted lines in dark ink on an amber print.": "火箭升空海報實物模擬，以深色斜線印在琥珀色紙張上。",
-      "A bound lunar field book mockup with a dark green dot-screen rover photograph.": "月球野外筆記的裝訂模擬，封面月球車照片使用深綠網點。",
-      "Earthrise postcards with burgundy parallel lines on peach card stock.": "《地出》明信片，在蜜桃色卡紙上使用酒紅平行線。",
-      "An editorial feature on the Blue Marble with a gold-and-brown ring-screen Earth.": "《藍色彈珠》編輯專題，以金棕同心圓呈現地球。",
-      "A digital photo archive banner with a blue dot-screen photograph of Buzz Aldrin.": "數碼相片檔案橫幅，用藍色網點處理巴茲・艾德林在月球上的照片。",
-      "Playwright 1.61.1 (captures)": "Playwright 1.61.1（擷取畫面）",
-      "Sharp 0.35.5 (WebP)": "Sharp 0.35.5（輸出 WebP）",
-      "FFmpeg 8.1.1 (H.264)": "FFmpeg 8.1.1（編碼 H.264）",
+      "Make a two-colour print or transparent ink overlay with rings, dots or lines.": "用同心圓、網點或平行線製作雙色印刷圖像或透明油墨圖層。",
+      "Open a photo, illustration or transparent cutout in the offline Halftone Print Studio. Compare three screen patterns, fine-tune the size and contrast, and export a PNG with a paper colour or as a transparent overlay.": "在離線 Halftone Print 工作室開啟相片、插畫或透明底圖片，比較三種半色調網紋，微調大小和對比，再匯出有色紙底或透明油墨圖層的 PNG。",
+      "Three finished versions of the same red fox, with close-ups of concentric rings, halftone dots and parallel lines in the same green ink.": "同一隻赤狐的三款成品與局部放大圖，以相同的綠色油墨呈現同心圓、網點與平行線。",
+      "The original full-colour red fox cutout, shown in full on a warm neutral background.": "原本的全彩赤狐透明底圖，以暖米色襯底完整展示。",
+      "The same red fox at the same size, printed as forest-green dots on pale green paper.": "同一隻赤狐沿用原來大小，以深綠網點印在淺綠色紙底上。",
+      "Screen techniques inspired by Tamaken Design. What was that made the studio, generated the new source images and designed the mockups. The Earthrise postcard uses NASA photography.": "半色調技法參考 Tamaken Design。What was that 製作工作室、生成新素材並設計印刷模擬圖。《地出》明信片採用 NASA 相片。",
+      "Studio walkthrough. Open a transparent fox PNG, switch patterns, adjust contrast and export the ink layer.": "工作室操作示範。開啟透明底赤狐 PNG、切換網紋、調整對比並匯出油墨圖層。",
+      "Wildlife social graphics reuse the same transparent fox on lime and lilac backgrounds.": "野生動物社交媒體圖卡，把同一張透明底赤狐放在青檸綠和淡紫色底上。",
+      "An open botanical field guide mockup with a fern printed in angled green lines.": "蕨類植物野外圖鑑的攤開書冊模擬，以綠色斜線呈現蕨葉。",
+      "A flat coffee label beside a kraft pouch mockup, both printed with the same concentric-ring cup.": "平面咖啡標籤與牛皮紙袋模擬，兩者印上同一款同心圓咖啡杯圖案。",
+      "A digital architecture feature pairs clear editorial type with a staircase rendered in warm parallel lines.": "數碼建築專題以清晰的編輯排版搭配暖色平行線處理的混凝土樓梯。",
+      "Earthrise postcard mockup with a burgundy line screen printed on peach card stock.": "《地出》明信片模擬，以酒紅平行線印在蜜桃色厚卡紙上。",
+      "Halftone Print Studio (studio.html)": "Halftone Print 離線工作室（studio.html）",
       "Halftone": "半色調",
       "Retro print": "復古印刷",
       "Image effects": "相片效果",
@@ -88,6 +135,24 @@
       "Image generation from a text prompt.": "從文字提示生成圖片。",
       "A current browser": "新版瀏覽器",
       "A PNG, JPEG or WebP source photo": "PNG、JPEG 或 WebP 原始相片"
-    }
+    },
+    "usageSteps": [
+      {
+        "text": "Extract the Skill ZIP and open studio.html in a browser. Choose the second gallery thumbnail for the Studio walkthrough.",
+        "textZh": "解壓 Skill ZIP，再用瀏覽器開啟 studio.html。選擇圖集第二個縮圖觀看工作室操作示範。"
+      },
+      {
+        "text": "Choose Open image and load the included art/red-fox.png or your own PNG, JPEG or WebP.",
+        "textZh": "按「開啟圖片」，載入隨附的 art/red-fox.png，或使用自己的 PNG、JPEG 或 WebP。"
+      },
+      {
+        "text": "Try Rings, Dots and Lines on the same image. Refine screen size and contrast, then choose your ink and paper colours.",
+        "textZh": "用同一張圖片試同心圓、網點和平行線。調整網紋大小和對比，再揀油墨同紙底顏色。"
+      },
+      {
+        "text": "Enable Transparent paper for an ink-only overlay or pick a paper colour. Choose Export PNG to save the full result.",
+        "textZh": "勾選「透明紙底」只保留油墨，亦可以選擇紙底顏色。按「匯出 PNG」儲存完整成品。"
+      }
+    ]
   }
 }
