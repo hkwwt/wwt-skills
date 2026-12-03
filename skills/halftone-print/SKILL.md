@@ -2,7 +2,7 @@
 name: halftone-print
 description: Turn an existing photograph or illustration into a two-colour retro print using concentric rings, halftone dots, or parallel lines. Use for posters, sleeves, postcards, and editorial graphics when the source image must stay recognisable.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Halftone Print
