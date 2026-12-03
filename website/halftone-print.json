@@ -1,0 +1,90 @@
+{
+  "basePublished": null,
+  "demo": "files/studio.html",
+  "skill": {
+    "slug": "halftone-print",
+    "title": "Halftone Print",
+    "version": "1.0.0",
+    "summary": "Turn a photograph into a two-colour print with rings, dots or lines.",
+    "description": "Open a photo or illustration in an offline browser studio. Choose concentric rings, halftone dots or parallel lines, then adjust the screen size, contrast, ink and paper. Export a PNG with a paper colour or a transparent ink overlay.",
+    "output": "Image",
+    "free": true,
+    "origin": "wwt",
+    "sourceName": "Tamaken Design",
+    "sourceUrl": "https://www.threads.com/@tamaken_design/post/DgceNEGErEs",
+    "thumbnail": "files/media/results.webp",
+    "videoUrl": "files/media/results.mp4",
+    "previewAlt": "Three prints of the same Apollo 11 bootprint use concentric rings in blue, small dots in red and parallel lines in green.",
+    "comparison": {
+      "before": {
+        "imageUrl": "files/media/before.webp",
+        "description": "A NASA archival photograph of an Apollo 11 bootprint in the lunar soil, with its original greyscale tones.",
+        "background": { "color": "#e7dfd2", "accentColor": "#77736c" }
+      },
+      "after": {
+        "imageUrl": "files/media/after.webp",
+        "description": "The same bootprint at the same scale and crop, rendered in navy rings on powder-blue paper.",
+        "background": { "color": "#c9e1ea", "accentColor": "#182a50" }
+      },
+      "credit": "Technique inspired by Tamaken Design. NASA Apollo photography. What was that produced the studio and demo designs."
+    },
+    "images": [
+      { "url": "files/media/launch-poster.webp", "alt": "Liftoff poster mockup with slanted lines in dark ink on an amber print." },
+      { "url": "files/media/terrain-book.webp", "alt": "A bound lunar field book mockup with a dark green dot-screen rover photograph." },
+      { "url": "files/media/orbit-postcard.webp", "alt": "Earthrise postcards with burgundy parallel lines on peach card stock." },
+      { "url": "files/media/earth-feature.webp", "alt": "An editorial feature on the Blue Marble with a gold-and-brown ring-screen Earth." },
+      { "url": "files/media/moonwalk-banner.webp", "alt": "A digital photo archive banner with a blue dot-screen photograph of Buzz Aldrin." }
+    ],
+    "runsIn": ["Codex", "Claude Code", "Cursor"],
+    "generatesWith": ["Canvas 2D · Google Chrome 158.0.8127.89"],
+    "usesTools": ["Playwright 1.61.1 (captures)", "Sharp 0.35.5 (WebP)", "FFmpeg 8.1.1 (H.264)"],
+    "roles": ["Designer", "Content creator"],
+    "useCases": ["Editorial design", "Brand assets", "Illustration sets"],
+    "tags": ["Halftone", "Retro print", "Image effects"],
+    "usagePrompt": "Open the Apollo 11 footprint in Halftone Print. Use concentric rings, navy ink and light blue paper. Keep the footprint in the same crop, adjust contrast until the treads read clearly, and export a PNG.",
+    "usagePromptZh": "在 Halftone Print 開啟阿波羅 11 號腳印範例。用同心圓網紋、深藍油墨和淺藍紙底，保留原本裁切，調整對比至鞋底紋路清楚，再匯出 PNG。",
+    "whatYouGet": [
+      "An offline browser studio with three pattern types and a matched before-and-after view.",
+      "Controls for line or dot size, contrast, angle, the ring centre, edge texture and two custom colours.",
+      "PNG exports with a coloured or transparent background, up to 3,200 pixels on the longest edge."
+    ],
+    "goodFit": [
+      "Posters, book jackets, postcards and other designs that need the character of a two-colour print.",
+      "Editorial designers who want to keep a recognisable photograph and change how its tones are printed."
+    ],
+    "notFor": [
+      "Vector artwork, CMYK plates or printer-ready colour separations.",
+      "Image generation from a text prompt."
+    ],
+    "requirements": ["A current browser", "A PNG, JPEG or WebP source photo"],
+    "updatedAt": "2026-12-03",
+    "storefrontCopy": {
+      "Turn a photograph into a two-colour print with rings, dots or lines.": "用同心圓、網點或平行線，把相片轉成雙色印刷風格。",
+      "Open a photo or illustration in an offline browser studio. Choose concentric rings, halftone dots or parallel lines, then adjust the screen size, contrast, ink and paper. Export a PNG with a paper colour or a transparent ink overlay.": "在離線瀏覽器工具開啟相片或插畫，選擇同心圓、半色調網點或平行線，再調整網紋大小、對比、油墨和紙底顏色。可匯出有色紙底或透明油墨圖層的 PNG。",
+      "Three prints of the same Apollo 11 bootprint use concentric rings in blue, small dots in red and parallel lines in green.": "同一張阿波羅 11 號月球腳印照片的三款成品，分別用藍色同心圓、紅色網點和綠色平行線呈現。",
+      "A NASA archival photograph of an Apollo 11 bootprint in the lunar soil, with its original greyscale tones.": "NASA 檔案中阿波羅 11 號留在月壤上的腳印，保留原始灰階。",
+      "The same bootprint at the same scale and crop, rendered in navy rings on powder-blue paper.": "同一個腳印沿用原本大小與裁切，在淺藍紙底上以深藍同心圓呈現。",
+      "Technique inspired by Tamaken Design. NASA Apollo photography. What was that produced the studio and demo designs.": "技法參考 Tamaken Design，攝影來自 NASA 阿波羅計畫檔案。工具與示範設計由 What was that 製作。",
+      "Liftoff poster mockup with slanted lines in dark ink on an amber print.": "火箭升空海報實物模擬，以深色斜線印在琥珀色紙張上。",
+      "A bound lunar field book mockup with a dark green dot-screen rover photograph.": "月球野外筆記的裝訂模擬，封面月球車照片使用深綠網點。",
+      "Earthrise postcards with burgundy parallel lines on peach card stock.": "《地出》明信片，在蜜桃色卡紙上使用酒紅平行線。",
+      "An editorial feature on the Blue Marble with a gold-and-brown ring-screen Earth.": "《藍色彈珠》編輯專題，以金棕同心圓呈現地球。",
+      "A digital photo archive banner with a blue dot-screen photograph of Buzz Aldrin.": "數碼相片檔案橫幅，用藍色網點處理巴茲・艾德林在月球上的照片。",
+      "Playwright 1.61.1 (captures)": "Playwright 1.61.1（擷取畫面）",
+      "Sharp 0.35.5 (WebP)": "Sharp 0.35.5（輸出 WebP）",
+      "FFmpeg 8.1.1 (H.264)": "FFmpeg 8.1.1（編碼 H.264）",
+      "Halftone": "半色調",
+      "Retro print": "復古印刷",
+      "Image effects": "相片效果",
+      "An offline browser studio with three pattern types and a matched before-and-after view.": "離線瀏覽器工具，提供三種網紋及對齊的前後預覽。",
+      "Controls for line or dot size, contrast, angle, the ring centre, edge texture and two custom colours.": "可調整網紋大小、對比、角度、圓心、邊緣質感及兩種自選顏色。",
+      "PNG exports with a coloured or transparent background, up to 3,200 pixels on the longest edge.": "可匯出有色或透明背景的 PNG，長邊最高 3,200 像素。",
+      "Posters, book jackets, postcards and other designs that need the character of a two-colour print.": "適合海報、書封、明信片，或需要雙色印刷質感的設計。",
+      "Editorial designers who want to keep a recognisable photograph and change how its tones are printed.": "適合想保留相片辨識度，同時改變印刷色調的編輯設計與內容創作者。",
+      "Vector artwork, CMYK plates or printer-ready colour separations.": "向量圖稿、CMYK 色版及可直接上機的印刷分色。",
+      "Image generation from a text prompt.": "從文字提示生成圖片。",
+      "A current browser": "新版瀏覽器",
+      "A PNG, JPEG or WebP source photo": "PNG、JPEG 或 WebP 原始相片"
+    }
+  }
+}
