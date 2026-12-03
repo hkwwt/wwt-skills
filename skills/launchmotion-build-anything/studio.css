@@ -1,0 +1,27 @@
+:root { color-scheme: light dark; font: 15px/1.45 system-ui, sans-serif; background: light-dark(#efeee9, #121416); color: light-dark(#1d2528, #eeeae0); }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1480px; margin: 0 auto; padding: clamp(16px, 4vw, 48px); }
+h1 { margin: 0 0 24px; font-size: clamp(24px, 4vw, 44px); letter-spacing: -.04em; }
+.studio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(255px, 310px); gap: 18px; align-items: start; }
+.preview, .controls { min-width: 0; padding: 14px; border: 1px solid light-dark(#cfcdc4, #363a3d); border-radius: 10px; background: light-dark(#fdfbf6, #1c2023); }
+.frame { display: grid; place-items: center; background: #101820; border-radius: 6px; overflow: hidden; }
+canvas { display: block; max-width: 100%; max-height: min(67vh, 690px); object-fit: contain; }
+.transport, .palette, .files { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.transport { min-height: 48px; margin-top: 10px; }
+.transport output { font: 12px ui-monospace, monospace; }
+.scrub { display: flex; align-items: center; gap: 8px; flex: 1 1 145px; min-width: 0; }
+.scrub input { flex: 1; min-width: 0; }
+.controls { display: grid; gap: 11px; }
+.controls > label { display: grid; gap: 4px; }
+.palette label { display: flex; align-items: center; gap: 5px; }
+input, select, button { font: inherit; accent-color: #ad592d; }
+input[type='text'], select, button, .load { border: 1px solid light-dark(#b9b7ad, #5f6262); border-radius: 6px; padding: 7px 9px; color: inherit; background: light-dark(#fffdf7, #2d3438); }
+input[type='color'] { padding: 0; width: 33px; height: 30px; }
+button, .load { cursor: pointer; }
+button:disabled { cursor: wait; opacity: .55; }
+input:focus-visible, select:focus-visible, button:focus-visible, .load:focus-within { outline: 2px solid #d37548; outline-offset: 2px; }
+.load { position: relative; overflow: hidden; }
+.load input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
+#status { min-height: 1.45em; margin: 0; }
+@media (max-width: 820px) { .studio { grid-template-columns: 1fr; } }

@@ -1,0 +1,123 @@
+{
+  "basePublished": null,
+  "demo": "files/studio.html",
+  "skill": {
+    "slug": "launchmotion-build-anything",
+    "version": "2.0.0",
+    "title": "LaunchMotion: Build Anything",
+    "origin": "wwt",
+    "free": true,
+    "featured": false,
+    "output": "Video",
+    "summary": "Make a seven-second launch film with an opening, a feature demonstration and a closing title.",
+    "description": "Choose a scene, write three beats, then preview and export the animation in an offline browser studio. Adapt the artwork, colours and aspect ratio for the product you want to introduce.",
+    "thumbnail": "files/media/reel.webp",
+    "previewAlt": "A lit Moon, a relay diagram and a landing map from the finished Artemis Flight Notes films.",
+    "videoUrl": "files/media/reel.mp4",
+    "comparison": {
+      "before": {
+        "description": "The working storyboard places the Moon, flight path and three titles in the same seven-second sequence.",
+        "imageUrl": "files/media/before.webp",
+        "videoUrl": "files/media/before.mp4"
+      },
+      "after": {
+        "description": "The finished opener lights the Moon, traces the flight path and holds on the closing invitation.",
+        "imageUrl": "files/media/after.webp",
+        "videoUrl": "files/media/after.mp4"
+      },
+      "credit": "Original WWT illustration for an independent editorial study of NASA’s Artemis programme."
+    },
+    "images": [
+      {
+        "url": "files/media/signal.webp",
+        "videoUrl": "files/media/signal.mp4",
+        "alt": "A signal travels between three relay stations before it reaches Earth."
+      },
+      {
+        "url": "files/media/landing.webp",
+        "videoUrl": "files/media/landing.mp4",
+        "alt": "A narrowing approach path guides the viewer to a landing site on a contour map."
+      }
+    ],
+    "useCases": [
+      "Product launch films",
+      "Motion graphics",
+      "Product explainers"
+    ],
+    "roles": [
+      "Designer",
+      "Content creator"
+    ],
+    "tags": [
+      "Motion design",
+      "Product launches",
+      "Typography"
+    ],
+    "runsIn": [
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "OpenCode"
+    ],
+    "generatesWith": [
+      "Chrome 158.0.8127.89 · Canvas 2D"
+    ],
+    "usesTools": [
+      "Playwright 1.61.1",
+      "FFmpeg 8.1.1"
+    ],
+    "whatYouGet": [
+      "An offline motion studio with Orbit, Signal and Landing scenes.",
+      "A silent WebM film, PNG frame and editable JSON project.",
+      "Widescreen, square and portrait layouts."
+    ],
+    "goodFit": [
+      "Product announcements, feature walkthroughs and short motion explainers."
+    ],
+    "notFor": [
+      "Editing live-action footage or mixing audio."
+    ],
+    "requirements": [
+      "Open studio.html in Chromium for offline video export."
+    ],
+    "testedWith": "Tested offline in Chromium with JSON re-import, PNG and portrait WebM exports.",
+    "rights": "Original WWT code and demo artwork are MIT-licensed.",
+    "updatedAt": "2026-12-03",
+    "faq": [],
+    "usagePrompt": "Use LaunchMotion to introduce my product in seven seconds. Open with a short headline, animate one real feature and hold on the next action. Export a silent film, a PNG poster and the editable project.",
+    "usagePromptZh": "用 LaunchMotion 製作一條七秒產品發布短片。以一句短標題開場，用動畫展示一項實際功能，最後停留在下一步提示。請匯出無聲短片、PNG 封面與可編輯專案。",
+    "usageSteps": [
+      {
+        "text": "Open studio.html and choose the layout for your scene.",
+        "textZh": "開啟 studio.html，選擇適合場景的構圖。"
+      },
+      {
+        "text": "Edit the opening, feature and closing line. Scrub the draft to check the timing.",
+        "textZh": "修改開場、功能與結尾文字，拖動草稿時間軸核對節奏。"
+      },
+      {
+        "text": "Export the film, poster and project from the browser.",
+        "textZh": "在瀏覽器匯出短片、封面與專案檔。"
+      }
+    ],
+    "storefrontCopy": {
+      "LaunchMotion: Build Anything": "LaunchMotion: Build Anything",
+      "Make a seven-second launch film with an opening, a feature demonstration and a closing title.": "製作七秒發布短片，依次呈現開場、功能示範與結尾標題。",
+      "Choose a scene, write three beats, then preview and export the animation in an offline browser studio. Adapt the artwork, colours and aspect ratio for the product you want to introduce.": "在離線瀏覽器工作室選擇場景，撰寫三段文案，再預覽及匯出動畫。可按要介紹的產品調整圖像、配色與畫面比例。",
+      "A lit Moon, a relay diagram and a landing map from the finished Artemis Flight Notes films.": "Artemis Flight Notes 成品中的月球、訊號中繼圖與着陸地圖。",
+      "The working storyboard places the Moon, flight path and three titles in the same seven-second sequence.": "草稿在相同的七秒時間軸安排月球、飛行路線與三段標題。",
+      "The finished opener lights the Moon, traces the flight path and holds on the closing invitation.": "成品為月球打光，沿軌道畫出飛行路線，最後停留在引導文字。",
+      "Original WWT illustration for an independent editorial study of NASA’s Artemis programme.": "WWT 獨立繪製的 NASA Artemis 計劃編輯示範。",
+      "A signal travels between three relay stations before it reaches Earth.": "訊號在三個節點間逐步傳遞，最後抵達地球。",
+      "A narrowing approach path guides the viewer to a landing site on a contour map.": "逐步收窄的航線引導觀眾在等高線地圖上找到着陸點。",
+      "An offline motion studio with Orbit, Signal and Landing scenes.": "附 Orbit、Signal、Landing 三種場景的離線動態工作室。",
+      "A silent WebM film, PNG frame and editable JSON project.": "無聲 WebM 影片、PNG 畫面及可編輯的 JSON 專案。",
+      "Widescreen, square and portrait layouts.": "橫向、正方形及直向構圖。",
+      "Product announcements, feature walkthroughs and short motion explainers.": "產品發布、功能導覽與簡短的動態解說。",
+      "Editing live-action footage or mixing audio.": "實拍剪接或混音工作。",
+      "Open studio.html in Chromium for offline video export.": "使用 Chromium 開啟 studio.html 即可離線匯出短片。",
+      "Tested offline in Chromium with JSON re-import, PNG and portrait WebM exports.": "已在 Chromium 離線測試重新匯入 JSON、匯出 PNG 及直向 WebM。",
+      "Original WWT code and demo artwork are MIT-licensed.": "WWT 原創程式與示範圖像採用 MIT 授權。"
+    }
+  }
+}
